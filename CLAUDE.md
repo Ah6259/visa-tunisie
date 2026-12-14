@@ -10,7 +10,7 @@
 
 ## Ce que fait le site (créé le 14/12/2026, VISA.CONSTR)
 - Aide au visa DEPUIS LA TUNISIE : France, Italie, Allemagne, Espagne, Canada, États-Unis, Royaume-Uni ; pages TLScontact, VFS Global, BLS.
-- Site NON OFFICIEL (bandeau sur chaque page). Une seule langue : français (décision d'Ahmed 14/12/2026).
+- Site NON OFFICIEL (mention en bas de chaque page ; bandeau du haut retiré le 14/12, demande d Ahmed). Une seule langue : français (décision d'Ahmed 14/12/2026).
 - Pass d'exemple complet ouvert à tous (`/pass/exemple/`, « Mohamed Exemple ») ; contrôle du dossier dans le navigateur
   (localStorage seulement, JAMAIS de numéro de passeport).
 

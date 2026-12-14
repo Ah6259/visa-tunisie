@@ -11,9 +11,9 @@
  "etapes": [
   {
    "icone": "list-check",
-   "texte": "Lisez la liste des documents de votre motif chez BLS.",
-   "lien": "https://tunisia.blsspainvisa.com/short_term_visa_tourist.php",
-   "bouton": "Documents tourisme"
+   "texte": "Préparez les documents de votre motif, un par un.",
+   "lien": "#documents",
+   "bouton": "Ma liste de documents"
   },
   {
    "icone": "calendar-event",
@@ -97,7 +97,6 @@
   "Relevés bancaires des 3 derniers mois",
   "Preuve de situation (travail, commerce, études)"
  ],
- "documents_note": "La liste exacte de votre motif est sur le site BLS (tourisme, famille, affaires).",
  "regles": [
   "Pas de rendez-vous BLS pour les visas nationaux (long séjour).",
   "Déposez au plus tôt 6 mois et au plus tard 15 jours avant le départ (règle Schengen)."
@@ -126,5 +125,6 @@
   }
  ],
  "verifie_le": "2026-12-14",
- "etat": "a_jour"
+ "etat": "a_jour",
+ "documents_source": "https://tunisia.blsspainvisa.com/short_term_visa_tourist.php"
 }

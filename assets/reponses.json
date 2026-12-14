@@ -34,13 +34,7 @@
       "Formulaire France-Visas imprimé et signé",
       "Passeport valable 3 mois après le retour, 2 pages libres, et copie",
       "Photo d'identité récente aux normes",
-      "Assurance voyage d'au moins 30 000 €, valable dans tout l'espace Schengen",
-      "Réservation ou billet d'avion aller-retour",
-      "Logement : réservation d'hôtel ou attestation d'accueil",
-      "Relevés bancaires des 3 derniers mois",
-      "Preuve de situation : attestation de travail et de congé, registre de commerce ou carte d'étudiant",
-      "Anciens visas Schengen (copies)",
-      "France-Visas donne votre liste exacte à la fin du formulaire : c'est elle qui compte."
+      "La liste complète, selon votre situation, est dans le Pass France : https://visa.clicvia.com/pass/?pays=france"
      ]
     },
     {
@@ -94,9 +88,7 @@
       "Formulaire de demande signé",
       "Passeport valable 3 mois après le séjour",
       "Photo récente",
-      "Relevés bancaires des 3 derniers mois",
-      "Assurance voyage d'au moins 30 000 €",
-      "Liste complète dans la fiche officielle de votre motif (tourisme, famille, affaires)."
+      "La liste complète, selon votre situation, est dans le Pass Italie : https://visa.clicvia.com/pass/?pays=italie"
      ]
     },
     {
@@ -149,14 +141,7 @@
       "Formulaire signé (VIDEX imprimé)",
       "Passeport valable 3 mois après le retour, et copie",
       "2 photos biométriques",
-      "Lettre de motivation",
-      "Assurance voyage Schengen",
-      "Preuve des moyens financiers",
-      "Attestation de travail ou de scolarité",
-      "Réservation d'hôtel",
-      "Réservation de vol",
-      "Anciens visas",
-      "Originaux et copies. Traduction en allemand si un document n'est pas en français."
+      "La liste complète, selon votre situation, est dans le Pass Allemagne : https://visa.clicvia.com/pass/?pays=allemagne"
      ]
     },
     {
@@ -210,18 +195,14 @@
       "Formulaire de demande signé",
       "Passeport valable 3 mois après le retour, 2 pages libres, et copie",
       "Photo d'identité récente",
-      "Assurance voyage obligatoire",
-      "Réservation de vol et de logement",
-      "Relevés bancaires des 3 derniers mois",
-      "Preuve de situation (travail, commerce, études)",
-      "La liste exacte de votre motif est sur le site BLS (tourisme, famille, affaires)."
+      "La liste complète, selon votre situation, est dans le Pass Espagne : https://visa.clicvia.com/pass/?pays=espagne"
      ]
     },
     {
      "id": "rdv",
      "question": "Comment prendre rendez-vous ?",
      "reponse": [
-      "Lisez la liste des documents de votre motif chez BLS.",
+      "Préparez les documents de votre motif, un par un.",
       "Prenez rendez-vous sur le site BLS Espagne.",
       "Déposez le dossier au centre BLS, Lac 1, Tunis.",
       "Les rendez-vous ouvriraient le premier dimanche de chaque mois à 10 h. (à confirmer sur le site officiel)"
@@ -268,8 +249,7 @@
       "Copie numérique du passeport (valable 6 mois après le voyage conseillé)",
       "Documents selon le motif (par exemple lettre d'invitation)",
       "Liste personnalisée donnée par le portail : c'est elle qui compte",
-      "Conseillés : anciens voyages, itinéraire, relevés bancaires, lettre de l'employeur",
-      "Le portail officiel produit votre liste exacte selon vos réponses."
+      "La liste complète, selon votre situation, est dans le Pass Canada : https://visa.clicvia.com/pass/?pays=canada"
      ]
     },
     {
@@ -322,9 +302,7 @@
       "Passeport valable",
       "Confirmation du DS-160 (code-barres)",
       "Confirmation du rendez-vous",
-      "Preuves de vos attaches en Tunisie : travail, famille, biens",
-      "Preuves du but du voyage et de la prise en charge des frais",
-      "L'ambassade n'a pas de liste fixe : « mieux vaut trop de documents que pas assez ». Lettre d'invitation et « Affidavit of Support » non nécessaires."
+      "La liste complète, selon votre situation, est dans le Pass États-Unis : https://visa.clicvia.com/pass/?pays=etats-unis"
      ]
     },
     {
@@ -379,10 +357,7 @@
       "Passeport valable",
       "Dates du voyage, logement et coût prévu",
       "Adresse, ancienneté, revenu annuel",
-      "Noms et dates de naissance des parents",
-      "Selon le cas : voyages des 10 dernières années, employeur, qui paie le voyage",
-      "Traduction certifiée de tout document qui n'est pas en anglais",
-      "gov.uk liste les informations demandées dans le formulaire en ligne."
+      "La liste complète, selon votre situation, est dans le Pass Royaume-Uni : https://visa.clicvia.com/pass/?pays=royaume-uni"
      ]
     },
     {

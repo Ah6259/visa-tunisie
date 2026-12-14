@@ -49,7 +49,7 @@ function controlerPage(chemin, h) {
     else ok(src.startsWith("/assets/") || /^(\.\.\/)+assets\/video-son\.js$/.test(src) || src === "https://gc.zgo.at/count.js", `${chemin} : script externe non permis ${src}`);
   }
   ok(!!d.querySelector('script[data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count"]'), `${chemin} : GoatCounter`);
-  ok(d.querySelector(".non-officiel")?.textContent.includes("non officiel"), `${chemin} : mention « non officiel »`);
+  ok(d.querySelector(".mention-non-officiel")?.textContent.includes("non officiel"), `${chemin} : mention « non officiel »`);
   ok(!!d.querySelector('button.partager'), `${chemin} : bouton Partager`);
   ok(!!d.querySelector('a[href="https://clicvia.com/"]') && !!d.querySelector('a[href="https://clicvia.com/confidentialite/"]') && !!d.querySelector('a[href="https://clicvia.com/conditions/"]'), `${chemin} : liens portail / confidentialité / conditions`);
   ok(!CONCURRENTS.test(d.body.textContent + h), `${chemin} : nom d'un concurrent`);

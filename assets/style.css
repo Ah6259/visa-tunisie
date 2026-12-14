@@ -27,7 +27,7 @@ img,svg{display:block}
 .ic-grand{width:44px;height:44px;stroke:var(--p);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin:6px auto 10px}
 
 /* ---- mention non officielle (chaque page) ---- */
-.non-officiel{margin:0;background:var(--p-fonce);color:#fff;font-size:12.5px;line-height:1.4;text-align:center;padding:6px 12px}
+.cases-floues{filter:blur(4px);user-select:none;opacity:.7}.source-officielle{margin-top:6px}
 
 /* ---- en-tête ---- */
 .entete{background:var(--carte);border-bottom:1px solid var(--ligne);position:sticky;top:0;z-index:10}
@@ -216,7 +216,7 @@ footer p{margin:6px 0}
 /* ---- impression : seulement la feuille, le nom sur chaque page ---- */
 @media print{
   body{background:#fff;color:#000}
-  .non-officiel,.entete,.hero,footer,.carte:not(.feuille),.nom-pass,.achat-ligne,#imprimer,.lien-video,.pass-encart{display:none!important}
+  .entete,.hero,footer,.carte:not(.feuille),.nom-pass,.achat-ligne,#imprimer,.lien-video,.pass-encart{display:none!important}
   .feuille{box-shadow:none;border:0;padding:0}
   .feuille-entete{display:block;position:fixed;top:0;left:0;right:0;font-size:11px;border-bottom:1px solid #000;padding:2px 0}
   .feuille h2{margin-top:24px}

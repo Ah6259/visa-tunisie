@@ -7,7 +7,7 @@ Usage : python tools/construire.py             -> écrit les pages
 Règles appliquées (règles communes) : une seule langue par page (français d'abord, décision d'Ahmed du 14/12/2026, § 73) ;
 étapes TRÈS courtes (1 icône + 1 phrase de 12 mots au plus + 1 bouton) ; détails repliés (§ 66) ; « vérifié le » partout ;
 un chiffre non vérifié sur une page officielle n'est jamais affiché comme sûr ; espaces insécables (§ 30) ; aucune donnée personnelle ;
-CSP stricte sans script dans la page (§ 75) ; mention « site indépendant, non officiel » sur chaque page.
+CSP stricte sans script dans la page (§ 75) ; mention « site indépendant, non officiel » en bas de chaque page (bandeau du haut retiré le 14/12, demande d'Ahmed).
 """
 import datetime as dt
 import hashlib
@@ -106,7 +106,6 @@ def tete(chemin, titre, description, jsonld=None, noindex=False, og_type="websit
 <script src="/assets/page.js?v={v_js}"></script>
 </head>
 <body>
-<p class="non-officiel">{e(SITE['non_officiel'])}</p>
 <header class="entete" id="entete">
   <div class="wrap">
     <a class="logo" href="/"><img class="logo-mark" src="/assets/logo.svg" alt="" width="34" height="34"><span class="logo-nom">Visa Tunisie<small>Aide au visa, pays par pays</small></span></a>
@@ -141,7 +140,7 @@ def pied():
       <a href="https://clicvia.com/confidentialite/" rel="noopener" target="_blank">Confidentialité</a>
       <a href="https://clicvia.com/conditions/" rel="noopener" target="_blank">Conditions d'utilisation</a>
     </nav>
-    <p>{e(SITE['non_officiel'])} Nous ne vendons ni rendez-vous ni visa et n'encaissons aucun frais de visa : seul le consulat décide.</p>
+    <p class="mention-non-officiel">{e(SITE['non_officiel'])} Nous ne vendons ni rendez-vous ni visa et n'encaissons aucun frais de visa : seul le consulat décide.</p>
     <p>Dernière vérification des fiches : {date_fr(MAJ)}. En cas de doute, la page officielle indiquée fait foi.</p>
     <p>Icônes : Tabler Icons (licence MIT). © 2026 Visa Tunisie (Clicvia) — tous droits réservés.</p>
   </div>
@@ -302,8 +301,18 @@ def page_pays(p):
     depots = "<ul class='lignes'>" + "".join(f'<li>{ico("map-pin", "ic-mini")}<span><b>{e(x["ville"])}</b> : {valeur({**x, "quoi": ""}, False)}</span></li>'
                                            for x in p["depots"]) + "</ul>"
     frais = "<ul class='lignes'>" + "".join(f'<li>{ico("coin", "ic-mini")}<span>{valeur(x)}</span></li>' for x in p["frais"]) + "</ul>"
-    docs = ("<ul class='cases'>" + "".join(f"<li>{e(x)}</li>" for x in p["documents"]) + "</ul>" +
-            (f'<p class="note">{e(p["documents_note"])}</p>' if p.get("documents_note") else ""))
+    # Décision d'Ahmed 14/12/2026 : notre liste, pas un bouton vers la liste officielle (sinon le Pass ne sert plus).
+    # Gratuit = les 3 premiers documents ; le reste et la liste propre à la situation sont dans le Pass ; source officielle en petit.
+    vus, reste = p["documents"][:3], len(p["documents"]) - 3
+    source = p.get("documents_source") or p["liens"][0]["url"]
+    docs = ("<ul class='cases'>" + "".join(f"<li>{e(x)}</li>" for x in vus) + "</ul>" +
+            ("<ul class='cases cases-floues' aria-hidden='true'>" + "<li>Document réservé au Pass</li>" * min(reste, 3) + "</ul>" if reste > 0 else "") +
+            f'<p class="note">{ico("file-check", "ic-mini")} {"+ " + str(reste) + " autres documents et " if reste > 0 else ""}la liste propre à votre situation '
+            f'(salarié, étudiant, retraité…), cochée une par une, dans le Pass {e(p["nom"])}.</p>' +
+            boutons_achat(p["id"], p["nom"]) +
+            '<p class="petit"><a href="/pass/exemple/" data-clic="gratuit-exemple">Voir un Pass d\'exemple (gratuit) →</a></p>'
+            f'<p class="petit source-officielle"><a href="{e(source)}" rel="noopener" target="_blank" data-clic="gratuit-lien-officiel">Source officielle</a>'
+            f' · vérifié le {date_fr(p["verifie_le"])}</p>')
     regles = "<ul class='puces'>" + "".join(f"<li>{e(x)}</li>" for x in p["regles"]) + "</ul>"
     liens = "<ul class='lignes'>" + "".join(f'<li>{ico("world", "ic-mini")}<a href="{e(x["url"])}" rel="noopener" target="_blank" data-clic="gratuit-lien-officiel">{e(x["quoi"])}</a></li>' for x in p["liens"]) + "</ul>"
     rv = p["rendez_vous"]
@@ -339,7 +348,7 @@ def page_pays(p):
   {replie("Rendez-vous", rv_html, ouvert=True)}
   {replie("Où déposer le dossier", depots, len(p["depots"]))}
   {replie("Combien ça coûte", frais, len(p["frais"]))}
-  {replie("Documents à préparer", docs, len(p["documents"]))}
+  {replie("Documents à préparer", docs, len(p["documents"]), ouvert=True, id_="documents")}
   {replie("Règles à connaître", regles, len(p["regles"]))}
   {replie("Liens officiels", liens, len(p["liens"]))}
   {replie("Sources et vérification", sources + f'<p class="petit">Dernière vérification : {date_fr(p["verifie_le"])}. <a href="/journal/">Journal des vérifications</a></p>', len(p["veille"]))}
@@ -606,7 +615,7 @@ def reponses():
             "sujets": [
                 {"id": "ou", "question": "Où déposer le dossier ?", "reponse": [f'{x["ville"]} : {txt(x)}' for x in p["depots"]]},
                 {"id": "cout", "question": "Combien ça coûte ?", "reponse": [f'{x["quoi"]} : {txt(x)}' for x in p["frais"]]},
-                {"id": "docs", "question": "Quels documents ?", "reponse": p["documents"] + ([p["documents_note"]] if p.get("documents_note") else [])},
+                {"id": "docs", "question": "Quels documents ?", "reponse": p["documents"][:3] + [f"La liste complète, selon votre situation, est dans le Pass {p['nom']} : " + URL + "/pass/?pays=" + p["id"]]},
                 {"id": "rdv", "question": "Comment prendre rendez-vous ?", "reponse": [x["texte"] for x in p["etapes"]] + [txt(p["rendez_vous"])]},
                 {"id": "regles", "question": "Quelles règles connaître ?", "reponse": p["regles"]},
             ]})
