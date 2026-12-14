@@ -1,5 +1,7 @@
 # Pass de visa.clicvia.com : ce qu'il reste à brancher (préparé le 14/12/2026)
 
+**Consigne d'Ahmed (14/12/2026)** : brancher DÈS que la § 87 du module commun est finie (VISA.BRANCHER dans la liste de travail).
+
 Le module commun `outils communs/pass-commun/` était en cours de modification (§ 87) par une autre session : rien n'y a été touché.
 Aujourd'hui, « Acheter » (pass/) compte la demande (`/visa-tunisie/clic/pass-acheter-…`, `/visa-tunisie/demande/<pays>`) et ouvre le Pass d'exemple.
 
