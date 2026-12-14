@@ -1,0 +1,125 @@
+{
+ "id": "allemagne",
+ "nom": "Allemagne",
+ "ordre": 3,
+ "chemin": "visa-allemagne/",
+ "titre": "Visa Allemagne Tunisie : rendez-vous TLScontact et documents",
+ "description": "Visa Allemagne depuis la Tunisie : formulaire VIDEX, rendez-vous TLScontact, frais de 90 € et liste officielle des documents. Vérifié le 14/12/2026.",
+ "visa": "Visa Schengen court séjour (type C)",
+ "prestataire": "tlscontact",
+ "decide": "Ambassade d'Allemagne à Tunis",
+ "aussi": "L'Allemagne reçoit aussi les visas pour la Lettonie et la Lituanie.",
+ "etapes": [
+  {
+   "icone": "file-text",
+   "texte": "Remplissez le formulaire VIDEX en ligne, puis imprimez-le.",
+   "lien": "https://videx.diplo.de/videx/visum-erfassung/#/videx-kurzfristiger-aufenthalt",
+   "bouton": "Ouvrir VIDEX"
+  },
+  {
+   "icone": "calendar-event",
+   "texte": "Prenez rendez-vous sur le site TLScontact Allemagne.",
+   "lien": "https://visas-de.tlscontact.com/visa/tn/tnTUN2de/home",
+   "bouton": "Ouvrir TLScontact Allemagne"
+  },
+  {
+   "icone": "map-pin",
+   "texte": "Déposez le dossier au centre TLScontact de Tunis.",
+   "lien": "",
+   "bouton": ""
+  }
+ ],
+ "liens": [
+  {
+   "quoi": "Informations officielles (ambassade d'Allemagne)",
+   "url": "https://tunis.diplo.de/tn-fr/service/05-visaeinreise/1672722-1672722"
+  },
+  {
+   "quoi": "Liste des documents : tourisme",
+   "url": "https://tunis.diplo.de/tn-fr/service/05-visaeinreise/2585064-2585064"
+  },
+  {
+   "quoi": "Liste des documents : visite familiale",
+   "url": "https://tunis.diplo.de/tn-fr/service/05-visaeinreise/2585054-2585054"
+  },
+  {
+   "quoi": "Liste des documents : affaires",
+   "url": "https://tunis.diplo.de/tn-fr/service/05-visaeinreise/2585056-2585056"
+  },
+  {
+   "quoi": "Formulaire VIDEX en ligne",
+   "url": "https://videx.diplo.de/videx/visum-erfassung/#/videx-kurzfristiger-aufenthalt"
+  }
+ ],
+ "rendez_vous": {
+  "texte": "TLScontact obligatoire depuis le 01/04/2022. Ne rien envoyer à l'ambassade.",
+  "statut": "sur",
+  "source": "https://tunis.diplo.de/tn-fr/service/05-visaeinreise/1672722-1672722",
+  "url": "https://visas-de.tlscontact.com/visa/tn/tnTUN2de/home"
+ },
+ "depots": [
+  {
+   "ville": "Tunis",
+   "adresse": "Centre TLScontact de Tunis : adresse donnée lors de la prise de rendez-vous",
+   "statut": "verifier",
+   "source": "https://visas-de.tlscontact.com/visa/tn/tnTUN2de/home"
+  }
+ ],
+ "frais": [
+  {
+   "quoi": "Visa adulte",
+   "montant": "90 €",
+   "statut": "sur",
+   "source": "https://tunis.diplo.de/tn-fr/service/05-visaeinreise/1672722-1672722"
+  },
+  {
+   "quoi": "Visa enfant de 6 à 12 ans",
+   "montant": "45 €",
+   "statut": "sur",
+   "source": "https://tunis.diplo.de/tn-fr/service/05-visaeinreise/1672722-1672722"
+  },
+  {
+   "quoi": "Frais de service TLScontact",
+   "montant": "",
+   "statut": "verifier",
+   "source": "https://visas-de.tlscontact.com/visa/tn/tnTUN2de/home"
+  }
+ ],
+ "documents": [
+  "Formulaire signé (VIDEX imprimé)",
+  "Passeport valable 3 mois après le retour, et copie",
+  "2 photos biométriques",
+  "Lettre de motivation",
+  "Assurance voyage Schengen",
+  "Preuve des moyens financiers",
+  "Attestation de travail ou de scolarité",
+  "Réservation d'hôtel",
+  "Réservation de vol",
+  "Anciens visas"
+ ],
+ "documents_note": "Originaux et copies. Traduction en allemand si un document n'est pas en français.",
+ "regles": [
+  "Dépôt au plus tard 15 jours avant le départ, sinon irrecevable ; au plus tôt 6 mois avant.",
+  "Décision en général sous 15 jours."
+ ],
+ "veille": [
+  {
+   "url": "https://tunis.diplo.de/tn-fr/service/05-visaeinreise/1672722-1672722",
+   "robot": true
+  },
+  {
+   "url": "https://tunis.diplo.de/tn-fr/service/05-visaeinreise/2585064-2585064",
+   "robot": true
+  },
+  {
+   "url": "https://tunis.diplo.de/tn-fr/service/05-visaeinreise/2585054-2585054",
+   "robot": true
+  },
+  {
+   "url": "https://tunis.diplo.de/tn-fr/service/05-visaeinreise/2585056-2585056",
+   "robot": true
+  }
+ ],
+ "verifie_le": "2026-12-14",
+ "etat": "a_jour"
+}

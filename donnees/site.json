@@ -1,0 +1,221 @@
+{
+ "nom": "Visa Tunisie",
+ "url": "https://visa.clicvia.com/",
+ "titre": "Visa Tunisie : rendez-vous TLS, VFS, BLS et documents",
+ "description": "Visa depuis la Tunisie, pays par pays : TLScontact, VFS Global, BLS, lien officiel du rendez-vous, adresse, frais et documents, vérifiés et datés.",
+ "couleur": "#0F5463",
+ "goatcounter_prefixe": "/visa-tunisie",
+ "non_officiel": "Site indépendant, non officiel : aucun lien avec les ambassades, TLScontact, VFS Global, BLS ou Almaviva.",
+ "pass": {
+  "visa": {
+   "nom": "Pass Visa",
+   "prix": 29,
+   "duree": "6 mois",
+   "pour": "1 personne, 1 pays, 1 situation",
+   "contenu": [
+    "Liste des documents à votre nom, pour votre pays et votre situation",
+    "Rendez-vous expliqué écran par écran",
+    "Contrôle de votre dossier avant le dépôt",
+    "Coût total en dinars",
+    "Feuille à imprimer, à votre nom",
+    "Alerte si la page officielle de votre pays change"
+   ]
+  },
+  "agence": {
+   "nom": "Pass Agence",
+   "prix": 149,
+   "duree": "1 mois",
+   "pour": "plusieurs clients, tous les pays du site",
+   "contenu": [
+    "Tous les pays du site",
+    "Une feuille par client, au nom du client",
+    "Les mêmes contrôles que le Pass Visa"
+   ]
+  }
+ },
+ "protections": [
+  "Nom et prénom du demandeur fixés à l'achat",
+  "Ce nom imprimé sur chaque page et chaque feuille",
+  "Un seul dossier (un pays, une situation) par Pass",
+  "2 appareils au plus",
+  "Nombre de feuilles imprimées limité",
+  "Pass bloqué tout seul s'il est ouvert de trop d'endroits",
+  "Conditions : usage personnel seulement"
+ ],
+ "comparatif": {
+  "colonnes": [
+   "Agence",
+   "Seul",
+   "Pass Clicvia"
+  ],
+  "lignes": [
+   [
+    "Prix",
+    "environ 550 DT, non remboursé",
+    "0 DT",
+    "29 DT pour 6 mois"
+   ],
+   [
+    "Rendez-vous",
+    "souvent obtenu par un tiers (risque de refus)",
+    "vous-même, sans aide",
+    "vous-même, guidé écran par écran"
+   ],
+   [
+    "Liste des documents",
+    "donnée sur demande",
+    "à chercher sur plusieurs sites",
+    "à votre nom, datée et vérifiée"
+   ],
+   [
+    "Contrôle avant dépôt",
+    "oui",
+    "non",
+    "oui, sur votre téléphone"
+   ],
+   [
+    "Vos données",
+    "confiées à un tiers",
+    "chez vous",
+    "restent sur votre téléphone"
+   ]
+  ],
+  "erreur": "Le prix d'une erreur : un refus fait perdre les frais de visa et de service (environ 400 DT pour la France) et des semaines d'attente."
+ },
+ "arnaques": [
+  "Personne ne peut vous vendre un rendez-vous : un rendez-vous acheté peut finir en refus.",
+  "Ne donnez jamais vos identifiants (TLScontact, VFS, BLS, France-Visas) à quelqu'un.",
+  "Aucun site ne peut payer vos frais de visa américain en ligne : seulement Attijari Bank.",
+  "Utilisez seulement les liens donnés par les pages officielles."
+ ],
+ "exemple": {
+  "nom": "Mohamed Exemple",
+  "pays": "france",
+  "motif": "Tourisme",
+  "situation": "Salarié",
+  "ecrans": [
+   {
+    "icone": "world",
+    "texte": "Ouvrez france-visas.gouv.fr/tunisie sur votre téléphone.",
+    "lien": "https://france-visas.gouv.fr/tunisie",
+    "bouton": "Ouvrir France-Visas"
+   },
+   {
+    "icone": "user-check",
+    "texte": "Créez votre compte France-Visas avec votre propre e-mail.",
+    "detail": "Gardez votre mot de passe pour vous."
+   },
+   {
+    "icone": "file-text",
+    "texte": "Remplissez le formulaire : court séjour, tourisme.",
+    "detail": "Les dates doivent être celles de votre billet et de votre hôtel."
+   },
+   {
+    "icone": "printer",
+    "texte": "Imprimez le formulaire et notez votre numéro de demande.",
+    "detail": "Ce numéro doit correspondre à votre rendez-vous."
+   },
+   {
+    "icone": "calendar-event",
+    "texte": "Suivez le lien vers TLScontact donné à la fin.",
+    "detail": "Ne passez jamais par un autre lien."
+   },
+   {
+    "icone": "clock",
+    "texte": "Choisissez un créneau à Tunis ou Sfax, puis imprimez.",
+    "detail": "Pas de créneau ? Revenez plus tard, sans payer personne."
+   },
+   {
+    "icone": "checklist",
+    "texte": "Le jour J : dossier complet, originaux et copies, dans l'ordre.",
+    "detail": "Suivez la feuille à imprimer ci-dessous."
+   }
+  ],
+  "documents": [
+   {
+    "id": "formulaire",
+    "texte": "Formulaire France-Visas imprimé et signé"
+   },
+   {
+    "id": "rdv",
+    "texte": "Confirmation du rendez-vous TLScontact"
+   },
+   {
+    "id": "passeport",
+    "texte": "Passeport (+ copie des pages d'identité)"
+   },
+   {
+    "id": "photo",
+    "texte": "Photo d'identité récente aux normes"
+   },
+   {
+    "id": "assurance",
+    "texte": "Assurance voyage Schengen, 30 000 € au moins"
+   },
+   {
+    "id": "billet",
+    "texte": "Réservation de vol aller-retour"
+   },
+   {
+    "id": "hotel",
+    "texte": "Réservation d'hôtel pour tout le séjour"
+   },
+   {
+    "id": "releves",
+    "texte": "Relevés bancaires des 3 derniers mois"
+   },
+   {
+    "id": "travail",
+    "texte": "Attestation de travail"
+   },
+   {
+    "id": "conge",
+    "texte": "Attestation de congé pour les dates du voyage"
+   },
+   {
+    "id": "visas",
+    "texte": "Copies des anciens visas Schengen"
+   }
+  ],
+  "rempli": {
+   "depart": "2027-05-10",
+   "retour": "2027-05-24",
+   "depot": "2027-04-12",
+   "pass_fin": "2027-07-01",
+   "pass_debut": "2019-03-02",
+   "assurance": "30000",
+   "coches": [
+    "formulaire",
+    "rdv",
+    "passeport",
+    "photo",
+    "assurance",
+    "billet",
+    "hotel",
+    "releves",
+    "travail",
+    "visas"
+   ]
+  },
+  "cout": [
+   {
+    "quoi": "Visa adulte (90 €)",
+    "pays": "france",
+    "frais": "Visa adulte, payé en dinars"
+   },
+   {
+    "quoi": "Frais de service TLScontact (28 €)",
+    "pays": "france",
+    "frais": "Frais de service TLScontact"
+   },
+   {
+    "quoi": "Assurance voyage",
+    "texte": "selon l'assureur"
+   },
+   {
+    "quoi": "Photos",
+    "texte": "selon le photographe"
+   }
+  ]
+ }
+}

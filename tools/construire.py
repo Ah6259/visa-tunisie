@@ -1,0 +1,688 @@
+"""Construit TOUTES les pages de visa.clicvia.com à partir des fiches JSON (une seule source pour les pages, le Pass,
+le robot Telegram et le robot de veille) : donnees/site.json, donnees/pays/*.json, donnees/prestataires.json, donnees/journal.json.
+
+Usage : python tools/construire.py             -> écrit les pages
+        python tools/construire.py --verifier  -> code 1 si une page écrite ne correspond plus aux fiches (page modifiée à la main)
+
+Règles appliquées (règles communes) : une seule langue par page (français d'abord, décision d'Ahmed du 14/12/2026, § 73) ;
+étapes TRÈS courtes (1 icône + 1 phrase de 12 mots au plus + 1 bouton) ; détails repliés (§ 66) ; « vérifié le » partout ;
+un chiffre non vérifié sur une page officielle n'est jamais affiché comme sûr ; espaces insécables (§ 30) ; aucune donnée personnelle ;
+CSP stricte sans script dans la page (§ 75) ; mention « site indépendant, non officiel » sur chaque page.
+"""
+import datetime as dt
+import hashlib
+import html
+import json
+import pathlib
+import re
+import sys
+
+ICI = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(ICI))
+from icones import ICONES  # noqa: E402
+
+RACINE = ICI.parent
+D = RACINE / "donnees"
+SITE = json.loads((D / "site.json").read_text(encoding="utf-8"))
+PAYS = sorted((json.loads(f.read_text(encoding="utf-8")) for f in (D / "pays").glob("*.json")), key=lambda p: p["ordre"])
+PAR_ID = {p["id"]: p for p in PAYS}
+PREST = json.loads((D / "prestataires.json").read_text(encoding="utf-8"))
+JOURNAL = json.loads((D / "journal.json").read_text(encoding="utf-8")) if (D / "journal.json").exists() else []
+URL = SITE["url"].rstrip("/")
+GC = "https://prix-eaux-tunisie.goatcounter.com"
+CSP = ("default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self'; img-src 'self' data: " + GC +
+       "; connect-src 'self' " + GC + " https://formspree.io; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io")
+NOMS_COURTS = {"etats-unis": "USA", "royaume-uni": "UK"}
+
+
+def e(s):
+    return html.escape(str(s), quote=True)
+
+
+def date_fr(iso):
+    a, m, j = iso.split("-")
+    return f"{j}/{m}/{a}"
+
+
+MAJ = max(p["verifie_le"] for p in PAYS)
+
+
+def ico(nom, cls="ic"):
+    return f'<svg class="{cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">{ICONES[nom]}</svg>'
+
+
+def version(chemin):
+    return hashlib.sha1((RACINE / chemin).read_bytes()).hexdigest()[:10]
+
+
+def insecables(page):
+    """§ 30 : nombre + unité et milliers jamais coupés, dans le TEXTE visible seulement (pas dans les attributs ni les scripts)."""
+    def texte(m):
+        t = m.group(0)
+        t = re.sub(r"(\d) (\d{3})(?!\d)", "\\1\u202f\\2", t)
+        t = re.sub(r"(\d) (DT|€|CAD|USD|£|%|jours|mois|ans|h|semaines)(?![\w])", "\\1\u00a0\\2", t)
+        t = re.sub(r"(\d) h (\d)", "\\1\u00a0h\u00a0\\2", t)
+        return t
+    morceaux = re.split(r"(<script\b[\s\S]*?</script>|<[^>]+>)", page)
+    return "".join(x if x.startswith("<") else texte(re.match(r"[\s\S]*", x)) for x in morceaux)
+
+
+# ------------------------------------------------------------------ morceaux communs ---------------------------------------
+def tete(chemin, titre, description, jsonld=None, noindex=False, og_type="website"):
+    url = URL + "/" + chemin
+    v_css, v_js = version("assets/style.css"), version("assets/page.js")
+    return f"""<!doctype html>
+<html lang="fr" dir="ltr" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="{CSP}">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="{'noindex, ' if noindex else ''}noai, noimageai">
+<title>{e(titre)}</title>
+<meta name="description" content="{e(description)}">
+<meta http-equiv="content-language" content="fr">
+<link rel="canonical" href="{url}">
+{'<script type="application/ld+json">' + json.dumps(jsonld, ensure_ascii=False, separators=(",", ":")) + '</script>' if jsonld else ''}
+<meta property="og:title" content="{e(titre)}">
+<meta property="og:description" content="{e(description)}">
+<meta property="og:image" content="{URL}/assets/og-image-v1.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:type" content="{og_type}">
+<meta property="og:url" content="{url}">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Visa Tunisie">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Visa TN">
+<meta name="theme-color" content="{SITE['couleur']}">
+<link rel="stylesheet" href="/assets/style.css?v={v_css}">
+<script src="/assets/page.js?v={v_js}"></script>
+</head>
+<body>
+<p class="non-officiel">{e(SITE['non_officiel'])}</p>
+<header class="entete" id="entete">
+  <div class="wrap">
+    <a class="logo" href="/"><img class="logo-mark" src="/assets/logo.svg" alt="" width="34" height="34"><span class="logo-nom">Visa Tunisie<small>Aide au visa, pays par pays</small></span></a>
+    <div class="entete-boutons">
+      <a class="entete-pass" href="/pass/">Pass {SITE['pass']['visa']['prix']} DT</a>
+      <button class="partager" type="button" aria-label="Partager cette page" title="Partager"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button>
+    </div>
+  </div>
+  <nav class="menu" aria-label="Pays et prestataires"><div class="wrap">{menu(chemin)}</div></nav>
+</header>
+"""
+
+
+def menu(chemin):
+    liens = [(p["chemin"], NOMS_COURTS.get(p["id"], p["nom"])) for p in PAYS] + \
+            [(PREST[k]["chemin"], PREST[k]["nom"].replace(" International", "")) for k in ("tlscontact", "vfs", "bls")]
+    return "".join(f'<a href="/{c}"' + (' aria-current="page"' if c == chemin else "") + f">{e(n)}</a>" for c, n in liens)
+
+
+def pied():
+    v_avis = version("assets/avis.js")
+    pays = "".join(f'<a href="/{p["chemin"]}">Visa {e(p["nom"])}</a>' for p in PAYS)
+    prest = "".join(f'<a href="/{PREST[k]["chemin"]}">{e(PREST[k]["nom"])} Tunisie</a>' for k in ("tlscontact", "vfs", "bls"))
+    return f"""<footer id="pied">
+  <div class="wrap">
+    <div class="pied-logo"><img src="/assets/logo.svg" alt="" width="24" height="24"> Visa Tunisie</div>
+    <nav aria-label="Pages du site">{pays}{prest}
+      <a href="/pass/">Pass Visa</a><a href="/pass/exemple/">Pass d'exemple</a><a href="/questions/">J'ai une question</a>
+      <a href="/journal/">Journal des vérifications</a><a href="/arnaques/">Arnaques à éviter</a><a href="/a-propos/">Comment fonctionne le site ?</a>
+      <a href="/#avis">Votre avis</a>
+      <a href="https://clicvia.com/" rel="noopener" target="_blank">Tous nos services</a>
+      <a href="https://clicvia.com/confidentialite/" rel="noopener" target="_blank">Confidentialité</a>
+      <a href="https://clicvia.com/conditions/" rel="noopener" target="_blank">Conditions d'utilisation</a>
+    </nav>
+    <p>{e(SITE['non_officiel'])} Nous ne vendons ni rendez-vous ni visa et n'encaissons aucun frais de visa : seul le consulat décide.</p>
+    <p>Dernière vérification des fiches : {date_fr(MAJ)}. En cas de doute, la page officielle indiquée fait foi.</p>
+    <p>Icônes : Tabler Icons (licence MIT). © 2026 Visa Tunisie (Clicvia) — tous droits réservés.</p>
+  </div>
+</footer>
+<script src="/assets/avis.js?v={v_avis}" defer></script>
+<script data-goatcounter="{GC}/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
+"""
+
+
+def page(chemin, titre, description, corps, jsonld=None, noindex=False, scripts=()):
+    s = "".join(f'<script src="/assets/{x}?v={version("assets/" + x)}" defer></script>\n' for x in scripts)
+    return insecables(tete(chemin, titre, description, jsonld, noindex) + corps + s + pied())
+
+
+def fil(*morceaux):
+    liens = ['<a href="/">Accueil</a>'] + [f'<a href="/{c}">{e(n)}</a>' if c else e(n) for c, n in morceaux]
+    return '<p class="fil">' + " › ".join(liens) + "</p>"
+
+
+def etat(p):
+    if p.get("etat") == "en_verification":
+        return (f'<p class="etat etat-verif" role="status">{ico("clock", "ic-mini")} En cours de vérification : la page officielle a changé. '
+                f'Suivez le lien officiel ci-dessous.</p>')
+    return f'<p class="etat etat-ok">{ico("shield-check", "ic-mini")} Vérifié le {date_fr(p["verifie_le"])}</p>'
+
+
+def valeur(x, avec_quoi=True):
+    """Affichage d'une information selon son état : « sur » (lu sur la page officielle), « confirmer » (à confirmer), « verifier » (non vérifié)."""
+    quoi = f'<span class="quoi">{e(x["quoi"])}</span> ' if avec_quoi and x.get("quoi") else ""
+    src = x.get("source") or ""
+    lien = f' <a href="{e(src)}" rel="noopener" target="_blank">site officiel</a>' if src else " site officiel"
+    note = f'<span class="note">{e(x["note"])}</span>' if x.get("note") else ""
+    if x["statut"] == "sur":
+        return f'{quoi}<b>{e(x.get("montant") or x.get("adresse") or x.get("texte"))}</b> <span class="badge ok">vérifié</span>{note}'
+    if x["statut"] == "confirmer" and (x.get("montant") or x.get("adresse") or x.get("texte")):
+        return f'{quoi}<b>{e(x.get("montant") or x.get("adresse") or x.get("texte"))}</b> <span class="badge doute">à confirmer sur le{lien}</span>{note}'
+    return f'{quoi}<span class="badge doute">À vérifier sur le{lien}</span>{note}'
+
+
+def ecrans(liste, id_):
+    """Étapes « une par écran » (1 icône + 1 phrase + 1 bouton) : toutes visibles sans JavaScript ; page.js n'en montre qu'une à la fois."""
+    items = []
+    for i, x in enumerate(liste, 1):
+        bouton = (f'<a class="btn" href="{e(x["lien"])}" rel="noopener" target="_blank" data-clic="gratuit-lien-officiel">{e(x["bouton"])}</a>'
+                  if x.get("lien") else "")
+        detail = f'<p class="ecran-detail">{e(x["detail"])}</p>' if x.get("detail") else ""
+        items.append(f'<li class="ecran"><span class="ecran-num">Étape {i} / {len(liste)}</span>{ico(x["icone"], "ic-grand")}'
+                     f'<p class="ecran-texte">{e(x["texte"])}</p>{detail}{bouton}</li>')
+    return f'<ol class="ecrans" id="{id_}" data-ecrans>{"".join(items)}</ol>'
+
+
+def replie(titre, contenu, nombre=None, ouvert=False, id_=None):
+    n = f' <span class="nb">{nombre}</span>' if nombre is not None else ""
+    return (f'<details class="carte repli"{" open" if ouvert else ""}{f" id={chr(34)}{id_}{chr(34)}" if id_ else ""}>'
+            f'<summary><h2>{e(titre)}{n}</h2></summary><div class="repli-corps">{contenu}</div></details>')
+
+
+def boutons_achat(pays_id=None, nom=None):
+    cible = f"/pass/?pays={pays_id}" if pays_id else "/pass/"
+    quoi = f"Pass {e(nom)}" if nom else "Pass Visa"
+    return (f'<div class="achat-ligne"><a class="btn or" href="{cible}" data-clic="pass-vers-achat{("-" + pays_id) if pays_id else ""}">'
+            f'{ico("shopping-cart", "ic-mini")} {quoi} : {SITE["pass"]["visa"]["prix"]} DT</a>'
+            f'<a class="btn second" href="/questions/{("?pays=" + pays_id) if pays_id else ""}" data-clic="gratuit-question">'
+            f'{ico("message-question", "ic-mini")} J\'ai une question</a></div>')
+
+
+def avis():
+    return """<section class="carte avis" id="avis" aria-labelledby="avis-titre">
+  <h2 id="avis-titre">Votre avis</h2>
+  <p class="avis-intro">Une erreur, une idée, un changement vu sur une page officielle ? Écrivez-nous : chaque message est lu.</p>
+  <form id="avis-form" action="https://formspree.io/f/mwlpakqj" method="POST">
+    <label class="avis-etiquette" for="avis-message">Votre message</label>
+    <textarea id="avis-message" name="message" required maxlength="1000" rows="4" data-ph-fr="Ce qui manque, une erreur à corriger…"></textarea>
+    <span class="avis-compte" id="avis-compte" aria-live="off">0 / 1000</span>
+    <label class="avis-etiquette" for="avis-email">Votre e-mail (obligatoire, pour vous répondre)</label>
+    <input type="email" id="avis-email" name="email" autocomplete="email" required maxlength="200" data-ph-fr="nom@example.com">
+    <input type="hidden" name="site" value="Visa Tunisie">
+    <input type="hidden" name="page" value="">
+    <input type="hidden" name="_subject" value="Avis — Visa Tunisie">
+    <input type="text" name="_gotcha" class="avis-piege" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="avis-actions">
+      <button type="submit" class="avis-envoyer btn">Envoyer</button>
+      <span id="avis-status" role="status" aria-live="polite"></span>
+    </div>
+    <p class="avis-mention">Votre message est envoyé au créateur du site. Rien n'est envoyé sans clic sur « Envoyer ». N'écrivez jamais votre numéro de passeport.</p>
+  </form>
+</section>"""
+
+
+# ------------------------------------------------------------------ pages -------------------------------------------------
+def accueil():
+    cartes = "".join(
+        f'<a class="pays-btn" href="/{p["chemin"]}"><span class="pays-nom">{e(p["nom"])}</span>'
+        f'<span class="pays-prest">{e(prest_nom(p))}</span></a>' for p in PAYS)
+    prest = "".join(
+        f'<a class="carte outil" href="/{PREST[k]["chemin"]}">{ico("calendar-event")}<span><h3>{e(PREST[k]["nom"])}</h3>'
+        f'<p>{e(", ".join(x["nom"].split(" (")[0] for x in PREST[k]["pays"][:4]))}{"…" if len(PREST[k]["pays"]) > 4 else ""}</p></span><span class="fleche">→</span></a>'
+        for k in ("tlscontact", "vfs", "bls"))
+    comment = ('<ol class="etapes-courtes"><li>Choisissez votre pays.</li><li>Suivez les 3 étapes et le lien officiel.</li>'
+               '<li>Préparez vos documents, puis réservez vous-même.</li></ol>')
+    arn = "<ul class='puces'>" + "".join(f"<li>{e(a)}</li>" for a in SITE["arnaques"]) + "</ul><p><a href='/arnaques/'>Toutes les arnaques à éviter →</a></p>"
+    jsonld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebSite", "name": "Visa Tunisie", "url": URL + "/", "inLanguage": "fr",
+         "isPartOf": {"@type": "WebSite", "name": "Clicvia", "url": "https://clicvia.com/"},
+         "publisher": {"@type": "Organization", "name": "Clicvia", "url": "https://clicvia.com/"}},
+        {"@type": "ItemList", "name": "Visa depuis la Tunisie, pays par pays", "itemListElement": [
+            {"@type": "ListItem", "position": i, "name": "Visa " + p["nom"], "url": f'{URL}/{p["chemin"]}'} for i, p in enumerate(PAYS, 1)]}]}
+    corps = f"""<section class="hero"><div class="wrap">
+  <h1>{e(SITE['titre'])}</h1>
+  <p class="intro">Pour chaque pays : qui reçoit le dossier, le lien officiel du rendez-vous, l'adresse, les frais et les documents.</p>
+  <span class="maj">Fiches vérifiées le {date_fr(MAJ)}</span>
+</div></section>
+<main class="wrap chevauche">
+  <section class="carte" aria-labelledby="choix-titre">
+    <h2 id="choix-titre">Choisissez votre pays</h2>
+    <div class="pays-grille">{cartes}</div>
+    <p class="petit">D'autres pays d'Europe et les pays nordiques arrivent bientôt.</p>
+  </section>
+  <section aria-labelledby="prest-titre">
+    <h2 class="titre-section" id="prest-titre">Rendez-vous par prestataire</h2>
+    <div class="outils">{prest}</div>
+  </section>
+  <section class="carte pass-encart">
+    <h2>{ico("file-check", "ic-mini")} Le Pass d'exemple, ouvert à tous</h2>
+    <p>Visa France, tourisme, salarié : documents, rendez-vous écran par écran, contrôle du dossier, coût, feuille à imprimer.</p>
+    <div class="achat-ligne"><a class="btn" href="/pass/exemple/" data-clic="gratuit-exemple">Voir le Pass d'exemple</a>
+    <a class="btn or" href="/pass/" data-clic="pass-vers-achat">Pass Visa : {SITE['pass']['visa']['prix']} DT</a></div>
+  </section>
+  {replie("Comment ça marche ?", comment, 3)}
+  {replie("Arnaques à éviter", arn, len(SITE["arnaques"]))}
+  <section class="carte">
+    <h2>{ico("history", "ic-mini")} Vérifié, daté, sourcé</h2>
+    <p>Chaque fiche montre sa date de vérification et le lien de la page officielle. Une page officielle qui change est signalée tout de suite.</p>
+    <p class="liens"><a href="/journal/">Journal des vérifications →</a> · <a href="/a-propos/">Comment fonctionne le site ? →</a></p>
+  </section>
+  {avis()}
+</main>
+"""
+    return page("", SITE["titre"], SITE["description"], corps, jsonld)
+
+
+def prest_nom(p):
+    k = p.get("prestataire")
+    if not k:
+        return "Ambassade et rendez-vous en ligne"
+    return PREST[k]["nom"]
+
+
+def court(u):
+    return re.sub(r"^https?://(www\.)?", "", u)[:60]
+
+
+def page_pays(p):
+    k = p.get("prestataire")
+    prest_lien = f'<a href="/{PREST[k]["chemin"]}">{e(PREST[k]["nom"])}</a>' if k and PREST[k].get("chemin") else e(prest_nom(p))
+    depots = "<ul class='lignes'>" + "".join(f'<li>{ico("map-pin", "ic-mini")}<span><b>{e(x["ville"])}</b> : {valeur({**x, "quoi": ""}, False)}</span></li>'
+                                           for x in p["depots"]) + "</ul>"
+    frais = "<ul class='lignes'>" + "".join(f'<li>{ico("coin", "ic-mini")}<span>{valeur(x)}</span></li>' for x in p["frais"]) + "</ul>"
+    docs = ("<ul class='cases'>" + "".join(f"<li>{e(x)}</li>" for x in p["documents"]) + "</ul>" +
+            (f'<p class="note">{e(p["documents_note"])}</p>' if p.get("documents_note") else ""))
+    regles = "<ul class='puces'>" + "".join(f"<li>{e(x)}</li>" for x in p["regles"]) + "</ul>"
+    liens = "<ul class='lignes'>" + "".join(f'<li>{ico("world", "ic-mini")}<a href="{e(x["url"])}" rel="noopener" target="_blank" data-clic="gratuit-lien-officiel">{e(x["quoi"])}</a></li>' for x in p["liens"]) + "</ul>"
+    rv = p["rendez_vous"]
+    rv_html = f'<p>{valeur({**rv, "quoi": ""}, False)}</p>' + (
+        f'<p><a class="btn" href="{e(rv["url"])}" rel="noopener" target="_blank" data-clic="gratuit-lien-rendez-vous">Lien officiel du rendez-vous</a></p>' if rv.get("url") else "")
+    sources = "<ul class='lignes'>" + "".join(
+        f'<li>{ico("eye" if s["robot"] else "search", "ic-mini")}<span><a href="{e(s["url"])}" rel="noopener" target="_blank">{e(court(s["url"]))}</a> — '
+        f'{"relue chaque jour par notre robot" if s["robot"] else e(s.get("raison", "contrôlée par la Veille IA"))}</span></li>' for s in p["veille"]) + "</ul>"
+    aussi = f'<p class="petit">{e(p["aussi"])}</p>' if p.get("aussi") else ""
+    faq = [("Où déposer la demande de visa " + p["nom"] + " en Tunisie ?",
+            " ; ".join(f'{x["ville"]} : {x["adresse"]}' + ("" if x["statut"] == "sur" else " (à confirmer sur le site officiel)") for x in p["depots"])),
+           ("Combien coûte le visa " + p["nom"] + " depuis la Tunisie ?",
+            " ; ".join(f'{x["quoi"]} : {x["montant"]}' + ("" if x["statut"] == "sur" else " (à confirmer sur le site officiel)") for x in p["frais"] if x.get("montant"))),
+           ("Comment prendre rendez-vous pour le visa " + p["nom"] + " ?", " ".join(x["texte"] for x in p["etapes"]))]
+    jsonld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Visa Tunisie", "item": URL + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Visa " + p["nom"], "item": f'{URL}/{p["chemin"]}'}]},
+        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}} for q, r in faq if r]}]}
+    corps = f"""<section class="hero"><div class="wrap">
+  {fil((None, "Visa " + p["nom"]))}
+  <h1>Visa {e(p["nom"])} depuis la Tunisie</h1>
+  <p class="intro">{e(p["visa"])}. Dossier reçu par {prest_lien}, décision : {e(p["decide"])}.</p>
+  {etat(p)}
+</div></section>
+<main class="wrap chevauche">
+  <section class="carte" aria-labelledby="etapes-titre">
+    <h2 id="etapes-titre">En 3 étapes</h2>
+    {ecrans(p["etapes"], "etapes-" + p["id"])}
+    {aussi}
+  </section>
+  {boutons_achat(p["id"], p["nom"])}
+  {replie("Rendez-vous", rv_html, ouvert=True)}
+  {replie("Où déposer le dossier", depots, len(p["depots"]))}
+  {replie("Combien ça coûte", frais, len(p["frais"]))}
+  {replie("Documents à préparer", docs, len(p["documents"]))}
+  {replie("Règles à connaître", regles, len(p["regles"]))}
+  {replie("Liens officiels", liens, len(p["liens"]))}
+  {replie("Sources et vérification", sources + f'<p class="petit">Dernière vérification : {date_fr(p["verifie_le"])}. <a href="/journal/">Journal des vérifications</a></p>', len(p["veille"]))}
+  <section class="carte pass-encart">
+    <h2>{ico("file-check", "ic-mini")} Votre dossier {e(p["nom"])}, sans erreur</h2>
+    <p>Liste à votre nom, rendez-vous écran par écran, contrôle du dossier avant le dépôt.</p>
+    {boutons_achat(p["id"], p["nom"])}
+    <p class="petit"><a href="/pass/exemple/" data-clic="gratuit-exemple">Voir d'abord le Pass d'exemple (gratuit) →</a></p>
+  </section>
+</main>
+"""
+    return page(p["chemin"], p["titre"], p["description"], corps, jsonld)
+
+
+def page_prestataire(k):
+    x = PREST[k]
+    lignes = []
+    for y in x["pays"]:
+        fiche = f' <a href="/{PAR_ID[y["fiche"]]["chemin"]}">Fiche {e(PAR_ID[y["fiche"]]["nom"])} →</a>' if y.get("fiche") else ""
+        lignes.append(f'<li>{ico("world", "ic-mini")}<span><b>{e(y["nom"])}</b> : {e(y["detail"])}. '
+                      f'<a href="{e(y["url"])}" rel="noopener" target="_blank" data-clic="gratuit-lien-officiel">Lien officiel</a>.{fiche}</span></li>')
+    conseils = "<ul class='puces'>" + "".join(f"<li>{e(c)}</li>" for c in x["conseils"]) + "</ul>"
+    jsonld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Visa Tunisie", "item": URL + "/"},
+        {"@type": "ListItem", "position": 2, "name": x["nom"] + " Tunisie", "item": f'{URL}/{x["chemin"]}'}]}
+    corps = f"""<section class="hero"><div class="wrap">
+  {fil((None, x["nom"] + " Tunisie"))}
+  <h1>{e(x["titre"])}</h1>
+  <p class="intro">{e(x["nom"])} reçoit les dossiers ; seul le consulat décide. Le rendez-vous se prend uniquement sur le lien officiel.</p>
+  <p class="etat etat-ok">{ico("shield-check", "ic-mini")} Vérifié le {date_fr(MAJ)}</p>
+</div></section>
+<main class="wrap chevauche">
+  <section class="carte" aria-labelledby="etapes-titre">
+    <h2 id="etapes-titre">En 3 étapes</h2>
+    {ecrans(x["etapes"], "etapes-" + k)}
+  </section>
+  {replie("Pays traités par " + x["nom"] + " en Tunisie", "<ul class='lignes'>" + "".join(lignes) + "</ul>", len(x["pays"]), ouvert=True)}
+  {replie("Conseils", conseils, len(x["conseils"]))}
+  {boutons_achat()}
+</main>
+"""
+    return page(x["chemin"], x["titre"], x["description"], corps, jsonld)
+
+
+def page_pass():
+    v, a = SITE["pass"]["visa"], SITE["pass"]["agence"]
+    choix = "".join(f'<option value="{p["id"]}">{e(p["nom"])}</option>' for p in PAYS)
+
+    def offre(cle, o, classe):
+        return (f'<article class="carte offre {classe}"><h2>{e(o["nom"])}</h2><p class="prix">{o["prix"]} DT <span>/ {e(o["duree"])}</span></p>'
+                f'<p class="pour">{e(o["pour"])}</p><ul class="cases">' + "".join(f"<li>{e(c)}</li>" for c in o["contenu"]) + "</ul>"
+                f'<button type="button" class="btn or large" data-acheter="{cle}">{ico("shopping-cart", "ic-mini")} Acheter</button></article>')
+    c = SITE["comparatif"]
+    tableau = ("<div class='tableau-defile'><table class='comparatif'><thead><tr><th></th>" + "".join(f"<th>{e(x)}</th>" for x in c["colonnes"]) +
+               "</tr></thead><tbody>" + "".join("<tr>" + "".join(f"<td>{e(x)}</td>" for x in l) + "</tr>" for l in c["lignes"]) + "</tbody></table></div>"
+               f'<p class="note">{e(c["erreur"])}</p>')
+    prot = "<ol class='etapes-courtes'>" + "".join(f"<li>{e(x)}</li>" for x in SITE["protections"]) + "</ol>"
+    corps = f"""<section class="hero"><div class="wrap">
+  {fil((None, "Pass Visa"))}
+  <h1>Pass Visa : votre dossier sans erreur</h1>
+  <p class="intro">Un guide à votre nom pour UN pays : documents, rendez-vous écran par écran, contrôle avant le dépôt.</p>
+</div></section>
+<main class="wrap chevauche">
+  <section class="carte">
+    <label for="pass-pays">Votre pays</label>
+    <select id="pass-pays" name="pays">{choix}</select>
+  </section>
+  <div class="offres">{offre("visa", v, "principale")}{offre("agence", a, "")}</div>
+  <section class="carte achat-bientot" id="achat-bientot" hidden role="status" tabindex="-1">
+    <h2>{ico("clock", "ic-mini")} Merci, votre demande est comptée</h2>
+    <p>Le paiement en ligne ouvre très bientôt. Rien n'est enregistré à votre nom.</p>
+    <p>En attendant, le Pass d'exemple est ouvert à tous.</p>
+    <div class="achat-ligne"><a class="btn" href="/pass/exemple/" data-clic="gratuit-exemple">Voir le Pass d'exemple</a>
+    <a class="btn second" href="/questions/" data-clic="gratuit-question">{ico("message-question", "ic-mini")} J'ai une question</a></div>
+  </section>
+  <div class="achat-ligne centre"><a class="btn second" href="/questions/" data-clic="gratuit-question">{ico("message-question", "ic-mini")} J'ai une question</a>
+  <a class="btn" href="/pass/exemple/" data-clic="gratuit-exemple">Voir le Pass d'exemple</a></div>
+  {replie("Agence, seul ou Pass Clicvia ?", tableau, ouvert=True)}
+  {replie("Les 7 protections du Pass", prot, len(SITE["protections"]))}
+  {replie("Ce que le Pass ne fait pas", "<ul class='puces'><li>Il ne réserve pas de rendez-vous à votre place : vous réservez vous-même, sur le site officiel.</li><li>Il ne garantit pas le visa : seul le consulat décide.</li><li>Il ne lit ni ne relit vos documents : le contrôle se fait sur votre téléphone, rien n'est envoyé.</li><li>Jamais de numéro de passeport demandé.</li></ul>", 4)}
+</main>
+"""
+    return page("pass/", "Pass Visa Tunisie : documents et rendez-vous pas à pas",
+                f"Pass Visa {v['prix']} DT : liste des documents à votre nom, rendez-vous écran par écran, contrôle du dossier, coût total. Un pays, une personne, 6 mois.",
+                corps, scripts=("pass.js",))
+
+
+def page_exemple():
+    x = SITE["exemple"]
+    p = PAR_ID[x["pays"]]
+    docs = "".join(f'<label class="case-doc"><input type="checkbox" name="doc" value="{e(d["id"])}"{" checked" if d["id"] in x["rempli"]["coches"] else ""}> <span>{e(d["texte"])}</span></label>' for d in x["documents"])
+    cout_lignes, total = [], 0
+    for c in x["cout"]:
+        if c.get("frais"):
+            f = next(y for y in p["frais"] if y["quoi"] == c["frais"])
+            total += f.get("dt", 0)
+            badge = "" if f["statut"] == "sur" else f' <span class="badge doute">environ, à confirmer sur le <a href="{e(f["source"])}" rel="noopener" target="_blank">site officiel</a></span>'
+            cout_lignes.append(f'<tr><td>{e(c["quoi"])}</td><td>environ {round(f.get("dt", 0))} DT{badge}</td></tr>')
+        else:
+            cout_lignes.append(f'<tr><td>{e(c["quoi"])}</td><td>{e(c["texte"])}</td></tr>')
+    cout = (f'<table class="cout"><tbody>{"".join(cout_lignes)}<tr class="total"><td>Total</td><td>environ {round(total)} DT + assurance + photos</td></tr></tbody></table>')
+    r = x["rempli"]
+    feuille = "".join(f'<li data-doc="{e(d["id"])}"><span class="carre" aria-hidden="true"></span>{e(d["texte"])}</li>' for d in x["documents"])
+    corps = f"""<section class="hero"><div class="wrap">
+  {fil(("pass/", "Pass Visa"), (None, "Pass d'exemple"))}
+  <h1>Pass d'exemple : visa France, tourisme, salarié</h1>
+  <p class="intro">Le Pass complet de <b>{e(x["nom"])}</b>, ouvert à tous. Le vôtre est identique, à votre nom.</p>
+  {etat(p)}
+</div></section>
+<main class="wrap chevauche" id="exemple" data-nom="{e(x["nom"])}" data-pays="{e(p["id"])}" data-coches="{e(",".join(x["rempli"]["coches"]))}">
+  <p class="nom-pass" aria-label="Titulaire du Pass">{ico("user-check", "ic-mini")} Pass de {e(x["nom"])} — France — {e(x["motif"])} — {e(x["situation"])}</p>
+  <section class="carte" aria-labelledby="rdv-titre">
+    <h2 id="rdv-titre">1. Le rendez-vous, écran par écran</h2>
+    {ecrans(x["ecrans"], "ecrans-exemple")}
+  </section>
+  <section class="carte" aria-labelledby="ctrl-titre" id="controle">
+    <h2 id="ctrl-titre">2. Contrôle du dossier</h2>
+    <p class="petit">Tout reste sur ce téléphone. Rien n'est envoyé. Aucun numéro de passeport.</p>
+    <form id="controle-form" novalidate>
+      <div class="ligne2">
+        <div class="champ"><label for="c-depart">Départ</label><input type="date" id="c-depart" name="depart" value="{r["depart"]}"></div>
+        <div class="champ"><label for="c-retour">Retour</label><input type="date" id="c-retour" name="retour" value="{r["retour"]}"></div>
+      </div>
+      <div class="ligne2">
+        <div class="champ"><label for="c-depot">Rendez-vous de dépôt</label><input type="date" id="c-depot" name="depot" value="{r["depot"]}"></div>
+        <div class="champ"><label for="c-assurance">Assurance couvre</label><select id="c-assurance" name="assurance"><option value="30000"{" selected" if r["assurance"] == "30000" else ""}>30 000 € ou plus</option><option value="0">moins de 30 000 €</option></select></div>
+      </div>
+      <div class="ligne2">
+        <div class="champ"><label for="c-pass-debut">Passeport délivré le</label><input type="date" id="c-pass-debut" name="pass_debut" value="{r["pass_debut"]}"></div>
+        <div class="champ"><label for="c-pass-fin">Passeport valable jusqu'au</label><input type="date" id="c-pass-fin" name="pass_fin" value="{r["pass_fin"]}"></div>
+      </div>
+      <fieldset class="docs"><legend>Documents prêts</legend>{docs}</fieldset>
+      <div class="achat-ligne"><button type="submit" class="btn">{ico("checklist", "ic-mini")} Contrôler le dossier</button>
+      <button type="button" class="btn second" id="controle-reset">Revenir à l'exemple</button></div>
+    </form>
+    <div id="controle-resultat" class="controle-resultat" role="status" aria-live="polite"></div>
+  </section>
+  <section class="carte" aria-labelledby="cout-titre">
+    <h2 id="cout-titre">3. Coût total</h2>
+    {cout}
+  </section>
+  <section class="carte feuille" id="feuille" aria-labelledby="feuille-titre">
+    <h2 id="feuille-titre">4. Feuille à imprimer</h2>
+    <p class="feuille-nom">{e(x["nom"])} — visa France, tourisme — à présenter dans cet ordre</p>
+    <ol class="feuille-liste">{feuille}</ol>
+    <p class="petit">Vérifié le {date_fr(p["verifie_le"])} · visa.clicvia.com · site indépendant, non officiel</p>
+    <button type="button" class="btn second" id="imprimer">{ico("printer", "ic-mini")} Imprimer la feuille</button>
+  </section>
+  <section class="carte pass-encart">
+    <h2>Le même Pass, à votre nom</h2>
+    <p>Votre pays, votre situation, vos dates : {SITE["pass"]["visa"]["prix"]} DT pour 6 mois.</p>
+    {boutons_achat()}
+  </section>
+  <div class="feuille-entete" aria-hidden="true">Pass de {e(x["nom"])} · visa.clicvia.com · usage personnel</div>
+</main>
+"""
+    return page("pass/exemple/", "Pass d'exemple visa France : documents et rendez-vous",
+                "Exemple complet ouvert à tous : visa France, tourisme, salarié. Rendez-vous écran par écran, contrôle du dossier, coût total en dinars, feuille à imprimer.",
+                corps, scripts=("controle.js",))
+
+
+def page_questions():
+    choix = "".join(f'<button type="button" class="btn second" data-q-pays="{p["id"]}">{e(p["nom"])}</button>' for p in PAYS)
+    corps = f"""<section class="hero"><div class="wrap">
+  {fil((None, "J'ai une question"))}
+  <h1>J'ai une question sur mon visa</h1>
+  <p class="intro">Touchez votre pays, puis votre question. Les réponses viennent des pages officielles, avec leur date.</p>
+</div></section>
+<main class="wrap chevauche">
+  <section class="carte" id="q-menu" aria-live="polite">
+    <h2 id="q-titre">1. Votre pays</h2>
+    <div class="q-boutons" id="q-pays">{choix}</div>
+    <div id="q-sujets" class="q-boutons" hidden></div>
+    <div id="q-reponse" class="q-reponse" hidden tabindex="-1"></div>
+  </section>
+  <section class="carte">
+    <h2>Votre question n'est pas dans la liste ?</h2>
+    <p>Écrivez-la dans « Votre avis » : elle sera ajoutée au menu, sans votre nom.</p>
+    <p><a class="btn second" href="/#avis" data-clic="gratuit-question-hors-menu">Écrire ma question</a></p>
+  </section>
+  <noscript><div class="carte"><p>Les réponses sont aussi sur chaque fiche pays : {" · ".join(f'<a href="/{p["chemin"]}">{e(p["nom"])}</a>' for p in PAYS)}.</p></div></noscript>
+</main>
+"""
+    return page("questions/", "Questions sur le visa depuis la Tunisie",
+                "Réponses courtes et datées aux questions sur le visa depuis la Tunisie : où déposer, combien ça coûte, quels documents, comment prendre rendez-vous.",
+                corps, scripts=("questions.js",))
+
+
+def page_journal():
+    lignes = "".join(f'<li><b>{date_fr(j["date"])}</b> — {e(j["pays"])} : {e(j["texte"])}</li>' for j in sorted(JOURNAL, key=lambda j: j["date"], reverse=True)[:200])
+    etats = "".join(f'<li>{ico("shield-check" if p.get("etat") != "en_verification" else "clock", "ic-mini")}<span><a href="/{p["chemin"]}">{e(p["nom"])}</a> : '
+                    f'{"vérifié le " + date_fr(p["verifie_le"]) if p.get("etat") != "en_verification" else "en cours de vérification"}</span></li>' for p in PAYS)
+    corps = f"""<section class="hero"><div class="wrap">
+  {fil((None, "Journal des vérifications"))}
+  <h1>Journal des vérifications</h1>
+  <p class="intro">Ce qui a été vérifié, et ce qui a changé sur les pages officielles, jour après jour.</p>
+</div></section>
+<main class="wrap chevauche">
+  {replie("État des fiches", "<ul class='lignes'>" + etats + "</ul>", len(PAYS), ouvert=True)}
+  {replie("Changements et vérifications", "<ul class='journal'>" + lignes + "</ul>", len(JOURNAL), ouvert=True)}
+  <section class="carte"><h2>Comment c'est vérifié</h2>
+  <p>Un robot relit chaque jour les pages officielles qui l'autorisent. Les autres sont contrôlées par notre Veille IA.</p>
+  <p><a href="/a-propos/">Méthode et sources →</a></p></section>
+</main>
+"""
+    return page("journal/", "Journal des vérifications — Visa Tunisie",
+                "Journal daté des vérifications des pages officielles de visa (France, Italie, Allemagne, Espagne, Canada, États-Unis, Royaume-Uni) depuis la Tunisie.", corps)
+
+
+def page_arnaques():
+    corps = f"""<section class="hero"><div class="wrap">
+  {fil((None, "Arnaques à éviter"))}
+  <h1>Rendez-vous visa : les arnaques à éviter</h1>
+  <p class="intro">Les ambassades le répètent : le rendez-vous ne s'achète pas. Voici les pièges connus.</p>
+</div></section>
+<main class="wrap chevauche">
+  <section class="carte"><h2>{ico("alert-triangle", "ic-mini")} 4 règles</h2>
+  <ul class="puces">{"".join(f"<li>{e(a)}</li>" for a in SITE["arnaques"])}</ul></section>
+  {replie("Ce que disent les pages officielles", "<ul class='puces'><li>Ambassade des États-Unis : des arnaques aux frais de visa existent en Tunisie ; paiement seulement chez Attijari Bank. <a href='https://tn.usembassy.gov/visas/nonimmigrant-visas/' rel='noopener' target='_blank'>Page officielle</a></li><li>Ambassade d'Italie : elle met en garde contre ceux qui vendent des rendez-vous. <a href='https://ambtunisi.esteri.it/fr/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/dove-chiedere-un-visto/' rel='noopener' target='_blank'>Page officielle</a></li><li>Canada : méfiez-vous des faux sites et de ceux qui promettent d'accélérer le rendez-vous. <a href='https://www.canada.ca/en/immigration-refugees-citizenship/services/protect-fraud/internet-email-telephone.html' rel='noopener' target='_blank'>Page officielle</a></li></ul>", 3, ouvert=True)}
+  {replie("Les seuls liens à utiliser", "<ul class='lignes'>" + "".join(f'<li>{ico("world", "ic-mini")}<a href="/{p["chemin"]}">Visa {e(p["nom"])} : liens officiels</a></li>' for p in PAYS) + "</ul>", len(PAYS))}
+  {boutons_achat()}
+</main>
+"""
+    return page("arnaques/", "Rendez-vous visa Tunisie : arnaques à éviter",
+                "Rendez-vous TLScontact, VFS ou BLS vendus, faux sites, faux paiements : les arnaques connues en Tunisie et les seuls liens officiels à utiliser.", corps)
+
+
+def page_a_propos():
+    robots = sorted({re.sub(r"^https?://(www\.)?", "", s["url"]).split("/")[0] for p in PAYS for s in p["veille"] if s["robot"]})
+    jamais = "VFS Global, TLScontact, France-Visas, le site de l'ambassade d'Autriche, ni aucun système de rendez-vous"
+    corps = f"""<section class="hero"><div class="wrap">
+  {fil((None, "Comment fonctionne le site ?"))}
+  <h1>Comment fonctionne le site ?</h1>
+  <p class="intro">Un site indépendant et non officiel qui rassemble, pays par pays, les informations des pages officielles.</p>
+</div></section>
+<main class="wrap chevauche" id="fonctionnement">
+  {replie("Qui sommes-nous ?", "<p>Visa Tunisie fait partie de Clicvia, qui réunit des services pratiques pour la Tunisie. Nous n'avons aucun lien avec les ambassades ni avec les prestataires (TLScontact, VFS Global, BLS, Almaviva).</p><p>Nous ne vendons ni rendez-vous ni visa. Nous n'encaissons aucun frais de visa. Seul le consulat décide.</p>", ouvert=True)}
+  {replie("D'où viennent les informations ?", "<p>Uniquement des pages officielles : ambassades, ministères, prestataires officiels. Chaque information a son lien.</p><p>Une information lue sur la page officielle porte le badge « vérifié ». Sinon : « à confirmer » ou « à vérifier sur le site officiel ».</p>")}
+  {replie("Comment c'est tenu à jour", "<p>Un robot relit chaque jour les pages officielles qui l'autorisent (" + e(", ".join(robots)) + "), en respectant leurs règles (robots.txt).</p><p>Une page qui change : la fiche passe « en cours de vérification » et le changement est noté au <a href='/journal/'>journal</a>.</p><p>Jamais lus par un robot : " + e(jamais) + ". Ceux-là sont contrôlés par notre Veille IA, par recherche web.</p>")}
+  {replie("Vos données", "<p>Aucun compte. Le contrôle du dossier se fait sur votre téléphone : rien n'est envoyé. Nous ne demandons jamais de numéro de passeport ni d'identifiant.</p><p>Visites comptées sans cookie (GoatCounter).</p>")}
+  {replie("Ce que nous ne ferons jamais", "<ul class='puces'><li>Réserver un rendez-vous à votre place, ou surveiller les créneaux par robot.</li><li>Vendre un rendez-vous ou promettre un visa.</li><li>Imiter un site officiel (ni drapeau, ni emblème).</li></ul>", 3)}
+</main>
+"""
+    return page("a-propos/", "Comment fonctionne Visa Tunisie ? Méthode et sources",
+                "Site indépendant et non officiel : sources officielles uniquement, vérification quotidienne des pages qui l'autorisent, rien de personnel envoyé.", corps)
+
+
+# ------------------------------------------------------------------ fichiers techniques --------------------------------------
+def reponses():
+    """Réponses du menu « J'ai une question » (page questions/ ET futur robot Telegram) tirées des mêmes fiches."""
+    out = {"maj": MAJ, "pays": []}
+    for p in PAYS:
+        def txt(x):
+            v = x.get("montant") or x.get("adresse") or x.get("texte") or ""
+            if x["statut"] == "sur":
+                return v
+            if x["statut"] == "confirmer" and v:
+                return v + " (à confirmer sur le site officiel)"
+            return "À vérifier sur le site officiel"
+        out["pays"].append({
+            "id": p["id"], "nom": p["nom"], "fiche": URL + "/" + p["chemin"], "verifie_le": p["verifie_le"], "etat": p.get("etat", "a_jour"),
+            "officiel": p["liens"][0]["url"],
+            "sujets": [
+                {"id": "ou", "question": "Où déposer le dossier ?", "reponse": [f'{x["ville"]} : {txt(x)}' for x in p["depots"]]},
+                {"id": "cout", "question": "Combien ça coûte ?", "reponse": [f'{x["quoi"]} : {txt(x)}' for x in p["frais"]]},
+                {"id": "docs", "question": "Quels documents ?", "reponse": p["documents"] + ([p["documents_note"]] if p.get("documents_note") else [])},
+                {"id": "rdv", "question": "Comment prendre rendez-vous ?", "reponse": [x["texte"] for x in p["etapes"]] + [txt(p["rendez_vous"])]},
+                {"id": "regles", "question": "Quelles règles connaître ?", "reponse": p["regles"]},
+            ]})
+    return json.dumps(out, ensure_ascii=False, indent=1) + "\n"
+
+
+def sitemap(pages):
+    lignes = "".join(f"<url><loc>{URL}/{c}</loc><lastmod>{MAJ}</lastmod></url>\n" for c in pages)
+    return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{lignes}</urlset>\n'
+
+
+def llms():
+    pays = "".join(f'- [Visa {p["nom"]} depuis la Tunisie]({URL}/{p["chemin"]}) : {p["description"]}\n' for p in PAYS)
+    prest = "".join(f'- [{PREST[k]["titre"]}]({URL}/{PREST[k]["chemin"]}) : {PREST[k]["description"]}\n' for k in ("tlscontact", "vfs", "bls"))
+    return f"""# Visa Tunisie — rendez-vous TLS, VFS, BLS et documents
+
+> Aide au visa depuis la Tunisie, pays par pays : qui reçoit le dossier (TLScontact, VFS Global, BLS, Almaviva, ambassade), lien officiel du rendez-vous, adresse de dépôt, frais, documents et règles. Chaque fiche a sa date de vérification et ses liens officiels ; une information non lue sur une page officielle est marquée « à confirmer ».
+
+Site indépendant et non officiel, publié par Clicvia (https://clicvia.com/). Adresse : {URL}/ . Langue : français.
+
+## Pays
+{pays}
+## Prestataires
+{prest}
+## Autres pages
+- [Pass d'exemple]({URL}/pass/exemple/) : exemple complet ouvert à tous (visa France, tourisme, salarié).
+- [Arnaques à éviter]({URL}/arnaques/) : le rendez-vous ne s'achète pas ; seuls liens officiels.
+- [Journal des vérifications]({URL}/journal/) : changements des pages officielles, datés.
+- [Comment fonctionne le site ?]({URL}/a-propos/) : sources, méthode, vérification quotidienne.
+
+## À savoir
+- Site non officiel : la page officielle indiquée fait foi. Nous ne vendons ni rendez-vous ni visa.
+- Pour citer : « Visa Tunisie » ({URL.replace("https://", "")}) avec le lien de la page utilisée.
+- Les assistants IA qui citent leur source sont les bienvenus ; l'aspiration du contenu pour entraîner un modèle n'est pas autorisée (voir robots.txt).
+"""
+
+
+def tout():
+    pages = {"index.html": accueil()}
+    for p in PAYS:
+        pages[p["chemin"] + "index.html"] = page_pays(p)
+    for k in ("tlscontact", "vfs", "bls"):
+        pages[PREST[k]["chemin"] + "index.html"] = page_prestataire(k)
+    pages["pass/index.html"] = page_pass()
+    pages["pass/exemple/index.html"] = page_exemple()
+    pages["questions/index.html"] = page_questions()
+    pages["journal/index.html"] = page_journal()
+    pages["arnaques/index.html"] = page_arnaques()
+    pages["a-propos/index.html"] = page_a_propos()
+    pages["assets/reponses.json"] = reponses()
+    indexables = [c[:-len("index.html")] for c in pages if c.endswith("index.html")]
+    if (RACINE / "video" / "index.html").exists():
+        indexables.append("video/")
+    pages["sitemap.xml"] = sitemap(sorted(indexables, key=lambda c: (c.count("/"), c)))
+    pages["llms.txt"] = llms()
+    return pages
+
+
+def main():
+    verifier = "--verifier" in sys.argv
+    diff = []
+    for chemin, contenu in tout().items():
+        f = RACINE / chemin
+        ancien = f.read_text(encoding="utf-8") if f.exists() else None
+        if ancien != contenu:
+            diff.append(chemin)
+            if not verifier:
+                f.parent.mkdir(parents=True, exist_ok=True)
+                f.write_text(contenu, encoding="utf-8", newline="\n")
+    if verifier:
+        if diff:
+            print("DÉFAUT pages pas à jour (lancer python tools/construire.py) : " + ", ".join(diff))
+            sys.exit(1)
+        print("Pages à jour.")
+    else:
+        print(f"{len(diff)} fichier(s) écrit(s)" + (" : " + ", ".join(diff) if diff else ""))
+
+
+if __name__ == "__main__":
+    main()

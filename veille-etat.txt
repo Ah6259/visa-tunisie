@@ -1,0 +1,7 @@
+ok veille-visa-allemagne
+ok veille-visa-canada
+ok veille-visa-espagne
+ok veille-visa-etats-unis
+ok veille-visa-france (aucune page lisible par robot : Veille IA)
+ok veille-visa-italie
+ok veille-visa-royaume-uni

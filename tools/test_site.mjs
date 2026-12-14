@@ -1,0 +1,179 @@
+// Tests du site Visa Tunisie (jsdom, sans réseau), lancés à chaque envoi (tests.yml) et avant toute publication.
+// Contenu, SEO, sécurité (§ 75), règles d'Ahmed (non officiel, étapes ≤ 12 mots, chiffres non vérifiés jamais « sûrs », aucun concurrent,
+// jamais de numéro de passeport), une seule langue (§ 73), liens internes, scripts (étapes une par écran, contrôle du dossier, questions,
+// « Acheter »). SABOTAGES=1 : chaque sabotage d'une copie doit être vu.
+import { readFileSync, existsSync, readdirSync, statSync } from "fs";
+import { join, dirname } from "path";
+import { fileURLToPath } from "url";
+import { createRequire } from "module";
+const require = createRequire(import.meta.url);
+const { JSDOM } = require("jsdom");
+
+const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..");
+const lire = f => readFileSync(join(RACINE, f), "utf8");
+const pays = readdirSync(join(RACINE, "donnees/pays")).map(f => JSON.parse(lire("donnees/pays/" + f)));
+const site = JSON.parse(lire("donnees/site.json"));
+let erreurs = [];
+const ok = (c, t) => { if (!c) erreurs.push(t); return c; };
+
+function pagesHtml(dossier = "") {
+  const out = [];
+  for (const n of readdirSync(join(RACINE, dossier))) {
+    if (/^(node_modules|tools|donnees|\.git|\.github|assets)$/.test(n)) continue;
+    const c = join(dossier, n);
+    if (statSync(join(RACINE, c)).isDirectory()) out.push(...pagesHtml(c));
+    else if (n === "index.html") out.push(c.replace(/\\/g, "/"));
+  }
+  return out;
+}
+const CONCURRENTS = /axa[- ]schengen|izivisas|europevisacheck|atlys|visahq|visaguide|schengenvisainfo|traveltodo|fikrat ?safar|visa-algerie|lesafriques/i;
+
+function controlerPage(chemin, h) {
+  const d = new JSDOM(h).window.document;
+  const ici = "/" + chemin.replace(/index\.html$/, "");
+  ok(d.documentElement.lang === "fr", `${chemin} : <html lang="fr"> attendu`);
+  ok(d.querySelectorAll("h1").length === 1, `${chemin} : un seul h1`);
+  const t = d.title;
+  ok(t.length >= 20 && t.length <= 60, `${chemin} : titre de 20 à 60 caractères (${t.length})`);
+  const desc = d.querySelector('meta[name="description"]')?.content || "";
+  ok(desc.length >= 50 && desc.length <= 155, `${chemin} : description de 50 à 155 caractères (${desc.length})`);
+  ok(d.querySelector('link[rel="canonical"]')?.href === "https://visa.clicvia.com" + ici, `${chemin} : canonical`);
+  ok(d.querySelector('meta[http-equiv="content-language"]')?.content === "fr", `${chemin} : content-language`);
+  ok(!d.querySelector('link[hreflang]') && !/\?lang=/.test(h), `${chemin} : une seule langue (aucun hreflang ni ?lang=)`);
+  ok(/noai, noimageai/.test(d.querySelector('meta[name="robots"]')?.content || ""), `${chemin} : meta noai`);
+  const csp = d.querySelector('meta[http-equiv="Content-Security-Policy"]')?.content || "";
+  ok(/object-src 'none'/.test(csp) && /base-uri 'self'/.test(csp) && !/unsafe-inline|unsafe-eval/.test(csp), `${chemin} : CSP stricte`);
+  for (const s of d.querySelectorAll("script")) {
+    const src = s.getAttribute("src");
+    if (!src) ok(s.type === "application/ld+json", `${chemin} : script dans la page (interdit)`);
+    else ok(src.startsWith("/assets/") || src === "https://gc.zgo.at/count.js", `${chemin} : script externe non permis ${src}`);
+  }
+  ok(!!d.querySelector('script[data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count"]'), `${chemin} : GoatCounter`);
+  ok(d.querySelector(".non-officiel")?.textContent.includes("non officiel"), `${chemin} : mention « non officiel »`);
+  ok(!!d.querySelector('button.partager'), `${chemin} : bouton Partager`);
+  ok(!!d.querySelector('a[href="https://clicvia.com/"]') && !!d.querySelector('a[href="https://clicvia.com/confidentialite/"]') && !!d.querySelector('a[href="https://clicvia.com/conditions/"]'), `${chemin} : liens portail / confidentialité / conditions`);
+  ok(!CONCURRENTS.test(d.body.textContent + h), `${chemin} : nom d'un concurrent`);
+  ok(!/drapeau officiel|emblème officiel|site officiel de l'ambassade/i.test(d.body.textContent), `${chemin} : ne doit pas se présenter comme officiel`);
+  ok(!d.querySelector('input[name*="passeport" i]:not([type="date"]), input[name*="passport" i]'), `${chemin} : champ de numéro de passeport interdit`);
+  for (const a of d.querySelectorAll("a[href]")) {
+    const href = a.getAttribute("href");
+    if (/^https?:/.test(href)) { ok(/noopener/.test(a.rel || ""), `${chemin} : lien externe sans noopener ${href}`); continue; }
+    if (/^(mailto|tel):/.test(href)) continue;
+    const u = new URL(href, "https://visa.clicvia.com" + ici);
+    if (u.hostname !== "visa.clicvia.com") continue;
+    const f = u.pathname.endsWith("/") ? u.pathname + "index.html" : u.pathname;
+    ok(existsSync(join(RACINE, f)), `${chemin} : lien interne cassé ${href}`);
+  }
+  for (const im of d.querySelectorAll("img")) ok(im.hasAttribute("alt"), `${chemin} : image sans alt`);
+  // § 30 : nombre + unité jamais coupés dans le texte visible
+  const texte = d.body.textContent;
+  ok(!/\d (DT|€|CAD|USD|£)(?!\w)/.test(texte), `${chemin} : espace ordinaire entre un nombre et son unité (§ 30) : ${(texte.match(/.{0,20}\d (DT|€|CAD|USD|£)(?!\w).{0,5}/) || [""])[0]}`);
+  return d;
+}
+
+function controlerDonnees() {
+  ok(pays.length === 7, "7 pays prioritaires attendus");
+  for (const p of pays) {
+    for (const x of [...p.etapes]) ok(x.texte.split(/\s+/).length <= 12, `${p.id} : étape de plus de 12 mots « ${x.texte} »`);
+    for (const x of [...p.frais, ...p.depots, p.rendez_vous]) ok(["sur", "confirmer", "verifier"].includes(x.statut), `${p.id} : statut inconnu`);
+    ok(/^\d{4}-\d{2}-\d{2}$/.test(p.verifie_le), `${p.id} : date « vérifié le »`);
+    // un chiffre non vérifié n'est jamais affiché comme sûr : la page montre un badge « à confirmer / à vérifier » pour chacun
+    const h = lire(p.chemin + "index.html"), d = new JSDOM(h).window.document;
+    const doutes = [...p.frais, ...p.depots, p.rendez_vous].filter(x => x.statut !== "sur").length;
+    ok(d.querySelectorAll(".badge.doute").length >= doutes, `${p.id} : ${doutes} information(s) non vérifiée(s) mais seulement ${d.querySelectorAll(".badge.doute").length} badge(s)`);
+    for (const x of p.frais.filter(x => x.statut === "verifier")) ok(!x.montant, `${p.id} : montant NON VÉRIFIÉ écrit (${x.quoi})`);
+    ok(d.body.textContent.includes("Vérifié le") || d.body.textContent.includes("En cours de vérification"), `${p.id} : « vérifié le » absent`);
+  }
+  for (const x of site.exemple.ecrans) ok(x.texte.split(/\s+/).length <= 12, `exemple : étape de plus de 12 mots « ${x.texte} »`);
+  const rep = JSON.parse(lire("assets/reponses.json"));
+  ok(rep.pays.length === pays.length && rep.pays.every(r => r.sujets.length >= 4), "reponses.json : une entrée complète par pays");
+  for (const r of rep.pays) {
+    const p = pays.find(x => x.id === r.id);
+    const cout = r.sujets.find(s => s.id === "cout").reponse.join(" ");
+    for (const f of p.frais.filter(f => f.statut !== "sur")) ok(cout.includes("site officiel"), `reponses.json ${p.id} : « ${f.quoi} » non vérifié sans renvoi au site officiel`);
+  }
+}
+
+async function scripts() {
+  const page = async (chemin, ...fichiers) => {
+    const dom = new JSDOM(lire(chemin), { url: "https://visa.clicvia.com/" + chemin.replace(/index\.html$/, ""), runScripts: "outside-only", pretendToBeVisual: true });
+    const w = dom.window; w.compte = [];
+    w.goatcounter = { count: o => w.compte.push(o.path) };
+    w.print = () => { w.imprime = true; };
+    for (const f of ["assets/page.js", ...fichiers]) w.eval(lire(f));
+    w.goatcounter.count = o => w.compte.push(o.path);
+    await new Promise(r => setTimeout(r, 20));
+    return w;
+  };
+  // étapes une par écran
+  let w = await page("visa-france/index.html");
+  const ol = w.document.querySelector("[data-ecrans]");
+  ok(ol.classList.contains("un-a-un") && w.document.querySelectorAll(".ecran.actif").length === 1, "étapes : une seule visible à la fois");
+  w.document.querySelector('.ecrans-nav [data-sens="1"]').click();
+  ok(w.document.querySelectorAll(".ecran")[1].classList.contains("actif"), "étapes : « Suivant » ne montre pas l'étape 2");
+  w.document.querySelector('a[data-clic^="pass-vers-achat"]').click();
+  ok(w.compte.some(p => p === "/visa-tunisie/clic/pass-vers-achat-france"), "clic vers le Pass non compté : " + w.compte.join(","));
+  // contrôle du dossier (exemple pré-rempli : passeport trop court + attestation de congé manquante)
+  w = await page("pass/exemple/index.html", "assets/controle.js");
+  const res = w.document.getElementById("controle-resultat");
+  ok(/2 points à corriger/.test(res.textContent), "exemple : contrôle rempli attendu avec 2 points à corriger, vu : " + res.textContent.slice(0, 120));
+  ok(/Passeport trop court/.test(res.textContent) && /attestation de congé/i.test(res.textContent), "exemple : les 2 points attendus");
+  ok(w.document.getElementById("c-assurance").value === "30000", "exemple : assurance pré-remplie à 30 000 €");
+  const V = w.VisaControle.verifier;
+  const bon = { depart: "2027-05-10", retour: "2027-05-24", depot: "2027-04-12", pass_debut: "2019-03-02", pass_fin: "2028-01-01", assurance: "30000", docs: ["a"], tousDocs: [{ id: "a", texte: "A" }] };
+  ok(V(bon).length === 0, "contrôle : un dossier bon doit avoir le feu vert " + V(bon).join(" | "));
+  ok(V({ ...bon, depot: "2027-05-01" }).some(t => /trop tard/.test(t)), "contrôle : dépôt moins de 15 jours avant");
+  ok(V({ ...bon, depot: "2026-10-01" }).some(t => /trop tôt/.test(t)), "contrôle : dépôt plus de 6 mois avant");
+  ok(V({ ...bon, retour: "2027-09-10" }).some(t => /90 jours/.test(t)), "contrôle : séjour de plus de 90 jours");
+  ok(V({ ...bon, pass_debut: "2016-01-01" }).some(t => /10 ans/.test(t)), "contrôle : passeport de plus de 10 ans");
+  ok(V({ ...bon, assurance: "0" }).some(t => /Assurance/.test(t)), "contrôle : assurance trop faible");
+  ok(V({ ...bon, docs: [] }).some(t => /Document manquant/.test(t)), "contrôle : document manquant");
+  w.document.querySelector('input[value="conge"]').click();
+  w.document.getElementById("c-pass-fin").value = "2028-01-01";
+  w.document.getElementById("controle-form").dispatchEvent(new w.Event("submit", { cancelable: true }));
+  ok(/Feu vert/.test(res.textContent), "contrôle : après correction, feu vert attendu");
+  const garde = JSON.parse(w.localStorage.getItem("visa-controle-exemple") || "{}");
+  ok(garde.pass_fin === "2028-01-01" && !JSON.stringify(garde).match(/[A-Z]\d{6,}/), "contrôle : gardé sur l'appareil, sans numéro");
+  w.document.getElementById("imprimer").click();
+  ok(w.imprime, "feuille : « Imprimer » ne lance pas l'impression");
+  // Acheter
+  w = await page("pass/index.html", "assets/pass.js");
+  w.document.getElementById("pass-pays").value = "italie";
+  w.document.querySelector('[data-acheter="visa"]').click();
+  ok(!w.document.getElementById("achat-bientot").hidden, "Acheter : rien ne se passe à l'écran");
+  ok(w.compte.includes("/visa-tunisie/clic/pass-acheter-visa-italie") && w.compte.includes("/visa-tunisie/demande/italie"), "Acheter : clic et demande non comptés " + w.compte.join(","));
+  // questions
+  w = await page("questions/index.html");
+  w.fetch = async () => ({ ok: true, json: async () => JSON.parse(lire("assets/reponses.json")) });
+  w.eval(lire("assets/questions.js"));
+  w.document.querySelector('[data-q-pays="espagne"]').click();
+  await new Promise(r => setTimeout(r, 20));
+  const sujets = w.document.querySelectorAll("#q-sujets button");
+  ok(sujets.length >= 4, "questions : pas de boutons de sujets après le choix du pays");
+  sujets[1].click();
+  ok(/57,810/.test(w.document.getElementById("q-reponse").textContent), "questions : la réponse « coût » Espagne doit venir de la fiche (57,810 DT)");
+}
+
+async function tout() {
+  erreurs = [];
+  const liste = pagesHtml();
+  ok(liste.length >= 17, "pages attendues : " + liste.length);
+  for (const c of liste) controlerPage(c, lire(c));
+  controlerDonnees();
+  await scripts();
+  const rb = lire("robots.txt");
+  ok(/User-agent: GPTBot[\s\S]*?Disallow: \//.test(rb) && /User-agent: Claude-User[\s\S]*?Allow: \//.test(rb) && rb.includes("Sitemap: https://visa.clicvia.com/sitemap.xml"), "robots.txt");
+  ok(lire("CNAME").trim() === "visa.clicvia.com", "CNAME");
+  const sm = lire("sitemap.xml");
+  for (const c of liste) ok(sm.includes("<loc>https://visa.clicvia.com/" + c.replace(/index\.html$/, "") + "</loc>"), "sitemap : manque " + c);
+  // aucun secret
+  const tous = [];
+  const parcourir = d => { for (const n of readdirSync(join(RACINE, d))) { if (/^(node_modules|\.git)$/.test(n)) continue; const c = join(d, n); statSync(join(RACINE, c)).isDirectory() ? parcourir(c) : /\.(js|mjs|py|json|html|yml|txt|md|toml)$/.test(n) && tous.push(c); } };
+  parcourir("");
+  for (const f of tous.filter(f => !/test_site\.mjs$/.test(f))) ok(!/(ghp_[A-Za-z0-9]{20,}|github_pat_|\b\d{8,10}:AA[A-Za-z0-9_-]{30,}|sk-[A-Za-z0-9]{20,}|BEGIN (RSA|OPENSSH) PRIVATE)/.test(lire(f)), "secret possible dans " + f);
+  return erreurs;
+}
+
+const e = await tout();
+if (e.length) { console.log("ÉCHEC test_site :\n  - " + e.join("\n  - ")); process.exit(1); }
+console.log("test_site : tout est bon");

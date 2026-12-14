@@ -1,0 +1,35 @@
+# À chaque modification publiée : tous les tests. En cas d'échec, GitHub envoie un e-mail.
+name: Tests
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md"]
+  workflow_dispatch:
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: npm install --no-save --no-package-lock jsdom@30
+      - name: Fichiers des robots valides (YAML)
+        run: |
+          pip install pyyaml
+          python -c "import yaml,glob;[yaml.safe_load(open(f,encoding='utf-8')) for f in glob.glob('.github/workflows/*.yml')]"
+      - name: Pages fabriquees a jour depuis les fiches
+        run: python tools/construire.py --verifier
+      - name: Tests du site
+        run: node tools/test_site.mjs
+      - name: Tests du robot de veille
+        run: python tools/test_veille.py
+      - name: Tests du robot Telegram
+        run: node telegram/test_worker.mjs

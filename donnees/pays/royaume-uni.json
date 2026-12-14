@@ -1,0 +1,114 @@
+{
+ "id": "royaume-uni",
+ "nom": "Royaume-Uni",
+ "ordre": 7,
+ "chemin": "visa-royaume-uni/",
+ "titre": "Visa UK Tunisie : demande en ligne et centre VFS",
+ "description": "Visa visiteur Royaume-Uni depuis la Tunisie : demande sur gov.uk, 135 £ pour 6 mois, rendez-vous chez VFS Global Tunis. Vérifié le 14/12/2026.",
+ "visa": "Standard Visitor visa (visiteur)",
+ "prestataire": "vfs",
+ "decide": "UK Visas and Immigration (gouvernement britannique)",
+ "etapes": [
+  {
+   "icone": "file-text",
+   "texte": "Faites la demande en ligne sur gov.uk et payez.",
+   "lien": "https://www.gov.uk/standard-visitor/apply-standard-visitor-visa",
+   "bouton": "Ouvrir gov.uk"
+  },
+  {
+   "icone": "calendar-event",
+   "texte": "Choisissez votre rendez-vous à la fin de la demande.",
+   "lien": "https://www.gov.uk/find-a-visa-application-centre",
+   "bouton": "Centres de dépôt"
+  },
+  {
+   "icone": "id",
+   "texte": "Au centre : passeport, empreintes, photo. Passeport rendu le jour même.",
+   "lien": "",
+   "bouton": ""
+  }
+ ],
+ "liens": [
+  {
+   "quoi": "Standard Visitor visa (gov.uk)",
+   "url": "https://www.gov.uk/standard-visitor"
+  },
+  {
+   "quoi": "Faire la demande",
+   "url": "https://www.gov.uk/standard-visitor/apply-standard-visitor-visa"
+  },
+  {
+   "quoi": "Trouver un centre de dépôt",
+   "url": "https://www.gov.uk/find-a-visa-application-centre"
+  },
+  {
+   "quoi": "Ai-je besoin d'un visa ? (outil officiel)",
+   "url": "https://www.gov.uk/check-uk-visa"
+  }
+ ],
+ "rendez_vous": {
+  "texte": "Le rendez-vous se choisit à la fin de la demande en ligne. Gratuit ou payant à Tunis : à vérifier.",
+  "statut": "confirmer",
+  "source": "https://www.gov.uk/standard-visitor/apply-standard-visitor-visa"
+ },
+ "depots": [
+  {
+   "ville": "Tunis",
+   "adresse": "VFS Global, Zen Building, rue du Lac du Tchad, Les Berges du Lac, 1053 Tunis",
+   "statut": "confirmer",
+   "source": "https://www.gov.uk/find-a-visa-application-centre",
+   "note": "Ancienne adresse (Leman Center, TLScontact) : ne plus l'utiliser."
+  }
+ ],
+ "frais": [
+  {
+   "quoi": "Visa visiteur 6 mois",
+   "montant": "135 £",
+   "statut": "sur",
+   "source": "https://www.gov.uk/standard-visitor",
+   "note": "Non remboursé en cas de refus"
+  },
+  {
+   "quoi": "Visa longue durée 2 ans",
+   "montant": "506 £",
+   "statut": "sur",
+   "source": "https://www.gov.uk/standard-visitor"
+  },
+  {
+   "quoi": "Montant en dinars",
+   "montant": "",
+   "statut": "verifier",
+   "source": "https://visa-fees.homeoffice.gov.uk/y/tunisia/tnd/visit/all"
+  }
+ ],
+ "documents": [
+  "Passeport valable",
+  "Dates du voyage, logement et coût prévu",
+  "Adresse, ancienneté, revenu annuel",
+  "Noms et dates de naissance des parents",
+  "Selon le cas : voyages des 10 dernières années, employeur, qui paie le voyage",
+  "Traduction certifiée de tout document qui n'est pas en anglais"
+ ],
+ "documents_note": "gov.uk liste les informations demandées dans le formulaire en ligne.",
+ "regles": [
+  "Demande au plus tôt 3 mois avant le voyage.",
+  "Décision en général sous 3 semaines après le rendez-vous.",
+  "Le visa est électronique (eVisa) : créez un compte UKVI pour y accéder."
+ ],
+ "veille": [
+  {
+   "url": "https://www.gov.uk/standard-visitor",
+   "robot": true
+  },
+  {
+   "url": "https://www.gov.uk/standard-visitor/apply-standard-visitor-visa",
+   "robot": true
+  },
+  {
+   "url": "https://www.gov.uk/find-a-visa-application-centre",
+   "robot": true
+  }
+ ],
+ "verifie_le": "2026-12-14",
+ "etat": "a_jour"
+}

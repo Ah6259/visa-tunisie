@@ -1,0 +1,158 @@
+"""Tests du robot de veille (sans réseau : pages simulées). Lancé à chaque envoi (tests.yml).
+Vérifie : 1er passage = empreintes gardées, date du jour ; page identique = « ok » ; changement CONFIRMÉ = fiche « en cours de
+vérification » + journal + DÉFAUT ; changement passager (relecture identique) = rien ; robots.txt qui interdit = page jamais lue ;
+page illisible 3 jours = DÉFAUT ; --valider remet la fiche à jour ; aucun site interdit (VFS, TLS, France-Visas, rendez-vous…) n'est
+marqué « robot: true » dans les fiches. Puis des SABOTAGES du robot : chacun doit être vu."""
+import json
+import pathlib
+import shutil
+import sys
+import tempfile
+
+ICI = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(ICI))
+import veille  # noqa: E402
+
+erreurs = []
+
+
+def ok(c, t):
+    if not c:
+        erreurs.append(t)
+    return c
+
+
+def monde(pages, robots=None, appels=None):
+    """lire(url) simulé : pages = {url: html} ; robots = {base: texte robots.txt}."""
+    def lire(u):
+        if appels is not None:
+            appels.append(u)
+        if u.endswith("/robots.txt"):
+            base = u[: -len("/robots.txt")]
+            return (200, (robots or {}).get(base, "User-agent: *\nAllow: /\n"))
+        v = pages.get(u)
+        if callable(v):
+            v = v()
+        return (200, v) if v is not None else (0, "")
+    return lire
+
+
+def preparer():
+    t = pathlib.Path(tempfile.mkdtemp())
+    shutil.copytree(ICI.parent / "donnees", t / "donnees")
+    (t / "donnees" / "veille.json").unlink(missing_ok=True)
+    veille.D, veille.ETAT, veille.SORTIE = t / "donnees", t / "donnees" / "veille.json", t / "veille-etat.txt"
+    veille._robots.clear()
+    return t
+
+
+def fiche(t, pid):
+    return json.loads((t / "donnees" / "pays" / f"{pid}.json").read_text(encoding="utf-8"))
+
+
+def scenario():
+    t = preparer()
+    urls = [s["url"] for f in (t / "donnees" / "pays").glob("*.json") for s in json.loads(f.read_text(encoding="utf-8"))["veille"] if s["robot"]]
+    pages = {u: f"<html><body><nav>menu</nav><main><h1>Visa</h1><p>Frais 90 € {i}</p></main></body></html>" for i, u in enumerate(urls)}
+    rien = lambda s: None
+    # 1. premier passage
+    veille.os.environ["VEILLE_AUJOURDHUI"] = "2026-12-15"
+    l = veille.passage(monde(pages), 0, rien)
+    ok(all(x.startswith("ok ") for x in l), "1er passage : tout doit être ok " + str(l))
+    ok(fiche(t, "allemagne")["verifie_le"] == "2026-12-15", "1er passage : date du jour non écrite (Allemagne)")
+    ok(fiche(t, "france")["verifie_le"] == "2026-12-14", "France (aucune page robot) : la date ne doit PAS avancer")
+    # 2. menu changé seulement (hors <main>) = pas un changement
+    u0 = next(u for u in urls if "diplo.de" in u)
+    pages[u0] = pages[u0].replace("<nav>menu</nav>", "<nav>autre menu</nav>")
+    veille._robots.clear(); veille.os.environ["VEILLE_AUJOURDHUI"] = "2026-12-16"
+    l = veille.passage(monde(pages), 0, rien)
+    ok("ok veille-visa-allemagne" in l, "menu changé = pas un changement de contenu")
+    # 3. changement passager : 1re lecture différente, relecture identique
+    vrai = pages[u0]; n = {"i": 0}
+    def passager():
+        n["i"] += 1
+        return vrai.replace("90 €", "95 €") if n["i"] == 1 else vrai
+    pages[u0] = passager
+    veille._robots.clear(); veille.os.environ["VEILLE_AUJOURDHUI"] = "2026-12-17"
+    l = veille.passage(monde(pages), 0, rien)
+    ok("ok veille-visa-allemagne" in l and fiche(t, "allemagne")["etat"] == "a_jour", "changement passager signalé à tort")
+    # 4. changement confirmé
+    pages[u0] = vrai.replace("90 €", "95 €")
+    veille._robots.clear(); veille.os.environ["VEILLE_AUJOURDHUI"] = "2026-12-18"
+    l = veille.passage(monde(pages), 0, rien)
+    f = fiche(t, "allemagne")
+    ok(f["etat"] == "en_verification", "changement confirmé : fiche pas « en cours de vérification »")
+    ok(f["verifie_le"] == "2026-12-17", "changement : la date « vérifié le » ne doit pas avancer")
+    ok(any(x.startswith("DÉFAUT veille-visa-allemagne") for x in l), "changement : pas de ligne DÉFAUT pour le carnet")
+    j = json.loads((t / "donnees" / "journal.json").read_text(encoding="utf-8"))
+    ok(j[-1]["date"] == "2026-12-18" and j[-1]["pays"] == "Allemagne", "changement : pas de ligne au journal")
+    ok((t / "veille-etat.txt").read_text(encoding="utf-8").count("DÉFAUT") == 1, "veille-etat.txt : une seule ligne DÉFAUT attendue")
+    # 5. validation par la Veille IA
+    veille.valider("allemagne", "Frais passés à 95 € (page de l'ambassade).")
+    f = fiche(t, "allemagne")
+    ok(f["etat"] == "a_jour" and f["verifie_le"] == "2026-12-18", "--valider : fiche pas remise à jour")
+    veille._robots.clear(); veille.os.environ["VEILLE_AUJOURDHUI"] = "2026-12-19"
+    l = veille.passage(monde(pages), 0, rien)
+    ok("ok veille-visa-allemagne" in l, "après validation, la nouvelle page doit être « ok »")
+    # 6. robots.txt qui interdit : la page n'est JAMAIS lue
+    base = "https://tunisia.blsspainvisa.com"
+    appels = []
+    veille._robots.clear()
+    for jour in ("2026-12-20", "2026-12-21", "2026-12-22"):
+        veille._robots.clear(); veille.os.environ["VEILLE_AUJOURDHUI"] = jour
+        l = veille.passage(monde(pages, {base: "User-agent: *\nDisallow: /\n"}, appels), 0, rien)
+    ok(not any(u.startswith(base) and not u.endswith("robots.txt") for u in appels), "robots.txt interdit : page lue quand même")
+    ok(any(x.startswith("DÉFAUT veille-visa-espagne") for x in l), "robots.txt interdit 3 jours : pas de DÉFAUT")
+    ok(fiche(t, "espagne")["verifie_le"] == "2026-12-19", "page refusée : la date ne doit pas avancer")
+    # 7. page illisible 1 jour = pas encore de défaut
+    t = preparer()
+    veille.os.environ["VEILLE_AUJOURDHUI"] = "2026-12-15"
+    veille.passage(monde(pages), 0, rien)
+    u1 = next(u for u in urls if "gov.uk" in u); garde = pages.pop(u1)
+    veille._robots.clear(); veille.os.environ["VEILLE_AUJOURDHUI"] = "2026-12-16"
+    l = veille.passage(monde(pages), 0, rien)
+    ok("ok veille-visa-royaume-uni" in l and fiche(t, "royaume-uni")["verifie_le"] == "2026-12-15", "1 jour illisible : ni défaut ni date avancée")
+    pages[u1] = garde
+    shutil.rmtree(t, ignore_errors=True)
+
+
+def fiches_sans_site_interdit():
+    for f in (ICI.parent / "donnees" / "pays").glob("*.json"):
+        for s in json.loads(f.read_text(encoding="utf-8"))["veille"]:
+            if s["robot"]:
+                ok(not veille.interdit(s["url"]), f"{f.name} : {s['url']} est interdit aux robots mais marqué robot: true")
+
+
+ORIG = {k: getattr(veille, k) for k in ("interdit", "permis", "texte_utile")}
+sauve_D = (veille.D, veille.ETAT, veille.SORTIE)
+scenario()
+fiches_sans_site_interdit()
+avant = list(erreurs)
+# ---- sabotages : chacun doit faire échouer au moins un contrôle ----
+SABOTAGES = {
+    "robots.txt ignoré": ("permis", lambda u, lire=None: True),
+    "liste des interdits vide": ("interdit", lambda u: False),
+    "texte utile = page entière (menus compris)": ("texte_utile", lambda h: h),
+}
+vus = 0
+for nom, (k, f) in SABOTAGES.items():
+    erreurs.clear()
+    setattr(veille, k, f)
+    if k == "interdit":
+        # une fiche piégée : VFS marqué robot
+        veille.D = sauve_D[0]
+        ok(veille.interdit("https://visa.vfsglobal.com/tun/en/can/"), "VFS doit être interdit")
+    else:
+        scenario()
+    if erreurs:
+        vus += 1
+    else:
+        print("SABOTAGE NON VU :", nom)
+    setattr(veille, k, ORIG[k])
+veille.D, veille.ETAT, veille.SORTIE = sauve_D
+erreurs[:] = avant
+if erreurs:
+    print("ÉCHEC test_veille :\n  - " + "\n  - ".join(erreurs))
+    sys.exit(1)
+print(f"test_veille : tout est bon ; {vus}/{len(SABOTAGES)} sabotages vus")
+sys.exit(0 if vus == len(SABOTAGES) else 1)

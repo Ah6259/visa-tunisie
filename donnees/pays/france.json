@@ -1,0 +1,115 @@
+{
+ "id": "france",
+ "nom": "France",
+ "ordre": 1,
+ "chemin": "visa-france/",
+ "titre": "Visa France Tunisie : rendez-vous TLScontact et documents",
+ "description": "Visa France depuis la Tunisie : formulaire France-Visas, rendez-vous TLScontact à Tunis ou Sfax, frais et documents. Vérifié le 14/12/2026.",
+ "visa": "Visa Schengen court séjour (type C)",
+ "prestataire": "tlscontact",
+ "decide": "Consulat général de France à Tunis",
+ "etapes": [
+  {
+   "icone": "file-text",
+   "texte": "Remplissez le formulaire en ligne France-Visas.",
+   "lien": "https://france-visas.gouv.fr/tunisie",
+   "bouton": "Ouvrir France-Visas"
+  },
+  {
+   "icone": "calendar-event",
+   "texte": "Prenez rendez-vous chez TLScontact, à Tunis ou Sfax.",
+   "lien": "https://france-visas.gouv.fr/tunisie",
+   "bouton": "Voir la page officielle"
+  },
+  {
+   "icone": "map-pin",
+   "texte": "Déposez le dossier et donnez vos empreintes au centre.",
+   "lien": "",
+   "bouton": ""
+  }
+ ],
+ "liens": [
+  {
+   "quoi": "Informations officielles (France-Visas, Tunisie)",
+   "url": "https://france-visas.gouv.fr/tunisie"
+  },
+  {
+   "quoi": "Formulaire en ligne France-Visas",
+   "url": "https://france-visas.gouv.fr"
+  }
+ ],
+ "rendez_vous": {
+  "texte": "Rendez-vous uniquement en ligne chez TLScontact ; le lien est donné par France-Visas.",
+  "statut": "confirmer",
+  "source": "https://france-visas.gouv.fr/tunisie"
+ },
+ "depots": [
+  {
+   "ville": "Tunis",
+   "adresse": "Immeuble Majda, rue de la Feuille d'Érable, Les Berges du Lac 2, 1053 Tunis",
+   "statut": "confirmer",
+   "source": "https://france-visas.gouv.fr/tunisie"
+  },
+  {
+   "ville": "Sfax",
+   "adresse": "Résidence Saray, route Lafrane km 3 / ceinture Bourguiba, Sfax",
+   "statut": "confirmer",
+   "source": "https://france-visas.gouv.fr/tunisie"
+  }
+ ],
+ "frais": [
+  {
+   "quoi": "Visa adulte",
+   "montant": "90 €",
+   "statut": "sur",
+   "source": "https://ambtunisi.esteri.it/fr/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/quanto-costa-un-visto-e-come-pagare/",
+   "note": "Tarif Schengen commun (règlement UE 2024/1415)"
+  },
+  {
+   "quoi": "Visa enfant de 6 à 12 ans",
+   "montant": "45 €",
+   "statut": "sur",
+   "source": "",
+   "note": "Gratuit avant 6 ans"
+  },
+  {
+   "quoi": "Visa adulte, payé en dinars",
+   "montant": "environ 305 DT",
+   "dt": 305,
+   "statut": "confirmer",
+   "source": "https://france-visas.gouv.fr/tunisie"
+  },
+  {
+   "quoi": "Frais de service TLScontact",
+   "montant": "28 € par dossier",
+   "dt": 95,
+   "statut": "confirmer",
+   "source": "https://france-visas.gouv.fr/tunisie"
+  }
+ ],
+ "documents": [
+  "Formulaire France-Visas imprimé et signé",
+  "Passeport valable 3 mois après le retour, 2 pages libres, et copie",
+  "Photo d'identité récente aux normes",
+  "Assurance voyage d'au moins 30 000 €, valable dans tout l'espace Schengen",
+  "Réservation ou billet d'avion aller-retour",
+  "Logement : réservation d'hôtel ou attestation d'accueil",
+  "Relevés bancaires des 3 derniers mois",
+  "Preuve de situation : attestation de travail et de congé, registre de commerce ou carte d'étudiant",
+  "Anciens visas Schengen (copies)"
+ ],
+ "documents_note": "France-Visas donne votre liste exacte à la fin du formulaire : c'est elle qui compte.",
+ "regles": [
+  "Déposez au plus tôt 6 mois et au plus tard 15 jours avant le départ (règle Schengen).",
+  "Les passeports diplomatiques et spéciaux tunisiens n'ont pas besoin de visa court séjour."
+ ],
+ "veille": [
+  {
+   "url": "https://france-visas.gouv.fr/tunisie",
+   "robot": false,
+   "raison": "jamais lue par un robot (règles du site) : contrôlée par la Veille IA, par recherche web"
+  }
+ ],
+ "verifie_le": "2026-12-14",
+ "etat": "a_jour"
+}

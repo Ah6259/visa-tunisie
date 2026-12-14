@@ -1,0 +1,109 @@
+{
+ "id": "etats-unis",
+ "nom": "États-Unis",
+ "ordre": 6,
+ "chemin": "visa-etats-unis/",
+ "titre": "Visa USA Tunisie : DS-160, rendez-vous et entretien",
+ "description": "Visa B1/B2 USA depuis la Tunisie : formulaire DS-160, paiement chez Attijari Bank seulement, entretien à l'ambassade. Vérifié le 14/12/2026.",
+ "visa": "Visa visiteur B1/B2 (affaires, tourisme)",
+ "prestataire": "",
+ "decide": "Ambassade des États-Unis à Tunis",
+ "etapes": [
+  {
+   "icone": "file-text",
+   "texte": "Remplissez le formulaire DS-160 en ligne, avec la photo.",
+   "lien": "https://ceac.state.gov/genniv",
+   "bouton": "Ouvrir le DS-160"
+  },
+  {
+   "icone": "coin",
+   "texte": "Payez les frais uniquement dans une agence Attijari Bank.",
+   "lien": "https://tn.usembassy.gov/visas/nonimmigrant-visas/",
+   "bouton": "Voir la page de l'ambassade"
+  },
+  {
+   "icone": "calendar-event",
+   "texte": "Prenez rendez-vous en ligne, puis passez l'entretien à l'ambassade.",
+   "lien": "https://www.ustraveldocs.com/tn/en/",
+   "bouton": "Ouvrir le site des rendez-vous"
+  }
+ ],
+ "liens": [
+  {
+   "quoi": "Ambassade des États-Unis : visas visiteurs",
+   "url": "https://tn.usembassy.gov/fr/visas-fr/visas-pour-non-immigrants/"
+  },
+  {
+   "quoi": "Formulaire DS-160",
+   "url": "https://ceac.state.gov/genniv"
+  },
+  {
+   "quoi": "Rendez-vous et paiement (système officiel)",
+   "url": "https://www.ustraveldocs.com/tn/en/"
+  },
+  {
+   "quoi": "Délais d'attente (outil officiel, choisir Tunis)",
+   "url": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/global-visa-wait-times.html"
+  }
+ ],
+ "rendez_vous": {
+  "texte": "Un profil et une adresse e-mail par demandeur, enfants compris (système en place depuis février 2025).",
+  "statut": "sur",
+  "source": "https://tn.usembassy.gov/visas/nonimmigrant-visas/",
+  "url": "https://www.ustraveldocs.com/tn/en/"
+ },
+ "depots": [
+  {
+   "ville": "Tunis",
+   "adresse": "Entretien en personne : ambassade des États-Unis, Les Berges du Lac, 1053 Tunis",
+   "statut": "sur",
+   "source": "https://tn.usembassy.gov/contact/"
+  }
+ ],
+ "frais": [
+  {
+   "quoi": "Frais de demande B1/B2",
+   "montant": "185 USD",
+   "statut": "confirmer",
+   "source": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/fees/fees-visa-services.html",
+   "note": "Non remboursables"
+  },
+  {
+   "quoi": "Paiement",
+   "montant": "Attijari Bank seulement",
+   "statut": "sur",
+   "source": "https://tn.usembassy.gov/visas/nonimmigrant-visas/",
+   "note": "Aucun paiement en ligne"
+  }
+ ],
+ "documents": [
+  "Passeport valable",
+  "Confirmation du DS-160 (code-barres)",
+  "Confirmation du rendez-vous",
+  "Preuves de vos attaches en Tunisie : travail, famille, biens",
+  "Preuves du but du voyage et de la prise en charge des frais"
+ ],
+ "documents_note": "L'ambassade n'a pas de liste fixe : « mieux vaut trop de documents que pas assez ». Lettre d'invitation et « Affidavit of Support » non nécessaires.",
+ "regles": [
+  "L'ambassade avertit : des arnaques aux frais de visa existent en Tunisie ; aucun site ne peut payer vos frais en ligne.",
+  "Ne réservez rien (vol, hôtel) avant d'avoir le visa imprimé.",
+  "Visa imprimé en général 1 à 2 semaines après l'accord."
+ ],
+ "veille": [
+  {
+   "url": "https://tn.usembassy.gov/visas/nonimmigrant-visas/",
+   "robot": true
+  },
+  {
+   "url": "https://tn.usembassy.gov/fr/visas-fr/visas-pour-non-immigrants/",
+   "robot": true
+  },
+  {
+   "url": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/fees/fees-visa-services.html",
+   "robot": false,
+   "raison": "jamais lue par un robot (règles du site) : contrôlée par la Veille IA, par recherche web"
+  }
+ ],
+ "verifie_le": "2026-12-14",
+ "etat": "a_jour"
+}

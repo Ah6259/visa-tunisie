@@ -1,0 +1,16 @@
+<!-- Formulaire du Pass (§ 87 : 3 cases en haut, bouton « Recevoir mon code — rien à payer maintenant »), à mettre dans pass/ par
+     tools/construire.py AU BRANCHEMENT (textes communs data-pc remplis par le module ; jamais écrits à la main). -->
+<form id="pass-form" novalidate>
+  <label for="f-nom">Nom et prénom du demandeur (imprimés sur chaque feuille)</label><input id="f-nom" name="nom" autocomplete="name" required>
+  <label for="f-tel">Téléphone</label><input id="f-tel" name="telephone" type="tel" autocomplete="tel" required>
+  <label for="f-email">E-mail</label><input id="f-email" name="email" type="email" autocomplete="email" required>
+  <label for="f-pays">Pays</label><select id="f-pays" name="pays"><!-- un <option> par fiche --></select>
+  <label for="f-situation">Situation</label><select id="f-situation" name="situation"><option>Salarié</option><option>Commerçant</option><option>Étudiant</option><option>Retraité</option><option>Sans emploi</option></select>
+  <fieldset><legend>Formule</legend>
+    <label><input type="radio" name="formule" value="Pass Visa" checked> Pass Visa : 29 DT, 6 mois</label>
+    <label><input type="radio" name="formule" value="Pass Agence"> Pass Agence : 149 DT, 1 mois</label></fieldset>
+  <label><input type="checkbox" name="conditions" required> <span data-pc="conditions"></span></label>
+  <input type="hidden" name="page"><input type="text" name="_gotcha" class="avis-piege" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <button type="submit" class="btn or"><span data-pc="boutonCommande">Recevoir mon code — rien à payer maintenant</span></button>
+  <p id="pass-status" role="status"></p>
+</form>

@@ -1,0 +1,120 @@
+{
+ "id": "italie",
+ "nom": "Italie",
+ "ordre": 2,
+ "chemin": "visa-italie/",
+ "titre": "Visa Italie Tunisie : rendez-vous Almaviva et documents",
+ "description": "Visa Italie depuis la Tunisie : dépôt chez Almaviva à Tunis, frais en dinars (307 DT + 68,300 DT), fiches officielles. Vérifié le 14/12/2026.",
+ "visa": "Visa Schengen court séjour (type C)",
+ "prestataire": "almaviva",
+ "decide": "Ambassade d'Italie à Tunis",
+ "etapes": [
+  {
+   "icone": "file-text",
+   "texte": "Remplissez le formulaire de demande de visa (type C).",
+   "lien": "https://ambtunisi.esteri.it/fr/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/modelli-e-modulistica/",
+   "bouton": "Voir les formulaires"
+  },
+  {
+   "icone": "calendar-event",
+   "texte": "Prenez rendez-vous chez Almaviva Visa Services.",
+   "lien": "https://ambtunisi.esteri.it/fr/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/dove-chiedere-un-visto/",
+   "bouton": "Voir la page officielle"
+  },
+  {
+   "icone": "coin",
+   "texte": "Payez en espèces, en dinars, le jour du dépôt.",
+   "lien": "https://ambtunisi.esteri.it/fr/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/quanto-costa-un-visto-e-come-pagare/",
+   "bouton": "Voir les frais"
+  }
+ ],
+ "liens": [
+  {
+   "quoi": "Où demander un visa (ambassade d'Italie)",
+   "url": "https://ambtunisi.esteri.it/fr/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/dove-chiedere-un-visto/"
+  },
+  {
+   "quoi": "Choisir son visa et ses documents",
+   "url": "https://ambtunisi.esteri.it/fr/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/scegli-il-visto-corretto-in-base-alle-tue-esigenze-e-controlla-quali-sono-i-documenti-necessari/"
+  },
+  {
+   "quoi": "Fiche officielle : visa tourisme (2026, PDF)",
+   "url": "https://ambtunisi.esteri.it/wp-content/uploads/2026/05/scheda_informativa_visto_turismo-ENG-FRA.pdf"
+  },
+  {
+   "quoi": "Formulaire de demande type C (PDF)",
+   "url": "https://ambtunisi.esteri.it/wp-content/uploads/2026/05/Application-Form-for-a-Type-C-Visa.pdf"
+  },
+  {
+   "quoi": "Demande en ligne",
+   "url": "https://e-applicationvisa.esteri.it/homepage"
+  },
+  {
+   "quoi": "Frais et paiement",
+   "url": "https://ambtunisi.esteri.it/fr/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/quanto-costa-un-visto-e-come-pagare/"
+  }
+ ],
+ "rendez_vous": {
+  "texte": "L'ambassade ne donne pas de rendez-vous et ne reçoit aucune demande par e-mail : tout passe par Almaviva. Elle met en garde contre les personnes qui vendent des rendez-vous.",
+  "statut": "sur",
+  "source": "https://ambtunisi.esteri.it/fr/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/dove-chiedere-un-visto/"
+ },
+ "depots": [
+  {
+   "ville": "Tunis",
+   "adresse": "Almaviva Visa Services, 8 rue Alphonse Laveran, 1002 Tunis. Lundi à vendredi 9 h-17 h, samedi 9 h-13 h",
+   "statut": "sur",
+   "source": "https://ambtunisi.esteri.it/fr/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/dove-chiedere-un-visto/"
+  }
+ ],
+ "frais": [
+  {
+   "quoi": "Visa adulte (90 €)",
+   "montant": "307 DT",
+   "dt": 307,
+   "statut": "sur",
+   "source": "https://ambtunisi.esteri.it/fr/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/quanto-costa-un-visto-e-come-pagare/"
+  },
+  {
+   "quoi": "Visa enfant de 6 à 12 ans (45 €)",
+   "montant": "153,500 DT",
+   "dt": 153.5,
+   "statut": "sur",
+   "source": "https://ambtunisi.esteri.it/fr/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/quanto-costa-un-visto-e-come-pagare/"
+  },
+  {
+   "quoi": "Frais de dossier Almaviva",
+   "montant": "68,300 DT",
+   "dt": 68.3,
+   "statut": "sur",
+   "source": "https://ambtunisi.esteri.it/fr/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/quanto-costa-un-visto-e-come-pagare/"
+  }
+ ],
+ "documents": [
+  "Formulaire de demande signé",
+  "Passeport valable 3 mois après le séjour",
+  "Photo récente",
+  "Relevés bancaires des 3 derniers mois",
+  "Assurance voyage d'au moins 30 000 €"
+ ],
+ "documents_note": "Liste complète dans la fiche officielle de votre motif (tourisme, famille, affaires).",
+ "regles": [
+  "Frais payés en espèces, en dinars."
+ ],
+ "veille": [
+  {
+   "url": "https://ambtunisi.esteri.it/fr/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/dove-chiedere-un-visto/",
+   "robot": true
+  },
+  {
+   "url": "https://ambtunisi.esteri.it/fr/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/quanto-costa-un-visto-e-come-pagare/",
+   "robot": true
+  },
+  {
+   "url": "https://ambtunisi.esteri.it/fr/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/scegli-il-visto-corretto-in-base-alle-tue-esigenze-e-controlla-quali-sono-i-documenti-necessari/",
+   "robot": true
+  }
+ ],
+ "verifie_le": "2026-12-14",
+ "etat": "a_jour"
+}

@@ -1,0 +1,40 @@
+# VEILLE des pages officielles, chaque jour (décision d'Ahmed du 14/12/2026) : tools/veille.py relit SEULEMENT les pages officielles
+# ouvertes aux robots (robots.txt respecté ; jamais VFS, TLScontact, France-Visas ni un système de rendez-vous), met à jour la date
+# « vérifié le », et en cas de changement marque la fiche « en cours de vérification » (journal public + veille-etat.txt -> carnet § 22).
+# Le robot reste VERT : un défaut est noté au carnet, la Veille IA (tâche Claude programmée) le traite.
+name: Veille des pages officielles
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: veille
+  cancel-in-progress: false
+jobs:
+  veille:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TZ: Africa/Tunis
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Relire les pages officielles et reconstruire
+        run: |
+          python tools/veille.py
+      - name: Verifier les pages avant envoi
+        run: |
+          python tools/construire.py --verifier
+      - name: Enregistrer
+        run: |
+          git config user.name "robot-veille"
+          git config user.email "robot-veille@users.noreply.github.com"
+          git add -A donnees veille-etat.txt index.html sitemap.xml llms.txt assets/reponses.json visa-*/ tlscontact/ vfs-global/ bls/ pass/ questions/ journal/ arnaques/ a-propos/
+          if git diff --cached --quiet; then echo "Rien de nouveau."; exit 0; fi
+          git commit -q -m "Veille : pages officielles relues"
+          git pull --rebase --autostash -X theirs -q
+          git push -q

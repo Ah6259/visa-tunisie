@@ -1,0 +1,165 @@
+{
+ "tlscontact": {
+  "nom": "TLScontact",
+  "chemin": "tlscontact/",
+  "titre": "TLScontact Tunisie : rendez-vous visa pas à pas",
+  "description": "TLScontact Tunisie : pays traités (France, Allemagne, Belgique), liens officiels de rendez-vous, centres de Tunis et Sfax, étapes.",
+  "pays": [
+   {
+    "nom": "France",
+    "fiche": "france",
+    "detail": "Tunis et Sfax ; lien de rendez-vous donné par France-Visas",
+    "url": "https://france-visas.gouv.fr/tunisie"
+   },
+   {
+    "nom": "Allemagne (et Lettonie, Lituanie)",
+    "fiche": "allemagne",
+    "detail": "Tunis",
+    "url": "https://visas-de.tlscontact.com/visa/tn/tnTUN2de/home"
+   },
+   {
+    "nom": "Belgique (et Luxembourg)",
+    "fiche": "",
+    "detail": "Tunis ; dépôt direct à l'ambassade seulement dans des cas précis",
+    "url": "https://tunisia.diplomatie.belgium.be/fr/venir-en-belgique-ou-au-luxembourg/visa-pour-la-belgique-ou-luxembourg"
+   }
+  ],
+  "etapes": [
+   {
+    "icone": "file-text",
+    "texte": "Remplissez d'abord le formulaire officiel du pays visé."
+   },
+   {
+    "icone": "user-check",
+    "texte": "Créez votre compte TLScontact avec votre propre e-mail."
+   },
+   {
+    "icone": "calendar-event",
+    "texte": "Choisissez un créneau, puis imprimez la confirmation."
+   }
+  ],
+  "conseils": [
+   "Utilisez seulement le lien donné par la page officielle du pays.",
+   "Votre compte, votre e-mail, votre mot de passe : ne les donnez à personne.",
+   "Un rendez-vous acheté à un intermédiaire peut finir en refus au dépôt."
+  ]
+ },
+ "vfs": {
+  "nom": "VFS Global",
+  "chemin": "vfs-global/",
+  "titre": "VFS Global Tunisie : centres, pays et rendez-vous",
+  "description": "VFS Global Tunisie : Canada, Royaume-Uni, Pays-Bas, Suisse, Autriche, pays nordiques… centres de Tunis et liens officiels.",
+  "pays": [
+   {
+    "nom": "Canada (biométrie)",
+    "fiche": "canada",
+    "detail": "Zen Building, rue du Lac du Tchad, Berges du Lac ; rendez-vous gratuit",
+    "url": "https://visa.vfsglobal.com/tun/en/can/"
+   },
+   {
+    "nom": "Royaume-Uni",
+    "fiche": "royaume-uni",
+    "detail": "Zen Building, Berges du Lac (adresse à confirmer)",
+    "url": "https://www.gov.uk/find-a-visa-application-centre"
+   },
+   {
+    "nom": "Pays-Bas",
+    "fiche": "",
+    "detail": "Centre VFS, Immeuble Omrane, rue du Lac Leman",
+    "url": "https://www.netherlandsworldwide.nl/visa-the-netherlands/schengen-visa/apply-tunisia.fr"
+   },
+   {
+    "nom": "Suisse (et Liechtenstein, Slovaquie)",
+    "fiche": "",
+    "detail": "Centre VFS, Immeuble Omrane, rue du Lac Leman",
+    "url": "https://www.schweiz-tunesien.eda.admin.ch/en/where-to-apply-for-a-schengen-visa"
+   },
+   {
+    "nom": "Autriche (et Slovénie)",
+    "fiche": "",
+    "detail": "Centre VFS, Immeuble Omrane, rue du Lac Leman",
+    "url": "https://visa.vfsglobal.com/tun/fr/aut"
+   },
+   {
+    "nom": "Tchéquie",
+    "fiche": "",
+    "detail": "Centre VFS, Immeuble Omrane, rue du Lac Leman",
+    "url": "https://mzv.gov.cz/tunis/fr/visa_et_informations_consulaires/tunis/visa_schengen/visas_schengen_vfs_global_prestataire_de.html"
+   },
+   {
+    "nom": "Danemark",
+    "fiche": "",
+    "detail": "Centre VFS de Tunis ; dossiers traités à Londres",
+    "url": "https://um.dk/Tunesien/fr/voyage-et-sejour/comment-demander-un-visa-a-tunis/"
+   },
+   {
+    "nom": "Finlande (et Suède, Norvège, Islande, Estonie)",
+    "fiche": "",
+    "detail": "Centre VFS de Tunis (à confirmer)",
+    "url": "https://finlandabroad.fi/web/tun/where-to-apply-for-a-visa-"
+   }
+  ],
+  "etapes": [
+   {
+    "icone": "file-text",
+    "texte": "Faites d'abord la demande prévue par le pays visé."
+   },
+   {
+    "icone": "calendar-event",
+    "texte": "Réservez votre rendez-vous sur la page VFS du pays."
+   },
+   {
+    "icone": "map-pin",
+    "texte": "Venez au centre avec la confirmation et les originaux."
+   }
+  ],
+  "conseils": [
+   "VFS écrit que la réservation du rendez-vous biométrique Canada est gratuite.",
+   "Les services VFS en plus (coursier, SMS, photocopies) sont facultatifs.",
+   "Méfiez-vous des e-mails et offres d'emploi au nom de VFS."
+  ]
+ },
+ "bls": {
+  "nom": "BLS International",
+  "chemin": "bls/",
+  "titre": "BLS Tunisie : rendez-vous visa Espagne pas à pas",
+  "description": "BLS Tunisie (visa Espagne) : centre Immeuble Adonis Lac 1, lien officiel de rendez-vous, frais de service 57,810 DT, documents.",
+  "pays": [
+   {
+    "nom": "Espagne",
+    "fiche": "espagne",
+    "detail": "Immeuble Adonis, rue du Lac d'Annecy, Lac 1, 1053 Tunis",
+    "url": "https://tunisia.blsspainvisa.com/"
+   }
+  ],
+  "etapes": [
+   {
+    "icone": "list-check",
+    "texte": "Lisez la liste des documents de votre motif sur BLS."
+   },
+   {
+    "icone": "user-check",
+    "texte": "Créez votre compte BLS avec votre propre e-mail."
+   },
+   {
+    "icone": "calendar-event",
+    "texte": "Réservez un créneau, puis imprimez la confirmation."
+   }
+  ],
+  "conseils": [
+   "Frais de service BLS : 57,810 DT TTC, en espèces.",
+   "Les créneaux ouvriraient le premier dimanche du mois à 10 h : à confirmer sur la page de l'ambassade.",
+   "Ne confiez jamais votre compte BLS à un intermédiaire."
+  ]
+ },
+ "almaviva": {
+  "nom": "Almaviva Visa Services",
+  "chemin": "",
+  "pays": [
+   {
+    "nom": "Italie",
+    "fiche": "italie"
+   }
+  ]
+ }
+}

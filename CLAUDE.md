@@ -1,0 +1,31 @@
+# Visa Tunisie — visa.clicvia.com (dépôt Ah6259/visa-tunisie, public)
+
+## EN TOUT PREMIER (règle commune 24/11/2026)
+- La mémoire générale, les « update workflow » et le journal de TOUS les sites sont dans le dépôt PRIVÉ **`Ah6259/projets-ahmed`**
+  (le dépôt général), PAS ici.
+- **Au début de CHAQUE session, avant de répondre quoi que ce soit** : si `../projets-ahmed` n'existe pas, le brancher
+  (`add_repo` Ah6259/projets-ahmed, puis `git clone --depth 30 https://github.com/Ah6259/projets-ahmed ../projets-ahmed`) ; sinon `git pull` ;
+  puis `python3 "debut de session.py" visa` dans `../projets-ahmed` et en résumer le résultat à Ahmed.
+- « Dernier workflow / dernière mise à jour » = regarder `git log` de projets-ahmed ET de ce dépôt (toutes branches), jamais un seul.
+
+## Ce que fait le site (créé le 14/12/2026, VISA.CONSTR)
+- Aide au visa DEPUIS LA TUNISIE : France, Italie, Allemagne, Espagne, Canada, États-Unis, Royaume-Uni ; pages TLScontact, VFS Global, BLS.
+- Site NON OFFICIEL (bandeau sur chaque page). Une seule langue : français (décision d'Ahmed 14/12/2026).
+- Pass d'exemple complet ouvert à tous (`/pass/exemple/`, « Mohamed Exemple ») ; contrôle du dossier dans le navigateur
+  (localStorage seulement, JAMAIS de numéro de passeport).
+
+## Règles propres à ce site
+- Données : `donnees/pays/<pays>.json` = source UNIQUE (pages, questions, Pass, Telegram). Statut de chaque chiffre :
+  `sur` (badge vérifié), `confirmer` (montré avec « à confirmer sur le site officiel »), `verifier` (jamais montré, lien officiel).
+- Le robot `tools/veille.py` (veille.yml, chaque jour 5 h 17) ne lit QUE les pages officielles que robots.txt autorise.
+  JAMAIS VFS, TLScontact, france-visas, bmeia, ni aucun système de rendez-vous ; jamais contourner Cloudflare/captcha (liste INTERDITS).
+- Page changée = pays « en cours de vérification » ; la Veille IA (tâche Claude) relit, corrige le JSON puis
+  `python tools/veille.py --valider <pays> "<ce qui a changé>"`, `python tools/construire.py`, tests, envoi.
+- Preuves des conditions d'utilisation : `projets-ahmed/visa Tunisie/preuves conditions d'utilisation/<date>/`.
+- Achat des Pass (29 DT / 149 DT) : PAS encore branché (module commun pass-commun, § 87) ; tout est prêt dans `tools/pass-a-brancher/`.
+- Robot Telegram : `telegram/` (Worker Cloudflare), pas encore déployé (bot à créer par Ahmed chez BotFather).
+
+## Construire et tester
+- `python tools/construire.py` (puis `--verifier`), `node tools/test_site.mjs` (après `npm install --no-save --no-package-lock jsdom@30`),
+  `python tools/test_veille.py`, `node telegram/test_worker.mjs`.
+- Avant « en ligne » : `python "outils visibilite/controle_complet.py" visa` (dans projets-ahmed) -> ANOMALIES 0.

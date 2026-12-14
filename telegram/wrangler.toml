@@ -1,0 +1,6 @@
+# Worker du robot Telegram de visa.clicvia.com (PAS ENCORE DÉPLOYÉ : il faut d'abord le robot @BotFather, geste d'Ahmed).
+name = "visa-telegram"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+# kv_namespaces = [{ binding = "CARNET", id = "<id créé par : npx wrangler kv namespace create CARNET>" }]
+# Secrets (npx wrangler secret put …) : BOT_TOKEN, WEBHOOK_SECRET, CLE_LECTURE — jamais dans ce fichier.

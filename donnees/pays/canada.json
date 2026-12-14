@@ -1,0 +1,127 @@
+{
+ "id": "canada",
+ "nom": "Canada",
+ "ordre": 5,
+ "chemin": "visa-canada/",
+ "titre": "Visa Canada Tunisie : demande en ligne et biométrie VFS",
+ "description": "Visa visiteur Canada depuis la Tunisie : demande en ligne IRCC, 100 CAD + 85 CAD de biométrie, rendez-vous gratuit chez VFS Tunis. Vérifié le 14/12/2026.",
+ "visa": "Visa de visiteur (visa de résident temporaire)",
+ "prestataire": "vfs",
+ "decide": "Immigration, Réfugiés et Citoyenneté Canada (IRCC)",
+ "etapes": [
+  {
+   "icone": "file-text",
+   "texte": "Faites la demande en ligne et payez sur le portail IRCC.",
+   "lien": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/apply-visitor-visa.html",
+   "bouton": "Ouvrir la page officielle"
+  },
+  {
+   "icone": "calendar-event",
+   "texte": "Après la lettre de biométrie, réservez au centre VFS.",
+   "lien": "https://visa.vfsglobal.com/tun/en/can/book-an-appointment",
+   "bouton": "Réserver chez VFS"
+  },
+  {
+   "icone": "id",
+   "texte": "Donnez vos empreintes, puis déposez le passeport si demandé.",
+   "lien": "",
+   "bouton": ""
+  }
+ ],
+ "liens": [
+  {
+   "quoi": "Visa de visiteur : page officielle",
+   "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/apply-visitor-visa.html"
+  },
+  {
+   "quoi": "Guide officiel 5256",
+   "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/guide-5256-applying-visitor-visa-temporary-resident-visa.html"
+  },
+  {
+   "quoi": "Demande en ligne (portail IRCC)",
+   "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/portal-application-process.html"
+  },
+  {
+   "quoi": "Frais officiels",
+   "url": "https://ircc.canada.ca/english/information/fees/fees.asp"
+  },
+  {
+   "quoi": "Délais de traitement (outil officiel)",
+   "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/check-processing-times.html"
+  },
+  {
+   "quoi": "Centre VFS Canada à Tunis",
+   "url": "https://visa.vfsglobal.com/tun/en/can/"
+  },
+  {
+   "quoi": "Fraude : faux sites et faux intermédiaires",
+   "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/protect-fraud/internet-email-telephone.html"
+  }
+ ],
+ "rendez_vous": {
+  "texte": "Le rendez-vous de biométrie au centre VFS est gratuit. Il se prend après la lettre d'instructions (BIL).",
+  "statut": "sur",
+  "source": "https://visa.vfsglobal.com/tun/en/can/",
+  "url": "https://visa.vfsglobal.com/tun/en/can/book-an-appointment"
+ },
+ "depots": [
+  {
+   "ville": "Tunis",
+   "adresse": "Canada Visa Application Centre, Zen Building, 1er étage, rue du Lac du Tchad 07, Les Berges du Lac, 1053 Tunis. Lundi à vendredi 9 h-17 h",
+   "statut": "sur",
+   "source": "https://visa.vfsglobal.com/tun/en/can/"
+  }
+ ],
+ "frais": [
+  {
+   "quoi": "Visa de visiteur",
+   "montant": "100 CAD par personne",
+   "statut": "sur",
+   "source": "https://ircc.canada.ca/english/information/fees/fees.asp",
+   "note": "500 CAD au plus par famille"
+  },
+  {
+   "quoi": "Biométrie",
+   "montant": "85 CAD par personne",
+   "statut": "sur",
+   "source": "https://ircc.canada.ca/english/information/fees/fees.asp",
+   "note": "170 CAD au plus par famille"
+  },
+  {
+   "quoi": "Montant en dinars",
+   "montant": "",
+   "statut": "verifier",
+   "source": "https://ircc.canada.ca/english/information/fees/fees.asp",
+   "note": "Payé par carte en ligne, en dollars canadiens"
+  }
+ ],
+ "documents": [
+  "Copie numérique du passeport (valable 6 mois après le voyage conseillé)",
+  "Documents selon le motif (par exemple lettre d'invitation)",
+  "Liste personnalisée donnée par le portail : c'est elle qui compte",
+  "Conseillés : anciens voyages, itinéraire, relevés bancaires, lettre de l'employeur"
+ ],
+ "documents_note": "Le portail officiel produit votre liste exacte selon vos réponses.",
+ "regles": [
+  "Demande en ligne obligatoire, sauf exceptions (handicap, document de réfugié).",
+  "Seules certaines personnes peuvent être payées pour vous conseiller (consultants agréés, avocats). Ce site ne remplit ni ne relit votre dossier."
+ ],
+ "veille": [
+  {
+   "url": "https://ircc.canada.ca/english/information/fees/fees.asp",
+   "robot": true
+  },
+  {
+   "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/apply-visitor-visa.html",
+   "robot": false,
+   "raison": "jamais lue par un robot (règles du site) : contrôlée par la Veille IA, par recherche web"
+  },
+  {
+   "url": "https://visa.vfsglobal.com/tun/en/can/",
+   "robot": false,
+   "raison": "jamais lue par un robot (règles du site) : contrôlée par la Veille IA, par recherche web"
+  }
+ ],
+ "verifie_le": "2026-12-14",
+ "etat": "a_jour"
+}

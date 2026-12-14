@@ -1,0 +1,224 @@
+/* Visa Tunisie — feuille de style (design sérieux, NON officiel : ni drapeau, ni emblème, ni couleurs d'un État ; décision d'Ahmed du 14/12/2026) */
+:root{
+  --bg:#F3F6F7; --carte:#FFFFFF; --texte:#10262C; --doux:#4F6268; --ligne:#DCE5E8;
+  --p:#0F5463; --p-fonce:#0A3A45; --p-clair:#E2EFF1; --p-tres-clair:#F1F8F9;
+  --or:#8F5400; --or-clair:#FFF3DF; --rouge:#B3261E; --vert:#1B6E3A; --vert-clair:#E5F3EA;
+  --ombre:0 1px 2px rgba(16,38,44,.06),0 8px 24px rgba(16,38,44,.06);
+  --rayon:16px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0C171A; --carte:#132327; --texte:#E5EFF1; --doux:#A3B6BB; --ligne:#26393E;
+    --p:#5CC3D6; --p-fonce:#0A3A45; --p-clair:#16343B; --p-tres-clair:#112A30;
+    --or:#F2B45A; --or-clair:#33270F; --rouge:#FF8A80; --vert:#7DDB9C; --vert-clair:#14301F;
+    --ombre:0 1px 2px rgba(0,0,0,.35),0 8px 24px rgba(0,0,0,.25);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--texte);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--p)}
+img,svg{display:block}
+:focus-visible{outline:3px solid var(--p);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.ic{width:24px;height:24px;stroke:var(--p);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ic-mini{display:inline-block;width:18px;height:18px;vertical-align:-3px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ic-grand{width:44px;height:44px;stroke:var(--p);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin:6px auto 10px}
+
+/* ---- mention non officielle (chaque page) ---- */
+.non-officiel{margin:0;background:var(--p-fonce);color:#fff;font-size:12.5px;line-height:1.4;text-align:center;padding:6px 12px}
+
+/* ---- en-tête ---- */
+.entete{background:var(--carte);border-bottom:1px solid var(--ligne);position:sticky;top:0;z-index:10}
+.entete .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;height:58px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--texte);font-weight:800;font-size:17px;min-width:0;min-height:44px}
+.logo-mark{width:34px;height:34px;flex:none}
+.logo-nom{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.logo-nom small{display:block;font-size:11px;font-weight:600;color:var(--doux)}
+.entete-boutons{display:flex;align-items:center;gap:8px;flex:none}
+.entete-pass{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;background:var(--or);color:#fff;font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap}
+@media (prefers-color-scheme:dark){.entete-pass{color:#1d1300}}
+.partager{border:1px solid var(--ligne);background:var(--bg);border-radius:999px;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;color:var(--p)}
+.partager svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.menu{border-top:1px solid var(--ligne);background:var(--carte)}
+.menu .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;white-space:nowrap;padding-top:4px;padding-bottom:4px}
+.menu .wrap::-webkit-scrollbar{display:none}
+.menu a{display:inline-flex;align-items:center;min-height:40px;padding:0 10px;border-radius:999px;color:var(--texte);text-decoration:none;font-size:14px;font-weight:600}
+.menu a[aria-current="page"]{background:var(--p-clair);color:var(--p)}
+.menu .wrap.deborde-fin{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+
+/* ---- bandeau du haut ---- */
+.hero{background:linear-gradient(160deg,var(--p) 0%,var(--p-fonce) 100%);color:#fff;padding:22px 0 60px}
+@media (prefers-color-scheme:dark){.hero{background:linear-gradient(160deg,#0F4A57 0%,#08272E 100%)}}
+.fil{font-size:13px;margin:0 0 8px;opacity:.9}
+.fil a{color:#fff;display:inline-block;padding:6px 0;min-height:24px}
+h1{font-size:clamp(23px,6.2vw,32px);line-height:1.18;margin:0 0 8px}
+.hero a{color:#fff}
+.hero .intro{margin:0;opacity:.95;max-width:620px}
+.maj,.etat{display:inline-flex;align-items:center;gap:6px;margin:14px 0 0;font-size:13.5px;font-weight:700;border-radius:999px;padding:6px 12px;background:rgba(255,255,255,.16);color:#fff}
+.etat-verif{background:#FFE3A6;color:#3E2A00}
+.chevauche{margin-top:-40px}
+
+/* ---- cartes ---- */
+.carte{background:var(--carte);border:1px solid var(--ligne);border-radius:var(--rayon);padding:18px;margin:0 0 14px;box-shadow:var(--ombre)}
+.carte h2,.titre-section{font-size:18px;margin:0 0 10px}
+.titre-section{margin:20px 0 10px}
+.petit{font-size:13.5px;color:var(--doux);margin:10px 0 0}
+.note{display:block;font-size:13.5px;color:var(--doux);margin:4px 0 0}
+.liens{margin:8px 0 0}
+.liens a{display:inline-block;padding:10px 0;min-height:44px}
+.badge{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px;vertical-align:1px;white-space:normal}
+.badge.ok{background:var(--vert-clair);color:var(--vert)}
+.badge.doute{background:var(--or-clair);color:var(--or)}
+.badge.doute a{color:inherit}
+
+/* ---- choix du pays ---- */
+.pays-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.pays-btn{display:flex;flex-direction:column;justify-content:center;min-height:64px;padding:10px 14px;border:1.5px solid var(--ligne);border-radius:14px;text-decoration:none;color:var(--texte);background:var(--p-tres-clair)}
+.pays-btn:hover{border-color:var(--p)}
+.pays-nom{font-weight:800;font-size:17px}
+.pays-prest{font-size:12.5px;color:var(--doux)}
+
+/* ---- cartes de lien (prestataires) ---- */
+.outils{display:grid;gap:10px;margin:0 0 14px}
+.outil{display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--texte);margin:0}
+.outil:hover{border-color:var(--p)}
+.outil .ic{flex:none;width:44px;height:44px;padding:9px;border-radius:12px;background:var(--p-clair)}
+.outil h3{margin:0 0 2px;font-size:17px}
+.outil p{margin:0;color:var(--doux);font-size:14px}
+.outil .fleche{margin-inline-start:auto;color:var(--p);font-weight:800;font-size:20px}
+
+/* ---- boutons ---- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:12px;border:0;background:var(--p);color:#fff;font:inherit;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;text-align:center}
+@media (prefers-color-scheme:dark){.btn{color:#062027}}
+.btn.or{background:var(--or);color:#fff}
+@media (prefers-color-scheme:dark){.btn.or{color:#1d1300}}
+.btn.second{background:var(--carte);color:var(--p);border:1.5px solid var(--p)}
+.btn.large{width:100%}
+.achat-ligne{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.achat-ligne.centre{justify-content:center}
+.carte .achat-ligne{margin:12px 0 0}
+
+/* ---- étapes une par écran ---- */
+.ecrans{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ecran{border:1.5px solid var(--ligne);border-radius:14px;padding:16px;text-align:center;background:var(--p-tres-clair)}
+.ecran-num{display:block;font-size:12.5px;font-weight:800;color:var(--doux);text-transform:uppercase;letter-spacing:.04em}
+.ecran-texte{font-size:18px;font-weight:700;margin:0 0 6px}
+.ecran-detail{font-size:14px;color:var(--doux);margin:0 0 8px}
+.ecran .btn{margin-top:6px}
+.ecrans.un-a-un .ecran{display:none}
+.ecrans.un-a-un .ecran.actif{display:block}
+.ecrans-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}
+.ecrans-nav button{min-width:110px}
+.ecrans-nav button[disabled]{opacity:.4;cursor:default}
+.ecrans-tout{display:block;margin:8px auto 0;background:none;border:0;color:var(--p);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;min-height:44px}
+
+/* ---- parties repliées (§ 66) ---- */
+.repli{padding:0}
+.repli summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;min-height:52px}
+.repli summary::-webkit-details-marker{display:none}
+.repli summary h2{margin:0;font-size:17px}
+.repli summary::after{content:"+";font-weight:800;font-size:22px;color:var(--p);flex:none}
+.repli[open] summary::after{content:"−"}
+.repli .nb{display:inline-block;min-width:24px;text-align:center;font-size:12.5px;font-weight:800;background:var(--p-clair);color:var(--p);border-radius:999px;padding:1px 7px;margin-inline-start:6px;vertical-align:2px}
+.repli-corps{padding:0 18px 16px}
+.repli-corps p{margin:0 0 10px}
+
+/* ---- listes ---- */
+.lignes,.puces,.cases,.journal{margin:0;padding:0;list-style:none}
+.lignes li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--ligne)}
+.lignes li:last-child{border-bottom:0}
+.lignes .ic-mini{margin-top:3px;color:var(--p)}
+.lignes a{overflow-wrap:anywhere}
+.puces li{position:relative;padding:6px 0 6px 22px}
+.puces li::before{content:"";position:absolute;left:4px;top:15px;width:8px;height:8px;border-radius:50%;background:var(--p)}
+.cases li{position:relative;padding:7px 0 7px 30px;border-bottom:1px solid var(--ligne)}
+.cases li:last-child{border-bottom:0}
+.cases li::before{content:"";position:absolute;left:0;top:9px;width:18px;height:18px;border:2px solid var(--p);border-radius:5px}
+.journal li{padding:8px 0;border-bottom:1px solid var(--ligne)}
+.quoi{font-weight:600}
+ol.etapes-courtes{margin:0;padding-inline-start:22px}
+ol.etapes-courtes li{margin:0 0 6px}
+
+/* ---- Pass ---- */
+.pass-encart{border-top:4px solid var(--or)}
+.pass-encart h2{display:flex;gap:8px;align-items:center}
+.offres{display:grid;gap:12px}
+@media (min-width:700px){.offres{grid-template-columns:1fr 1fr}}
+.offre .prix{font-size:34px;font-weight:800;color:var(--p);margin:0}
+.offre .prix span{font-size:15px;color:var(--doux);font-weight:600}
+.offre .pour{margin:2px 0 10px;font-weight:700}
+.offre.principale{border:2px solid var(--or)}
+.offre .btn{margin-top:14px}
+.achat-bientot{border:2px solid var(--vert)}
+.tableau-defile{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--ligne);text-align:start;vertical-align:top}
+.comparatif th:last-child,.comparatif td:last-child{background:var(--p-tres-clair);font-weight:700}
+.cout td:last-child{text-align:end}
+.cout tr.total td{font-weight:800;border-bottom:0}
+label{display:block;font-weight:700;font-size:14px;margin:0 0 6px}
+select,input[type=date],input[type=email],textarea{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1.5px solid var(--ligne);border-radius:12px;background:var(--bg);color:var(--texte);min-height:46px}
+.champ{margin:0 0 12px}
+.ligne2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:360px){.ligne2{grid-template-columns:1fr}}
+fieldset.docs{border:1px solid var(--ligne);border-radius:12px;padding:8px 12px;margin:4px 0 0}
+fieldset.docs legend{font-weight:700;font-size:14px;padding:0 4px}
+.case-doc{display:flex;gap:10px;align-items:center;font-weight:500;font-size:15px;min-height:44px;margin:0;border-bottom:1px solid var(--ligne);cursor:pointer}
+.case-doc:last-child{border-bottom:0}
+.case-doc input{width:22px;height:22px;flex:none;accent-color:var(--p);margin:0}
+.controle-resultat:empty{display:none}
+.controle-resultat{margin-top:14px;border-radius:12px;padding:12px 14px;border:2px solid var(--ligne)}
+.controle-resultat.ok{border-color:var(--vert);background:var(--vert-clair)}
+.controle-resultat.ko{border-color:var(--rouge)}
+.controle-resultat h3{margin:0 0 6px;font-size:16px}
+.controle-resultat ul{margin:0;padding-inline-start:20px}
+.controle-resultat li{margin:4px 0}
+.nom-pass{margin:0 0 12px;background:var(--carte);border:1px dashed var(--p);border-radius:12px;padding:10px 12px;font-weight:700;font-size:14px;color:var(--p);display:flex;gap:8px;align-items:center}
+.feuille-liste{padding-inline-start:0;list-style:none;margin:0}
+.feuille-liste li{display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--ligne)}
+.carre{flex:none;width:18px;height:18px;border:2px solid var(--texte);border-radius:3px}
+.feuille-liste li.fait .carre{background:var(--p);border-color:var(--p)}
+.feuille-nom{font-weight:800}
+.feuille-entete{display:none}
+
+/* ---- questions ---- */
+.q-boutons{display:flex;flex-wrap:wrap;gap:8px}
+.q-boutons .btn{min-height:46px}
+.q-boutons .btn.choisi{background:var(--p);color:#fff}
+.q-reponse{margin-top:14px;border-top:1px solid var(--ligne);padding-top:12px}
+.q-reponse h3{margin:0 0 8px;font-size:17px}
+.q-reponse ul{margin:0 0 10px;padding-inline-start:20px}
+.q-retour{margin-top:10px}
+
+/* ---- Votre avis ---- */
+.avis-intro{margin:0 0 12px;color:var(--doux)}
+.avis-etiquette{margin-top:10px}
+.avis-compte{display:block;text-align:end;font-size:12px;color:var(--doux)}
+.avis-piege{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.avis-actions{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+#avis-status.err{color:var(--rouge);font-weight:700}
+.avis-mention{font-size:12.5px;color:var(--doux);margin:10px 0 0}
+.avis-merci{border:2px solid var(--vert);border-radius:12px;padding:12px}
+.avis-merci-titre{font-weight:800;margin:0 0 6px}
+.btn-avis-autre{min-height:44px;border:1.5px solid var(--p);background:var(--carte);color:var(--p);border-radius:12px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}
+
+/* ---- pied de page ---- */
+footer{background:var(--carte);border-top:1px solid var(--ligne);margin-top:24px;padding:22px 0 30px;color:var(--doux);font-size:13.5px}
+footer .pied-logo{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--texte);margin-bottom:8px}
+footer nav{display:flex;flex-wrap:wrap;gap:0 14px;margin:6px 0 10px}
+footer nav a{color:var(--texte);text-decoration:none;font-weight:600;display:inline-flex;align-items:center;min-height:44px}
+footer p{margin:6px 0}
+.lien-video{text-align:center;margin:14px 0 0}
+.lien-video a{display:inline-block;padding:10px;min-height:44px}
+
+/* ---- impression : seulement la feuille, le nom sur chaque page ---- */
+@media print{
+  body{background:#fff;color:#000}
+  .non-officiel,.entete,.hero,footer,.carte:not(.feuille),.nom-pass,.achat-ligne,#imprimer,.lien-video,.pass-encart{display:none!important}
+  .feuille{box-shadow:none;border:0;padding:0}
+  .feuille-entete{display:block;position:fixed;top:0;left:0;right:0;font-size:11px;border-bottom:1px solid #000;padding:2px 0}
+  .feuille h2{margin-top:24px}
+  .chevauche{margin-top:0}
+}

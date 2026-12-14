@@ -1,0 +1,130 @@
+{
+ "id": "espagne",
+ "nom": "Espagne",
+ "ordre": 4,
+ "chemin": "visa-espagne/",
+ "titre": "Visa Espagne Tunisie : rendez-vous BLS et documents",
+ "description": "Visa Espagne depuis la Tunisie : rendez-vous BLS International à Tunis, frais de service 57,810 DT, documents par motif. Vérifié le 14/12/2026.",
+ "visa": "Visa Schengen court séjour (type C)",
+ "prestataire": "bls",
+ "decide": "Ambassade d'Espagne à Tunis",
+ "etapes": [
+  {
+   "icone": "list-check",
+   "texte": "Lisez la liste des documents de votre motif chez BLS.",
+   "lien": "https://tunisia.blsspainvisa.com/short_term_visa_tourist.php",
+   "bouton": "Documents tourisme"
+  },
+  {
+   "icone": "calendar-event",
+   "texte": "Prenez rendez-vous sur le site BLS Espagne.",
+   "lien": "https://tunisia.blsspainglobal.com/Global/Account/LogIn",
+   "bouton": "Ouvrir BLS Espagne"
+  },
+  {
+   "icone": "map-pin",
+   "texte": "Déposez le dossier au centre BLS, Lac 1, Tunis.",
+   "lien": "",
+   "bouton": ""
+  }
+ ],
+ "liens": [
+  {
+   "quoi": "Site officiel BLS Espagne (Tunisie)",
+   "url": "https://tunisia.blsspainvisa.com/"
+  },
+  {
+   "quoi": "Documents : tourisme",
+   "url": "https://tunisia.blsspainvisa.com/short_term_visa_tourist.php"
+  },
+  {
+   "quoi": "Documents : visite familiale",
+   "url": "https://tunisia.blsspainvisa.com/short_term_visa_family.php"
+  },
+  {
+   "quoi": "Documents : affaires",
+   "url": "https://tunisia.blsspainvisa.com/short_term_visa_business.php"
+  },
+  {
+   "quoi": "Ambassade d'Espagne : visas Schengen",
+   "url": "https://www.exteriores.gob.es/Embajadas/tunez/fr/ServiciosConsulares/Paginas/Consular/Visados-Schengen.aspx"
+  }
+ ],
+ "rendez_vous": {
+  "texte": "Les rendez-vous ouvriraient le premier dimanche de chaque mois à 10 h.",
+  "statut": "confirmer",
+  "source": "https://www.exteriores.gob.es/Embajadas/tunez/fr/ServiciosConsulares/Paginas/Consular/Visados-Schengen.aspx",
+  "url": "https://tunisia.blsspainglobal.com/Global/Account/LogIn"
+ },
+ "depots": [
+  {
+   "ville": "Tunis",
+   "adresse": "BLS International, Immeuble Adonis, rue du Lac d'Annecy, Lac 1, 1053 Tunis",
+   "statut": "sur",
+   "source": "https://tunisia.blsspainvisa.com/",
+   "note": "Attention : l'ancienne adresse (Immeuble Nour El Bouhaira, rue du Lac Turkana) apparaît encore à certains endroits."
+  }
+ ],
+ "frais": [
+  {
+   "quoi": "Visa adulte",
+   "montant": "90 €",
+   "statut": "sur",
+   "source": "https://tunisia.blsspainvisa.com/short_term_visa_tourist.php",
+   "note": "Montant en dinars : tableau trimestriel de l'ambassade"
+  },
+  {
+   "quoi": "Visa adulte, payé en dinars",
+   "montant": "",
+   "statut": "verifier",
+   "source": "https://www.exteriores.gob.es/Embajadas/tunez/fr/ServiciosConsulares/Paginas/Consular/Visados-Schengen.aspx"
+  },
+  {
+   "quoi": "Frais de service BLS",
+   "montant": "57,810 DT TTC",
+   "dt": 57.81,
+   "statut": "sur",
+   "source": "https://tunisia.blsspainvisa.com/short_term_visa_tourist.php",
+   "note": "En espèces"
+  }
+ ],
+ "documents": [
+  "Formulaire de demande signé",
+  "Passeport valable 3 mois après le retour, 2 pages libres, et copie",
+  "Photo d'identité récente",
+  "Assurance voyage obligatoire",
+  "Réservation de vol et de logement",
+  "Relevés bancaires des 3 derniers mois",
+  "Preuve de situation (travail, commerce, études)"
+ ],
+ "documents_note": "La liste exacte de votre motif est sur le site BLS (tourisme, famille, affaires).",
+ "regles": [
+  "Pas de rendez-vous BLS pour les visas nationaux (long séjour).",
+  "Déposez au plus tôt 6 mois et au plus tard 15 jours avant le départ (règle Schengen)."
+ ],
+ "veille": [
+  {
+   "url": "https://tunisia.blsspainvisa.com/",
+   "robot": true
+  },
+  {
+   "url": "https://tunisia.blsspainvisa.com/short_term_visa_tourist.php",
+   "robot": true
+  },
+  {
+   "url": "https://tunisia.blsspainvisa.com/short_term_visa_family.php",
+   "robot": true
+  },
+  {
+   "url": "https://tunisia.blsspainvisa.com/short_term_visa_business.php",
+   "robot": true
+  },
+  {
+   "url": "https://www.exteriores.gob.es/Embajadas/tunez/fr/ServiciosConsulares/Paginas/Consular/Visados-Schengen.aspx",
+   "robot": false,
+   "raison": "jamais lue par un robot (règles du site) : contrôlée par la Veille IA, par recherche web"
+  }
+ ],
+ "verifie_le": "2026-12-14",
+ "etat": "a_jour"
+}

@@ -1,0 +1,410 @@
+{
+ "maj": "2026-12-14",
+ "pays": [
+  {
+   "id": "france",
+   "nom": "France",
+   "fiche": "https://visa.clicvia.com/visa-france/",
+   "verifie_le": "2026-12-14",
+   "etat": "a_jour",
+   "officiel": "https://france-visas.gouv.fr/tunisie",
+   "sujets": [
+    {
+     "id": "ou",
+     "question": "Où déposer le dossier ?",
+     "reponse": [
+      "Tunis : Immeuble Majda, rue de la Feuille d'Érable, Les Berges du Lac 2, 1053 Tunis (à confirmer sur le site officiel)",
+      "Sfax : Résidence Saray, route Lafrane km 3 / ceinture Bourguiba, Sfax (à confirmer sur le site officiel)"
+     ]
+    },
+    {
+     "id": "cout",
+     "question": "Combien ça coûte ?",
+     "reponse": [
+      "Visa adulte : 90 €",
+      "Visa enfant de 6 à 12 ans : 45 €",
+      "Visa adulte, payé en dinars : environ 305 DT (à confirmer sur le site officiel)",
+      "Frais de service TLScontact : 28 € par dossier (à confirmer sur le site officiel)"
+     ]
+    },
+    {
+     "id": "docs",
+     "question": "Quels documents ?",
+     "reponse": [
+      "Formulaire France-Visas imprimé et signé",
+      "Passeport valable 3 mois après le retour, 2 pages libres, et copie",
+      "Photo d'identité récente aux normes",
+      "Assurance voyage d'au moins 30 000 €, valable dans tout l'espace Schengen",
+      "Réservation ou billet d'avion aller-retour",
+      "Logement : réservation d'hôtel ou attestation d'accueil",
+      "Relevés bancaires des 3 derniers mois",
+      "Preuve de situation : attestation de travail et de congé, registre de commerce ou carte d'étudiant",
+      "Anciens visas Schengen (copies)",
+      "France-Visas donne votre liste exacte à la fin du formulaire : c'est elle qui compte."
+     ]
+    },
+    {
+     "id": "rdv",
+     "question": "Comment prendre rendez-vous ?",
+     "reponse": [
+      "Remplissez le formulaire en ligne France-Visas.",
+      "Prenez rendez-vous chez TLScontact, à Tunis ou Sfax.",
+      "Déposez le dossier et donnez vos empreintes au centre.",
+      "Rendez-vous uniquement en ligne chez TLScontact ; le lien est donné par France-Visas. (à confirmer sur le site officiel)"
+     ]
+    },
+    {
+     "id": "regles",
+     "question": "Quelles règles connaître ?",
+     "reponse": [
+      "Déposez au plus tôt 6 mois et au plus tard 15 jours avant le départ (règle Schengen).",
+      "Les passeports diplomatiques et spéciaux tunisiens n'ont pas besoin de visa court séjour."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "italie",
+   "nom": "Italie",
+   "fiche": "https://visa.clicvia.com/visa-italie/",
+   "verifie_le": "2026-12-14",
+   "etat": "a_jour",
+   "officiel": "https://ambtunisi.esteri.it/fr/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/dove-chiedere-un-visto/",
+   "sujets": [
+    {
+     "id": "ou",
+     "question": "Où déposer le dossier ?",
+     "reponse": [
+      "Tunis : Almaviva Visa Services, 8 rue Alphonse Laveran, 1002 Tunis. Lundi à vendredi 9 h-17 h, samedi 9 h-13 h"
+     ]
+    },
+    {
+     "id": "cout",
+     "question": "Combien ça coûte ?",
+     "reponse": [
+      "Visa adulte (90 €) : 307 DT",
+      "Visa enfant de 6 à 12 ans (45 €) : 153,500 DT",
+      "Frais de dossier Almaviva : 68,300 DT"
+     ]
+    },
+    {
+     "id": "docs",
+     "question": "Quels documents ?",
+     "reponse": [
+      "Formulaire de demande signé",
+      "Passeport valable 3 mois après le séjour",
+      "Photo récente",
+      "Relevés bancaires des 3 derniers mois",
+      "Assurance voyage d'au moins 30 000 €",
+      "Liste complète dans la fiche officielle de votre motif (tourisme, famille, affaires)."
+     ]
+    },
+    {
+     "id": "rdv",
+     "question": "Comment prendre rendez-vous ?",
+     "reponse": [
+      "Remplissez le formulaire de demande de visa (type C).",
+      "Prenez rendez-vous chez Almaviva Visa Services.",
+      "Payez en espèces, en dinars, le jour du dépôt.",
+      "L'ambassade ne donne pas de rendez-vous et ne reçoit aucune demande par e-mail : tout passe par Almaviva. Elle met en garde contre les personnes qui vendent des rendez-vous."
+     ]
+    },
+    {
+     "id": "regles",
+     "question": "Quelles règles connaître ?",
+     "reponse": [
+      "Frais payés en espèces, en dinars."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "allemagne",
+   "nom": "Allemagne",
+   "fiche": "https://visa.clicvia.com/visa-allemagne/",
+   "verifie_le": "2026-12-14",
+   "etat": "a_jour",
+   "officiel": "https://tunis.diplo.de/tn-fr/service/05-visaeinreise/1672722-1672722",
+   "sujets": [
+    {
+     "id": "ou",
+     "question": "Où déposer le dossier ?",
+     "reponse": [
+      "Tunis : À vérifier sur le site officiel"
+     ]
+    },
+    {
+     "id": "cout",
+     "question": "Combien ça coûte ?",
+     "reponse": [
+      "Visa adulte : 90 €",
+      "Visa enfant de 6 à 12 ans : 45 €",
+      "Frais de service TLScontact : À vérifier sur le site officiel"
+     ]
+    },
+    {
+     "id": "docs",
+     "question": "Quels documents ?",
+     "reponse": [
+      "Formulaire signé (VIDEX imprimé)",
+      "Passeport valable 3 mois après le retour, et copie",
+      "2 photos biométriques",
+      "Lettre de motivation",
+      "Assurance voyage Schengen",
+      "Preuve des moyens financiers",
+      "Attestation de travail ou de scolarité",
+      "Réservation d'hôtel",
+      "Réservation de vol",
+      "Anciens visas",
+      "Originaux et copies. Traduction en allemand si un document n'est pas en français."
+     ]
+    },
+    {
+     "id": "rdv",
+     "question": "Comment prendre rendez-vous ?",
+     "reponse": [
+      "Remplissez le formulaire VIDEX en ligne, puis imprimez-le.",
+      "Prenez rendez-vous sur le site TLScontact Allemagne.",
+      "Déposez le dossier au centre TLScontact de Tunis.",
+      "TLScontact obligatoire depuis le 01/04/2022. Ne rien envoyer à l'ambassade."
+     ]
+    },
+    {
+     "id": "regles",
+     "question": "Quelles règles connaître ?",
+     "reponse": [
+      "Dépôt au plus tard 15 jours avant le départ, sinon irrecevable ; au plus tôt 6 mois avant.",
+      "Décision en général sous 15 jours."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "espagne",
+   "nom": "Espagne",
+   "fiche": "https://visa.clicvia.com/visa-espagne/",
+   "verifie_le": "2026-12-14",
+   "etat": "a_jour",
+   "officiel": "https://tunisia.blsspainvisa.com/",
+   "sujets": [
+    {
+     "id": "ou",
+     "question": "Où déposer le dossier ?",
+     "reponse": [
+      "Tunis : BLS International, Immeuble Adonis, rue du Lac d'Annecy, Lac 1, 1053 Tunis"
+     ]
+    },
+    {
+     "id": "cout",
+     "question": "Combien ça coûte ?",
+     "reponse": [
+      "Visa adulte : 90 €",
+      "Visa adulte, payé en dinars : À vérifier sur le site officiel",
+      "Frais de service BLS : 57,810 DT TTC"
+     ]
+    },
+    {
+     "id": "docs",
+     "question": "Quels documents ?",
+     "reponse": [
+      "Formulaire de demande signé",
+      "Passeport valable 3 mois après le retour, 2 pages libres, et copie",
+      "Photo d'identité récente",
+      "Assurance voyage obligatoire",
+      "Réservation de vol et de logement",
+      "Relevés bancaires des 3 derniers mois",
+      "Preuve de situation (travail, commerce, études)",
+      "La liste exacte de votre motif est sur le site BLS (tourisme, famille, affaires)."
+     ]
+    },
+    {
+     "id": "rdv",
+     "question": "Comment prendre rendez-vous ?",
+     "reponse": [
+      "Lisez la liste des documents de votre motif chez BLS.",
+      "Prenez rendez-vous sur le site BLS Espagne.",
+      "Déposez le dossier au centre BLS, Lac 1, Tunis.",
+      "Les rendez-vous ouvriraient le premier dimanche de chaque mois à 10 h. (à confirmer sur le site officiel)"
+     ]
+    },
+    {
+     "id": "regles",
+     "question": "Quelles règles connaître ?",
+     "reponse": [
+      "Pas de rendez-vous BLS pour les visas nationaux (long séjour).",
+      "Déposez au plus tôt 6 mois et au plus tard 15 jours avant le départ (règle Schengen)."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "canada",
+   "nom": "Canada",
+   "fiche": "https://visa.clicvia.com/visa-canada/",
+   "verifie_le": "2026-12-14",
+   "etat": "a_jour",
+   "officiel": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/apply-visitor-visa.html",
+   "sujets": [
+    {
+     "id": "ou",
+     "question": "Où déposer le dossier ?",
+     "reponse": [
+      "Tunis : Canada Visa Application Centre, Zen Building, 1er étage, rue du Lac du Tchad 07, Les Berges du Lac, 1053 Tunis. Lundi à vendredi 9 h-17 h"
+     ]
+    },
+    {
+     "id": "cout",
+     "question": "Combien ça coûte ?",
+     "reponse": [
+      "Visa de visiteur : 100 CAD par personne",
+      "Biométrie : 85 CAD par personne",
+      "Montant en dinars : À vérifier sur le site officiel"
+     ]
+    },
+    {
+     "id": "docs",
+     "question": "Quels documents ?",
+     "reponse": [
+      "Copie numérique du passeport (valable 6 mois après le voyage conseillé)",
+      "Documents selon le motif (par exemple lettre d'invitation)",
+      "Liste personnalisée donnée par le portail : c'est elle qui compte",
+      "Conseillés : anciens voyages, itinéraire, relevés bancaires, lettre de l'employeur",
+      "Le portail officiel produit votre liste exacte selon vos réponses."
+     ]
+    },
+    {
+     "id": "rdv",
+     "question": "Comment prendre rendez-vous ?",
+     "reponse": [
+      "Faites la demande en ligne et payez sur le portail IRCC.",
+      "Après la lettre de biométrie, réservez au centre VFS.",
+      "Donnez vos empreintes, puis déposez le passeport si demandé.",
+      "Le rendez-vous de biométrie au centre VFS est gratuit. Il se prend après la lettre d'instructions (BIL)."
+     ]
+    },
+    {
+     "id": "regles",
+     "question": "Quelles règles connaître ?",
+     "reponse": [
+      "Demande en ligne obligatoire, sauf exceptions (handicap, document de réfugié).",
+      "Seules certaines personnes peuvent être payées pour vous conseiller (consultants agréés, avocats). Ce site ne remplit ni ne relit votre dossier."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "etats-unis",
+   "nom": "États-Unis",
+   "fiche": "https://visa.clicvia.com/visa-etats-unis/",
+   "verifie_le": "2026-12-14",
+   "etat": "a_jour",
+   "officiel": "https://tn.usembassy.gov/fr/visas-fr/visas-pour-non-immigrants/",
+   "sujets": [
+    {
+     "id": "ou",
+     "question": "Où déposer le dossier ?",
+     "reponse": [
+      "Tunis : Entretien en personne : ambassade des États-Unis, Les Berges du Lac, 1053 Tunis"
+     ]
+    },
+    {
+     "id": "cout",
+     "question": "Combien ça coûte ?",
+     "reponse": [
+      "Frais de demande B1/B2 : 185 USD (à confirmer sur le site officiel)",
+      "Paiement : Attijari Bank seulement"
+     ]
+    },
+    {
+     "id": "docs",
+     "question": "Quels documents ?",
+     "reponse": [
+      "Passeport valable",
+      "Confirmation du DS-160 (code-barres)",
+      "Confirmation du rendez-vous",
+      "Preuves de vos attaches en Tunisie : travail, famille, biens",
+      "Preuves du but du voyage et de la prise en charge des frais",
+      "L'ambassade n'a pas de liste fixe : « mieux vaut trop de documents que pas assez ». Lettre d'invitation et « Affidavit of Support » non nécessaires."
+     ]
+    },
+    {
+     "id": "rdv",
+     "question": "Comment prendre rendez-vous ?",
+     "reponse": [
+      "Remplissez le formulaire DS-160 en ligne, avec la photo.",
+      "Payez les frais uniquement dans une agence Attijari Bank.",
+      "Prenez rendez-vous en ligne, puis passez l'entretien à l'ambassade.",
+      "Un profil et une adresse e-mail par demandeur, enfants compris (système en place depuis février 2025)."
+     ]
+    },
+    {
+     "id": "regles",
+     "question": "Quelles règles connaître ?",
+     "reponse": [
+      "L'ambassade avertit : des arnaques aux frais de visa existent en Tunisie ; aucun site ne peut payer vos frais en ligne.",
+      "Ne réservez rien (vol, hôtel) avant d'avoir le visa imprimé.",
+      "Visa imprimé en général 1 à 2 semaines après l'accord."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "royaume-uni",
+   "nom": "Royaume-Uni",
+   "fiche": "https://visa.clicvia.com/visa-royaume-uni/",
+   "verifie_le": "2026-12-14",
+   "etat": "a_jour",
+   "officiel": "https://www.gov.uk/standard-visitor",
+   "sujets": [
+    {
+     "id": "ou",
+     "question": "Où déposer le dossier ?",
+     "reponse": [
+      "Tunis : VFS Global, Zen Building, rue du Lac du Tchad, Les Berges du Lac, 1053 Tunis (à confirmer sur le site officiel)"
+     ]
+    },
+    {
+     "id": "cout",
+     "question": "Combien ça coûte ?",
+     "reponse": [
+      "Visa visiteur 6 mois : 135 £",
+      "Visa longue durée 2 ans : 506 £",
+      "Montant en dinars : À vérifier sur le site officiel"
+     ]
+    },
+    {
+     "id": "docs",
+     "question": "Quels documents ?",
+     "reponse": [
+      "Passeport valable",
+      "Dates du voyage, logement et coût prévu",
+      "Adresse, ancienneté, revenu annuel",
+      "Noms et dates de naissance des parents",
+      "Selon le cas : voyages des 10 dernières années, employeur, qui paie le voyage",
+      "Traduction certifiée de tout document qui n'est pas en anglais",
+      "gov.uk liste les informations demandées dans le formulaire en ligne."
+     ]
+    },
+    {
+     "id": "rdv",
+     "question": "Comment prendre rendez-vous ?",
+     "reponse": [
+      "Faites la demande en ligne sur gov.uk et payez.",
+      "Choisissez votre rendez-vous à la fin de la demande.",
+      "Au centre : passeport, empreintes, photo. Passeport rendu le jour même.",
+      "Le rendez-vous se choisit à la fin de la demande en ligne. Gratuit ou payant à Tunis : à vérifier. (à confirmer sur le site officiel)"
+     ]
+    },
+    {
+     "id": "regles",
+     "question": "Quelles règles connaître ?",
+     "reponse": [
+      "Demande au plus tôt 3 mois avant le voyage.",
+      "Décision en général sous 3 semaines après le rendez-vous.",
+      "Le visa est électronique (eVisa) : créez un compte UKVI pour y accéder."
+     ]
+    }
+   ]
+  }
+ ]
+}
