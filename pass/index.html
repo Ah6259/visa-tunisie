@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self'; img-src 'self' data: https://prix-eaux-tunisie.goatcounter.com; connect-src 'self' https://prix-eaux-tunisie.goatcounter.com https://formspree.io; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self'; img-src 'self' data: https://prix-eaux-tunisie.goatcounter.com; connect-src 'self' https://prix-eaux-tunisie.goatcounter.com https://formspree.io https://api-email.clicvia.com; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noai, noimageai">
 <title>Pass Visa Tunisie : documents et rendez-vous pas à pas</title>
@@ -29,7 +29,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Visa TN">
 <meta name="theme-color" content="#0B2A5B">
-<link rel="stylesheet" href="/assets/style.css?v=56ff94029f">
+<link rel="stylesheet" href="/assets/style.css?v=3659bcc297">
 <script src="/assets/page.js?v=27055d9c79"></script>
 </head>
 <body>
@@ -49,18 +49,55 @@
   <p class="intro">Un guide à votre nom pour UN pays : documents, rendez-vous écran par écran, contrôle avant le dépôt.</p>
 </div></section>
 <main class="wrap chevauche">
-  <section class="carte">
-    <label for="pass-pays">Votre pays</label>
-    <select id="pass-pays" name="pays"><option value="france">France</option><option value="italie">Italie</option><option value="allemagne">Allemagne</option><option value="espagne">Espagne</option><option value="canada">Canada</option><option value="etats-unis">États-Unis</option><option value="royaume-uni">Royaume-Uni</option></select>
-    <p class="pass-pays-lien" id="pass-pays-lien">Avant d'acheter, lisez la page gratuite : <a href="/visa-france/">Visa France</a></p>
+  <section class="carte commande-attente" id="commande-attente" hidden>
+    <p class="commande-bandeau"><b>Votre commande en attente :</b> code <strong class="code-court" data-code dir="ltr"></strong> — <span data-formule></span></p>
+    <p data-etat-commande role="status" aria-live="polite"></p>
+    <p><a class="btn second" href="#apres-pass">Voir les étapes du paiement</a></p>
   </section>
-  <div class="offres"><article class="carte offre principale"><h2>Pass Visa</h2><p class="prix">29 DT <span>/ 6 mois</span></p><p class="pour">1 personne, 1 pays, 1 situation</p><ul class="cases"><li>Liste des documents à votre nom, pour votre pays et votre situation</li><li>Rendez-vous expliqué écran par écran</li><li>Contrôle de votre dossier avant le dépôt</li><li>Coût total en dinars</li><li>Feuille à imprimer, à votre nom</li><li>Alerte si la page officielle de votre pays change</li></ul><button type="button" class="btn or large" data-acheter="visa"><svg class="ic-mini" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M15 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M17 17h-11v-14h-2" /><path d="M6 5l14 1l-1 7h-13" /></svg> Acheter</button></article><article class="carte offre "><h2>Pass Agence</h2><p class="prix">149 DT <span>/ 1 mois</span></p><p class="pour">plusieurs clients, tous les pays du site</p><ul class="cases"><li>Tous les pays du site</li><li>Une feuille par client, au nom du client</li><li>Les mêmes contrôles que le Pass Visa</li></ul><button type="button" class="btn or large" data-acheter="agence"><svg class="ic-mini" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M15 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M17 17h-11v-14h-2" /><path d="M6 5l14 1l-1 7h-13" /></svg> Acheter</button></article></div>
-  <section class="carte achat-bientot" id="achat-bientot" hidden role="status" tabindex="-1">
-    <h2><svg class="ic-mini" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" /><path d="M12 7v5l3 3" /></svg> Merci, votre demande est comptée</h2>
-    <p>Le paiement en ligne ouvre très bientôt. Rien n'est enregistré à votre nom.</p>
-    <p>En attendant, le Pass d'exemple est ouvert à tous.</p>
-    <div class="achat-ligne"><a class="btn" href="/pass/exemple/" data-clic="gratuit-exemple">Voir le Pass d'exemple</a>
-    <a class="btn second" href="/questions/" data-clic="gratuit-question"><svg class="ic-mini" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 9h8" /><path d="M8 13h6" /><path d="M14 18h-1l-5 3v-3h-2a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v4.5" /><path d="M19 22v.01" /><path d="M19 19a2.003 2.003 0 0 0 .914 -3.782a1.98 1.98 0 0 0 -2.414 .483" /></svg> J'ai une question</a></div>
+  <div class="offres"><article class="carte offre principale"><h2>Pass Visa</h2><p class="prix">29 DT <span>/ 6 mois</span></p><p class="pour">1 personne, 1 pays, 1 situation</p><ul class="cases"><li>Liste des documents à votre nom, pour votre pays et votre situation</li><li>Rendez-vous expliqué écran par écran</li><li>Contrôle de votre dossier avant le dépôt</li><li>Coût total en dinars</li><li>Feuille à imprimer, à votre nom</li><li>Alerte si la page officielle de votre pays change</li></ul><button type="button" class="btn or large" data-choisir-formule="Pass Visa"><svg class="ic-mini" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M15 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M17 17h-11v-14h-2" /><path d="M6 5l14 1l-1 7h-13" /></svg> Choisir le Pass Visa</button></article><article class="carte offre "><h2>Pass Agence</h2><p class="prix">149 DT <span>/ 1 mois</span></p><p class="pour">plusieurs clients, tous les pays du site</p><ul class="cases"><li>Tous les pays du site</li><li>Une feuille par client, au nom du client</li><li>Les mêmes contrôles que le Pass Visa</li></ul><button type="button" class="btn or large" data-choisir-formule="Pass Agence"><svg class="ic-mini" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M15 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M17 17h-11v-14h-2" /><path d="M6 5l14 1l-1 7h-13" /></svg> Choisir le Pass Agence</button></article></div>
+  <section class="carte achat" id="achat" aria-labelledby="achat-titre">
+    <h2 id="achat-titre"><svg class="ic-mini" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M15 19a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M17 17h-11v-14h-2" /><path d="M6 5l14 1l-1 7h-13" /></svg> Recevoir mon code</h2>
+    <form id="pass-form" action="https://formspree.io/f/mwlpakqj" method="POST" novalidate>
+      <div class="champ"><label for="f-nom">Nom et prénom du demandeur <small>(fixés à l'achat, imprimés sur chaque feuille)</small></label><input id="f-nom" name="nom" autocomplete="name" maxlength="80" required></div>
+      <div class="champ"><label for="f-tel">Téléphone (WhatsApp)</label><input id="f-tel" name="telephone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required></div>
+      <div class="champ"><label for="f-email">E-mail <span class="email-auto" data-email-auto hidden><span data-l="fr" data-pc="promesseEmail">(vous y recevez votre code et les étapes du paiement)</span></span></label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="120" required></div>
+      <fieldset class="formules"><legend>Formule</legend>
+        <label class="case-doc"><input type="radio" name="formule" value="Pass Visa" checked> <span><b>Pass Visa</b> : 29 DT, 6 mois, 1 personne, 1 pays, 1 situation</span></label>
+        <label class="case-doc"><input type="radio" name="formule" value="Pass Agence"> <span><b>Pass Agence</b> : 149 DT, 1 mois, plusieurs clients, tous les pays du site</span></label>
+      </fieldset>
+      <div class="ligne2 pour-visa">
+        <div class="champ"><label for="pass-pays">Votre pays</label><select id="pass-pays" name="pays"><option value="france">France</option><option value="italie">Italie</option><option value="allemagne">Allemagne</option><option value="espagne">Espagne</option><option value="canada">Canada</option><option value="etats-unis">États-Unis</option><option value="royaume-uni">Royaume-Uni</option></select></div>
+        <div class="champ"><label for="f-situation">Votre situation</label><select id="f-situation" name="situation"><option value="salarie">Salarié</option><option value="commercant">Commerçant ou indépendant</option><option value="etudiant">Étudiant</option><option value="retraite">Retraité</option><option value="sans-emploi">Sans emploi</option></select></div>
+      </div>
+      <p class="pass-pays-lien pour-visa" id="pass-pays-lien">Avant d'acheter, lisez la page gratuite : <a href="/visa-france/">Visa France</a></p>
+      <label class="case-doc"><input type="checkbox" name="conditions" value="oui" required> <span>J&#x27;accepte les conditions : usage personnel, un seul demandeur et un seul dossier (Pass Visa), 2 appareils au plus.</span></label>
+      <input type="hidden" name="page" value="https://visa.clicvia.com/pass/">
+      <input type="text" name="_gotcha" class="avis-piege" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit" class="btn or large"><span data-l="fr" data-pc="boutonCommande">Recevoir mon code — rien à payer maintenant</span></button>
+      <p id="pass-status" class="achat-statut" role="status" aria-live="polite"></p>
+      <p class="petit"><span data-l="fr" data-pc="donneesForm">Votre nom, votre téléphone et votre e-mail servent seulement à vous envoyer votre code : ils ne sont jamais publiés ni vendus.</span> Jamais de numéro de passeport.</p>
+    </form>
+    <div class="derniere-etape" id="apres-pass" hidden tabindex="-1">
+      <h3 id="apres-titre">Dernière étape : le paiement</h3>
+      <p class="code-cadre"><strong class="code-gros" data-code id="code-commande" dir="ltr"></strong></p>
+      <p><span data-l="fr" data-pc="phraseCode">C'est votre numéro de commande : écrivez-le dans le motif du paiement, il nous sert à reconnaître votre paiement.</span> <span class="email-auto" data-email-auto hidden><span data-l="fr" data-pc="phraseEmail">Vous le recevez aussi par e-mail.</span></span></p>
+      <p class="petit">Formule : <b data-formule></b></p>
+      <div class="paie" data-paie="code"><ol class="paie-etapes"><li><span data-l="fr" data-pc="paieAppli">Ouvrez l'application :</span><div class="paie-applis"><span class="appli-groupe"><a class="btn-appli" data-app="d17" data-ios="https://apps.apple.com/tn/app/digipostbank-d17/id1475640303" href="https://play.google.com/store/apps/details?id=tn.mobipost" target="_blank" rel="noopener noreferrer"><img src="/assets/paiement/d17.webp" alt="D17" width="44" height="44"><span class="appli-ouvrir"><span data-l="fr" data-pc="paieOuvrir">Ouvrir ›</span></span></a><details class="aide-une" data-aide="d17"><summary title="D17 ?" aria-label="D17 ?">?</summary></details></span><span class="appli-groupe"><a class="btn-appli" data-app="izi" data-ios="https://apps.apple.com/tn/app/izi/id1603653941" href="https://play.google.com/store/apps/details?id=tn.izi.consumer" target="_blank" rel="noopener noreferrer"><img src="/assets/paiement/izi.webp" alt="izi" width="44" height="44"><span class="appli-ouvrir"><span data-l="fr" data-pc="paieOuvrir">Ouvrir ›</span></span></a><details class="aide-une" data-aide="izi"><summary title="izi ?" aria-label="izi ?">?</summary></details></span><span class="appli-groupe"><a class="btn-appli" data-app="flouci" data-ios="https://apps.apple.com/tn/app/flouci/id1486786024" href="https://play.google.com/store/apps/details?id=com.kaoun.flouci" target="_blank" rel="noopener noreferrer"><img src="/assets/paiement/flouci.webp" alt="Flouci" width="44" height="44"><span class="appli-ouvrir"><span data-l="fr" data-pc="paieOuvrir">Ouvrir ›</span></span></a></span><span class="appli-groupe"><a class="btn-appli" data-app="wafacash" data-ios="https://apps.apple.com/tn/app/wafacash/id1200782472" href="https://play.google.com/store/apps/details?id=com.b3g.wafacash.jibi" target="_blank" rel="noopener noreferrer"><img src="/assets/paiement/wafacash.webp" alt="Wafacash" width="44" height="44"><span class="appli-ouvrir"><span data-l="fr" data-pc="paieOuvrir">Ouvrir ›</span></span></a></span></div><div class="paie-aide-zone"></div></li><li><span data-l="fr" data-pc="paieTransfert">Faites un transfert :</span><div class="a-taper-lignes"><div><span data-l="fr" data-pc="paieNumero">Numéro :</span> <span class="a-taper"><span data-l="fr"><bdi dir="ltr">24 321 390</bdi></span></span></div><div><span data-l="fr" data-pc="paieMontant">Montant :</span> <span class="a-taper" data-paie-slot="montant"><span data-l="fr">29 DT</span></span></div></div></li><li><span class="motif-ligne motif-avec-code"><span data-l="fr" data-pc="paieMotif">Motif :</span> <span data-paie-slot="motif"><span class="a-taper"><bdi dir="ltr" class="paie-code" data-code></bdi></span> <small><span data-l="fr" data-pc="paieNumCommande">(n° de commande)</span></small></span></span><br><span data-l="fr" data-pc="paieCapture">Puis envoyez la capture du paiement par WhatsApp (bouton vert).</span></li></ol><p class="paie-confiance"><span data-l="fr" data-pc="paieConfiance">Vous payez directement dans l'application officielle (D17, izi, Flouci ou Wafacash) : nous ne voyons jamais vos codes.</span></p><p class="paie-vendeur"><span data-l="fr" data-pc="paieVendeur">Vendu par Clicvia (clicvia.com), éditeur de sites web en Tunisie.</span></p></div>
+      <a class="btn-wa" id="pass-preuve-apres" href="https://wa.me/21624321390" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.4 19z"/><path d="M9 8.6c0 3.4 2.9 6.4 6.4 6.4l1-1.4-2-1-1 .9c-1-.4-2.1-1.5-2.5-2.5l.9-1-1-2z"/></svg><span data-l="fr" data-pc="boutonPreuve">J'ai payé : envoyer la capture du reçu</span></a><p class="sans-capture"><span data-l="fr" data-pc="sansCapturePass">Sans capture et sans paiement reçu, votre Pass n'est pas ouvert.</span></p>
+      <p class="commande-filet"><span data-l="fr" data-pc="filet">Vous avez oublié le code dans le motif ? Ce n'est pas grave : envoyez quand même la preuve sur WhatsApp, nous retrouvons votre demande.</span></p>
+      <p><b>Ensuite :</b> dès que vous touchez « J'ai payé », votre Pass s'ouvre sur ce téléphone pendant 24 heures (sans la feuille à imprimer). Quand votre paiement est vérifié, nous activons votre code et vous le confirmons par WhatsApp : le Pass est alors à votre nom, pour 6 mois (Pass Agence : 1 mois), feuille comprise. Sur ce téléphone, la page reconnaît votre code toute seule ; sur un autre appareil, tapez-le dans « J'ai déjà un code ».</p>
+      <p><button type="button" class="btn second" id="nouvelle-commande"><span data-l="fr" data-pc="nouvelleCommande">Nouvelle commande</span></button></p>
+    </div>
+    <p class="carte-ok" id="pass-pret" hidden role="status"><span id="pass-pret-texte">Votre Pass est ouvert.</span> <a class="btn" href="/pass/mon-pass/"><svg class="ic-mini" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 3v4a1 1 0 0 0 1 1h4" /><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2" /><path d="M9 15l2 2l4 -4" /></svg> Ouvrir mon Pass</a></p>
+  </section>
+  <section class="carte" id="code-acces" aria-labelledby="code-titre">
+    <h2 id="code-titre"><svg class="ic-mini" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" /><path d="M6 21v-2a4 4 0 0 1 4 -4h4" /><path d="M15 19l2 2l4 -4" /></svg> J'ai déjà un code</h2>
+    <form id="code-form" class="code-ligne" novalidate>
+      <label for="code-saisi">Votre code (ex. VISA-ABC234)</label>
+      <div class="achat-ligne"><input id="code-saisi" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="14" dir="ltr">
+      <button type="submit" class="btn">Ouvrir mon Pass</button></div>
+      <p id="code-status" role="status" aria-live="polite"></p>
+    </form>
   </section>
   <div class="achat-ligne centre"><a class="btn second" href="/questions/" data-clic="gratuit-question"><svg class="ic-mini" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 9h8" /><path d="M8 13h6" /><path d="M14 18h-1l-5 3v-3h-2a3 3 0 0 1 -3 -3v-8a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v4.5" /><path d="M19 22v.01" /><path d="M19 19a2.003 2.003 0 0 0 .914 -3.782a1.98 1.98 0 0 0 -2.414 .483" /></svg> J'ai une question</a>
   <a class="btn" href="/pass/exemple/" data-clic="gratuit-exemple">Voir le Pass d'exemple</a></div>
@@ -68,7 +105,10 @@
   <details class="carte repli"><summary><h2>Les 7 protections du Pass <span class="nb">7</span></h2></summary><div class="repli-corps"><ol class='etapes-courtes'><li>Nom et prénom du demandeur fixés à l&#x27;achat</li><li>Ce nom imprimé sur chaque page et chaque feuille</li><li>Un seul dossier (un pays, une situation) par Pass</li><li>2 appareils au plus</li><li>Nombre de feuilles imprimées limité</li><li>Pass bloqué tout seul s&#x27;il est ouvert de trop d&#x27;endroits</li><li>Conditions : usage personnel seulement</li></ol></div></details>
   <details class="carte repli"><summary><h2>Ce que le Pass ne fait pas <span class="nb">4</span></h2></summary><div class="repli-corps"><ul class='puces'><li>Il ne réserve pas de rendez-vous à votre place : vous réservez vous-même, sur le site officiel.</li><li>Il ne garantit pas le visa : seul le consulat décide.</li><li>Il ne lit ni ne relit vos documents : le contrôle se fait sur votre téléphone, rien n'est envoyé.</li><li>Jamais de numéro de passeport demandé.</li></ul></div></details>
 </main>
-<script src="/assets/pass.js?v=a36570b0da" defer></script>
+<script src="/assets/pass-acces.js?v=4076e016b5" defer></script>
+<script src="/assets/pass.js?v=89b71734c9" defer></script>
+<script src="/assets/pass-commun.js?v=1ac3f215aa" defer></script>
+<script src="/assets/pass-reglages.js?v=adc713ba65" defer></script>
 <footer id="pied">
   <div class="wrap">
     <div class="pied-logo"><img src="/assets/logo.svg" alt="" width="24" height="24"> Visa Tunisie</div>

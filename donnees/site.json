@@ -19,7 +19,10 @@
     "Coût total en dinars",
     "Feuille à imprimer, à votre nom",
     "Alerte si la page officielle de votre pays change"
-   ]
+   ],
+   "formule": "Pass Visa",
+   "jours": 183,
+   "impressions": 5
   },
   "agence": {
    "nom": "Pass Agence",
@@ -30,7 +33,10 @@
     "Tous les pays du site",
     "Une feuille par client, au nom du client",
     "Les mêmes contrôles que le Pass Visa"
-   ]
+   ],
+   "formule": "Pass Agence",
+   "jours": 30,
+   "impressions": 60
   }
  },
  "protections": [
@@ -217,5 +223,13 @@
     "texte": "selon le photographe"
    }
   ]
- }
+ },
+ "situations": {
+  "salarie": "Salarié",
+  "commercant": "Commerçant ou indépendant",
+  "etudiant": "Étudiant",
+  "retraite": "Retraité",
+  "sans-emploi": "Sans emploi"
+ },
+ "conditions_achat": "J'accepte les conditions : usage personnel, un seul demandeur et un seul dossier (Pass Visa), 2 appareils au plus."
 }

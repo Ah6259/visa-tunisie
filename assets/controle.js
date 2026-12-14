@@ -10,8 +10,10 @@
   function plusMois(d, n) { var x = new Date(d.getTime()); x.setUTCMonth(x.getUTCMonth() + n); return x; }
   function fr(d) { return d.toISOString().slice(0, 10).split("-").reverse().join("/"); }
 
-  /* Les règles, testables seules (window.VisaControle.verifier) : entrée = { depart, retour, depot, pass_debut, pass_fin, assurance, docs[], tousDocs[] } */
+  /* Les règles, testables seules (window.VisaControle.verifier) : entrée = { depart, retour, depot, pass_debut, pass_fin, assurance, docs[], tousDocs[],
+     schengen } ; schengen === false (Canada, États-Unis, Royaume-Uni, Pass Visa) : seules les règles communes (dates, documents), jamais celles de Schengen */
   function verifier(x) {
+    if (x.schengen === false) return verifierHorsSchengen(x);
     var pb = [], dep = date(x.depart), ret = date(x.retour), depot = date(x.depot), pd = date(x.pass_debut), pf = date(x.pass_fin);
     if (!dep || !ret) pb.push("Indiquez vos dates de départ et de retour.");
     if (dep && ret && ret < dep) pb.push("La date de retour est avant le départ.");
@@ -23,6 +25,16 @@
     if (depot && dep && (dep - depot) / JOUR < 15) pb.push("Dépôt trop tard : au plus tard 15 jours avant le départ.");
     if (depot && dep && depot < plusMois(dep, -6)) pb.push("Dépôt trop tôt : au plus tôt 6 mois avant le départ.");
     if (String(x.assurance) !== "30000") pb.push("Assurance insuffisante : 30 000 € au moins, valable dans tout l'espace Schengen.");
+    var manque = (x.tousDocs || []).filter(function (d) { return (x.docs || []).indexOf(d.id) < 0; });
+    manque.forEach(function (d) { pb.push("Document manquant : " + d.texte + "."); });
+    return pb;
+  }
+  function verifierHorsSchengen(x) {
+    var pb = [], dep = date(x.depart), ret = date(x.retour), depot = date(x.depot), pf = date(x.pass_fin);
+    if (!dep || !ret) pb.push("Indiquez vos dates de départ et de retour.");
+    if (dep && ret && ret < dep) pb.push("La date de retour est avant le départ.");
+    if (pf && ret && pf < ret) pb.push("Passeport expiré avant votre retour : renouvelez-le avant le dépôt (vérifiez la durée exigée sur le site officiel).");
+    if (depot && dep && depot > dep) pb.push("Le rendez-vous de dépôt est après le départ.");
     var manque = (x.tousDocs || []).filter(function (d) { return (x.docs || []).indexOf(d.id) < 0; });
     manque.forEach(function (d) { pb.push("Document manquant : " + d.texte + "."); });
     return pb;

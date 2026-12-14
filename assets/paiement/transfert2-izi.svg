@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" font-family="Arial, Helvetica, sans-serif">
+  <title>izi : Transfert vers wallet, destinataire 24 321 390, montant, Confirmer et envoyer</title>
+  <defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#0E5C8C"/><stop offset="1" stop-color="#46BDBE"/></linearGradient></defs>
+  <rect width="240" height="300" rx="18" fill="#F4F7FA"/>
+  <text x="120" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#1B2A5C">Transfert vers wallet</text>
+  <rect x="16" y="40" width="208" height="248" rx="16" fill="#fff" stroke="#E1E7EE"/>
+  <text x="30" y="62" font-size="9" letter-spacing="1" fill="#5B6B8C">VOUS ENVOYEZ</text>
+  <text x="30" y="86" font-size="20" font-weight="700" fill="#14507E">montant <tspan font-size="11" font-weight="400" fill="#5B6B8C">TND</tspan></text>
+  <rect x="30" y="98" width="166" height="42" rx="10" fill="#F1F3F7"/>
+  <circle cx="50" cy="119" r="14" fill="#1E88D0"/>
+  <text x="50" y="123" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">C</text>
+  <text x="72" y="115" font-size="11" font-weight="700" fill="#14202E">Clicvia</text>
+  <text x="72" y="130" font-size="11" fill="#5B6B8C">24 321 390</text>
+  <text x="30" y="160" font-size="9" fill="#5B6B8C">MODE</text>
+  <text x="96" y="160" font-size="11" fill="#14202E">Wallet · Instantané</text>
+  <text x="30" y="182" font-size="9" fill="#5B6B8C">MONTANT</text>
+  <text x="96" y="182" font-size="11" fill="#14202E">montant TND</text>
+  <text x="30" y="204" font-size="9" fill="#5B6B8C">FRAIS</text>
+  <line x1="30" y1="216" x2="196" y2="216" stroke="#C9D0DC" stroke-width="1"/>
+  <text x="30" y="232" font-size="9" letter-spacing="1" fill="#5B6B8C">TOTAL DÉBITÉ</text>
+  <rect x="30" y="242" width="166" height="34" rx="17" fill="url(#g)"/>
+  <text x="113" y="264" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Confirmer et envoyer</text>
+  <circle cx="212" cy="82" r="11" fill="#F2B33D"/><text x="212" y="87" text-anchor="middle" font-size="13" font-weight="700" fill="#14202E">1</text>
+  <circle cx="212" cy="119" r="11" fill="#F2B33D"/><text x="212" y="124" text-anchor="middle" font-size="13" font-weight="700" fill="#14202E">2</text>
+  <circle cx="212" cy="250" r="11" fill="#F2B33D"/><text x="212" y="255" text-anchor="middle" font-size="13" font-weight="700" fill="#14202E">3</text>
+</svg>

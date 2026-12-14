@@ -20,6 +20,7 @@ import sys
 ICI = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(ICI))
 from icones import ICONES  # noqa: E402
+import pass_commun_textes as PCT  # noqa: E402  (copie du module commun du Pass, écrite par synchroniser.py ; jamais modifiée ici)
 
 RACINE = ICI.parent
 D = RACINE / "donnees"
@@ -31,8 +32,17 @@ JOURNAL = json.loads((D / "journal.json").read_text(encoding="utf-8")) if (D / "
 URL = SITE["url"].rstrip("/")
 GC = "https://prix-eaux-tunisie.goatcounter.com"
 CSP = ("default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self'; img-src 'self' data: " + GC +
-       "; connect-src 'self' " + GC + " https://formspree.io; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io")
+       "; connect-src 'self' " + GC + " https://formspree.io https://api-email.clicvia.com; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io")
 NOMS_COURTS = {"etats-unis": "USA", "royaume-uni": "UK"}
+# Module commun du Pass (§ 70.8, § 87) : textes communs (bloc PARCOURS) et étape de paiement (bloc PAIEMENT), lus dans la copie du site
+MODULE = RACINE / "assets" / "pass-commun.js"
+PARCOURS = PCT.lire(str(MODULE))
+PAIEMENT = PCT.lire_paiement(str(MODULE))
+
+
+def PC(cle, balise="span"):
+    """Texte commun du parcours d'achat (data-pc) : réécrit par le module au chargement, écrit ici en repli (sans JavaScript)."""
+    return PCT.marque(cle, ["fr"], PARCOURS, balise)
 
 
 def e(s):
@@ -400,36 +410,82 @@ def page_prestataire(k):
 
 
 def page_pass():
+    """Page du Pass : offres + formulaire court (§ 87 : nom, téléphone, e-mail d'abord, « Recevoir mon code — rien à payer maintenant »),
+    « Dernière étape » (paiement commun § 74), bandeau du retour, « J'ai déjà un code ». Parcours : MODULE COMMUN assets/pass-commun.js
+    (copie exacte) + réglage assets/pass-reglages.js ; codes vérifiés par assets/pass-acces.js (fichier d'accès chiffré pass/acces.json,
+    écrit par le robot du dépôt PRIVÉ visa-pass quand Ahmed appuie sur « paye »)."""
     v, a = SITE["pass"]["visa"], SITE["pass"]["agence"]
     choix = "".join(f'<option value="{p["id"]}">{e(p["nom"])}</option>' for p in PAYS)
+    situations = "".join(f'<option value="{k}">{e(x)}</option>' for k, x in SITE["situations"].items())
 
-    def offre(cle, o, classe):
+    def offre(o, classe):
         return (f'<article class="carte offre {classe}"><h2>{e(o["nom"])}</h2><p class="prix">{o["prix"]} DT <span>/ {e(o["duree"])}</span></p>'
                 f'<p class="pour">{e(o["pour"])}</p><ul class="cases">' + "".join(f"<li>{e(c)}</li>" for c in o["contenu"]) + "</ul>"
-                f'<button type="button" class="btn or large" data-acheter="{cle}">{ico("shopping-cart", "ic-mini")} Acheter</button></article>')
+                f'<button type="button" class="btn or large" data-choisir-formule="{e(o["formule"])}">{ico("shopping-cart", "ic-mini")} Choisir le {e(o["nom"])}</button></article>')
     c = SITE["comparatif"]
     tableau = ("<div class='tableau-defile'><table class='comparatif'><thead><tr><th></th>" + "".join(f"<th>{e(x)}</th>" for x in c["colonnes"]) +
                "</tr></thead><tbody>" + "".join("<tr>" + "".join(f"<td>{e(x)}</td>" for x in l) + "</tr>" for l in c["lignes"]) + "</tbody></table></div>"
                f'<p class="note">{e(c["erreur"])}</p>')
     prot = "<ol class='etapes-courtes'>" + "".join(f"<li>{e(x)}</li>" for x in SITE["protections"]) + "</ol>"
+    wa = ('<a class="btn-wa" id="pass-preuve-apres" href="https://wa.me/21624321390" target="_blank" rel="noopener">'
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.4 19z"/><path d="M9 8.6c0 3.4 2.9 6.4 6.4 6.4l1-1.4-2-1-1 .9c-1-.4-2.1-1.5-2.5-2.5l.9-1-1-2z"/></svg>'
+          f'{PC("boutonPreuve")}</a><p class="sans-capture">{PC("sansCapturePass")}</p>')
+    paiement = PCT.etape_paiement(PARCOURS, PAIEMENT, ["fr"], "/", f'<span data-l="fr">{v["prix"]} DT</span>', None)
     corps = f"""<section class="hero"><div class="wrap">
   {fil((None, "Pass Visa"))}
   <h1>Pass Visa : votre dossier sans erreur</h1>
   <p class="intro">Un guide à votre nom pour UN pays : documents, rendez-vous écran par écran, contrôle avant le dépôt.</p>
 </div></section>
 <main class="wrap chevauche">
-  <section class="carte">
-    <label for="pass-pays">Votre pays</label>
-    <select id="pass-pays" name="pays">{choix}</select>
-    <p class="pass-pays-lien" id="pass-pays-lien">Avant d'acheter, lisez la page gratuite : <a href="/{PAYS[0]["chemin"]}">Visa {e(PAYS[0]["nom"])}</a></p>
+  <section class="carte commande-attente" id="commande-attente" hidden>
+    <p class="commande-bandeau"><b>Votre commande en attente :</b> code <strong class="code-court" data-code dir="ltr"></strong> — <span data-formule></span></p>
+    <p data-etat-commande role="status" aria-live="polite"></p>
+    <p><a class="btn second" href="#apres-pass">Voir les étapes du paiement</a></p>
   </section>
-  <div class="offres">{offre("visa", v, "principale")}{offre("agence", a, "")}</div>
-  <section class="carte achat-bientot" id="achat-bientot" hidden role="status" tabindex="-1">
-    <h2>{ico("clock", "ic-mini")} Merci, votre demande est comptée</h2>
-    <p>Le paiement en ligne ouvre très bientôt. Rien n'est enregistré à votre nom.</p>
-    <p>En attendant, le Pass d'exemple est ouvert à tous.</p>
-    <div class="achat-ligne"><a class="btn" href="/pass/exemple/" data-clic="gratuit-exemple">Voir le Pass d'exemple</a>
-    <a class="btn second" href="/questions/" data-clic="gratuit-question">{ico("message-question", "ic-mini")} J'ai une question</a></div>
+  <div class="offres">{offre(v, "principale")}{offre(a, "")}</div>
+  <section class="carte achat" id="achat" aria-labelledby="achat-titre">
+    <h2 id="achat-titre">{ico("shopping-cart", "ic-mini")} Recevoir mon code</h2>
+    <form id="pass-form" action="https://formspree.io/f/mwlpakqj" method="POST" novalidate>
+      <div class="champ"><label for="f-nom">Nom et prénom du demandeur <small>(fixés à l'achat, imprimés sur chaque feuille)</small></label><input id="f-nom" name="nom" autocomplete="name" maxlength="80" required></div>
+      <div class="champ"><label for="f-tel">Téléphone (WhatsApp)</label><input id="f-tel" name="telephone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required></div>
+      <div class="champ"><label for="f-email">E-mail <span class="email-auto" data-email-auto hidden>{PC("promesseEmail")}</span></label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="120" required></div>
+      <fieldset class="formules"><legend>Formule</legend>
+        <label class="case-doc"><input type="radio" name="formule" value="{e(v["formule"])}" checked> <span><b>{e(v["nom"])}</b> : {v["prix"]} DT, {e(v["duree"])}, {e(v["pour"])}</span></label>
+        <label class="case-doc"><input type="radio" name="formule" value="{e(a["formule"])}"> <span><b>{e(a["nom"])}</b> : {a["prix"]} DT, {e(a["duree"])}, {e(a["pour"])}</span></label>
+      </fieldset>
+      <div class="ligne2 pour-visa">
+        <div class="champ"><label for="pass-pays">Votre pays</label><select id="pass-pays" name="pays">{choix}</select></div>
+        <div class="champ"><label for="f-situation">Votre situation</label><select id="f-situation" name="situation">{situations}</select></div>
+      </div>
+      <p class="pass-pays-lien pour-visa" id="pass-pays-lien">Avant d'acheter, lisez la page gratuite : <a href="/{PAYS[0]["chemin"]}">Visa {e(PAYS[0]["nom"])}</a></p>
+      <label class="case-doc"><input type="checkbox" name="conditions" value="oui" required> <span>{e(SITE["conditions_achat"])}</span></label>
+      <input type="hidden" name="page" value="{URL}/pass/">
+      <input type="text" name="_gotcha" class="avis-piege" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit" class="btn or large">{PC("boutonCommande")}</button>
+      <p id="pass-status" class="achat-statut" role="status" aria-live="polite"></p>
+      <p class="petit">{PC("donneesForm")} Jamais de numéro de passeport.</p>
+    </form>
+    <div class="derniere-etape" id="apres-pass" hidden tabindex="-1">
+      <h3 id="apres-titre">Dernière étape : le paiement</h3>
+      <p class="code-cadre"><strong class="code-gros" data-code id="code-commande" dir="ltr"></strong></p>
+      <p>{PC("phraseCode")} <span class="email-auto" data-email-auto hidden>{PC("phraseEmail")}</span></p>
+      <p class="petit">Formule : <b data-formule></b></p>
+      {paiement}
+      {wa}
+      <p class="commande-filet">{PC("filet")}</p>
+      <p><b>Ensuite :</b> dès que vous touchez « J'ai payé », votre Pass s'ouvre sur ce téléphone pendant 24 heures (sans la feuille à imprimer). Quand votre paiement est vérifié, nous activons votre code et vous le confirmons par WhatsApp : le Pass est alors à votre nom, pour 6 mois (Pass Agence : 1 mois), feuille comprise. Sur ce téléphone, la page reconnaît votre code toute seule ; sur un autre appareil, tapez-le dans « J'ai déjà un code ».</p>
+      <p><button type="button" class="btn second" id="nouvelle-commande">{PC("nouvelleCommande")}</button></p>
+    </div>
+    <p class="carte-ok" id="pass-pret" hidden role="status"><span id="pass-pret-texte">Votre Pass est ouvert.</span> <a class="btn" href="/pass/mon-pass/">{ico("file-check", "ic-mini")} Ouvrir mon Pass</a></p>
+  </section>
+  <section class="carte" id="code-acces" aria-labelledby="code-titre">
+    <h2 id="code-titre">{ico("user-check", "ic-mini")} J'ai déjà un code</h2>
+    <form id="code-form" class="code-ligne" novalidate>
+      <label for="code-saisi">Votre code (ex. VISA-ABC234)</label>
+      <div class="achat-ligne"><input id="code-saisi" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="14" dir="ltr">
+      <button type="submit" class="btn">Ouvrir mon Pass</button></div>
+      <p id="code-status" role="status" aria-live="polite"></p>
+    </form>
   </section>
   <div class="achat-ligne centre"><a class="btn second" href="/questions/" data-clic="gratuit-question">{ico("message-question", "ic-mini")} J'ai une question</a>
   <a class="btn" href="/pass/exemple/" data-clic="gratuit-exemple">Voir le Pass d'exemple</a></div>
@@ -440,7 +496,113 @@ def page_pass():
 """
     return page("pass/", "Pass Visa Tunisie : documents et rendez-vous pas à pas",
                 f"Pass Visa {v['prix']} DT : liste des documents à votre nom, rendez-vous écran par écran, contrôle du dossier, coût total. Un pays, une personne, 6 mois.",
-                corps, scripts=("pass.js",))
+                corps, scripts=("pass-acces.js", "pass.js", "pass-commun.js", "pass-reglages.js"))
+
+
+def contenu_pass():
+    """assets/pass-contenu.json : le guide de chaque pays pour le Pass (même source que les pages gratuites : donnees/pays/*.json).
+    Le NOM, le pays, la situation et la formule viennent du fichier d'accès chiffré (pass/acces.json) : sans code payé, pas de feuille à un nom."""
+    out = {"maj": MAJ, "impressions": {SITE["pass"][k]["formule"]: SITE["pass"][k]["impressions"] for k in ("visa", "agence")},
+           "situations": SITE["situations"], "pays": []}
+    for p in PAYS:
+        frais = []
+        for f in p["frais"]:
+            if f["statut"] == "verifier" or not f.get("montant"):
+                frais.append({"quoi": f["quoi"], "texte": "à vérifier sur le site officiel", "source": f.get("source", ""), "doute": True})
+            else:
+                frais.append({"quoi": f["quoi"], "texte": f["montant"], "dt": f.get("dt"), "source": f.get("source", ""), "doute": f["statut"] != "sur"})
+        ecr = SITE["exemple"]["ecrans"] if p["id"] == SITE["exemple"]["pays"] else [
+            {"icone": x.get("icone", "file-text"), "texte": x["texte"], "lien": x.get("lien", ""), "bouton": x.get("bouton", "")} for x in p["etapes"]]
+        out["pays"].append({
+            "id": p["id"], "nom": p["nom"], "visa": p["visa"], "schengen": "Schengen" in p["visa"], "decide": p["decide"],
+            "ecrans": [{"texte": x["texte"], "detail": x.get("detail", ""), "lien": x.get("lien", ""), "bouton": x.get("bouton", "")} for x in ecr],
+            "rendez_vous": {"texte": p["rendez_vous"].get("texte", ""), "doute": p["rendez_vous"]["statut"] != "sur", "source": p["rendez_vous"].get("source", "")},
+            "depots": [{"ville": d.get("ville", ""), "adresse": d.get("adresse", ""), "doute": d["statut"] != "sur"} for d in p["depots"]],
+            "frais": frais, "documents": [{"id": f"d{i}", "texte": t} for i, t in enumerate(p["documents"], 1)],
+            "documents_note": p.get("documents_note", ""), "liens": p.get("liens", []), "verifie_le": p["verifie_le"],
+            "en_verification": p.get("etat") == "en_verification", "page": "/" + p["chemin"]})
+    return json.dumps(out, ensure_ascii=False, indent=1) + "\n"
+
+
+def page_mon_pass():
+    """Le Pass acheté (noindex) : ouvert avec un code payé (fichier d'accès chiffré) ou pendant 24 h après « J'ai payé » (§ 87.2).
+    Tout est rempli par assets/mon-pass.js (textContent seulement). Rien n'est envoyé ; jamais de numéro de passeport."""
+    corps = f"""<section class="hero"><div class="wrap">
+  {fil(("pass/", "Pass Visa"), (None, "Mon Pass"))}
+  <h1>Mon Pass Visa</h1>
+  <p class="intro">Votre guide à votre nom : rendez-vous, contrôle du dossier, coût, feuille à imprimer.</p>
+</div></section>
+<main class="wrap chevauche" id="mon-pass">
+  <section class="carte" id="mp-ferme">
+    <h2>{ico("user-check", "ic-mini")} Ouvrir mon Pass</h2>
+    <p id="mp-ferme-texte">Aucun Pass ouvert sur cet appareil. Tapez votre code (il est dans votre e-mail et sur WhatsApp).</p>
+    <form id="code-form" class="code-ligne" novalidate>
+      <label for="code-saisi">Votre code (ex. VISA-ABC234)</label>
+      <div class="achat-ligne"><input id="code-saisi" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="14" dir="ltr">
+      <button type="submit" class="btn">Ouvrir mon Pass</button></div>
+      <p id="code-status" role="status" aria-live="polite"></p>
+    </form>
+    <div class="achat-ligne"><a class="btn or" href="/pass/">{ico("shopping-cart", "ic-mini")} Acheter le Pass : {SITE["pass"]["visa"]["prix"]} DT</a>
+    <a class="btn second" href="/pass/exemple/" data-clic="gratuit-exemple">Voir le Pass d'exemple</a></div>
+  </section>
+  <div id="mp-ouvert" hidden>
+    <p class="nom-pass" id="mp-titulaire" aria-label="Titulaire du Pass"></p>
+    <p class="etat" id="mp-etat" role="status"></p>
+    <section class="carte" id="mp-agence" hidden>
+      <h2>Dossier du client</h2>
+      <div class="ligne2">
+        <div class="champ"><label for="mp-client">Nom et prénom du client</label><input id="mp-client" maxlength="80" autocomplete="off"></div>
+        <div class="champ"><label for="mp-pays">Pays</label><select id="mp-pays"></select></div>
+      </div>
+    </section>
+    <section class="carte" aria-labelledby="mp-rdv-titre">
+      <h2 id="mp-rdv-titre">1. Le rendez-vous, étape par étape</h2>
+      <ol class="ecrans-liste" id="mp-ecrans"></ol>
+      <p id="mp-rdv"></p>
+      <ul class="puces" id="mp-depots"></ul>
+    </section>
+    <section class="carte" aria-labelledby="mp-ctrl-titre">
+      <h2 id="mp-ctrl-titre">2. Contrôle du dossier</h2>
+      <p class="petit">Tout reste sur cet appareil. Rien n'est envoyé. Aucun numéro de passeport.</p>
+      <form id="mp-controle" novalidate>
+        <div class="ligne2">
+          <div class="champ"><label for="m-depart">Départ</label><input type="date" id="m-depart" name="depart"></div>
+          <div class="champ"><label for="m-retour">Retour</label><input type="date" id="m-retour" name="retour"></div>
+        </div>
+        <div class="ligne2">
+          <div class="champ"><label for="m-depot">Rendez-vous de dépôt</label><input type="date" id="m-depot" name="depot"></div>
+          <div class="champ schengen"><label for="m-assurance">Assurance couvre</label><select id="m-assurance" name="assurance"><option value="30000">30 000 € ou plus</option><option value="0">moins de 30 000 €</option></select></div>
+        </div>
+        <div class="ligne2">
+          <div class="champ"><label for="m-pass-debut">Passeport délivré le</label><input type="date" id="m-pass-debut" name="pass_debut"></div>
+          <div class="champ"><label for="m-pass-fin">Passeport valable jusqu'au</label><input type="date" id="m-pass-fin" name="pass_fin"></div>
+        </div>
+        <fieldset class="docs"><legend>Documents prêts</legend><div id="mp-docs"></div></fieldset>
+        <p class="petit" id="mp-docs-note"></p>
+        <div class="achat-ligne"><button type="submit" class="btn">{ico("checklist", "ic-mini")} Contrôler le dossier</button></div>
+      </form>
+      <div id="mp-resultat" class="controle-resultat" role="status" aria-live="polite"></div>
+    </section>
+    <section class="carte" aria-labelledby="mp-cout-titre">
+      <h2 id="mp-cout-titre">3. Coût</h2>
+      <table class="cout"><tbody id="mp-cout"></tbody></table>
+    </section>
+    <section class="carte feuille" id="feuille" aria-labelledby="mp-feuille-titre">
+      <h2 id="mp-feuille-titre">4. Feuille à imprimer</h2>
+      <p class="feuille-nom" id="mp-feuille-nom"></p>
+      <ol class="feuille-liste" id="mp-feuille-liste"></ol>
+      <p class="petit" id="mp-feuille-pied"></p>
+      <button type="button" class="btn second" id="mp-imprimer">{ico("printer", "ic-mini")} Imprimer la feuille</button>
+      <p class="petit" id="mp-impressions" role="status"></p>
+    </section>
+    <div class="feuille-entete" id="mp-entete" aria-hidden="true"></div>
+    <p class="petit centre"><button type="button" class="btn second" id="mp-fermer">Fermer le Pass sur cet appareil</button></p>
+  </div>
+</main>
+"""
+    return page("pass/mon-pass/", "Mon Pass Visa : guide à votre nom",
+                "Votre Pass Visa ouvert avec votre code : rendez-vous étape par étape, contrôle du dossier, coût et feuille à imprimer à votre nom.",
+                corps, noindex=True, scripts=("pass-acces.js", "controle.js", "mon-pass.js"))
 
 
 def page_exemple():
@@ -667,12 +829,14 @@ def tout():
         pages[PREST[k]["chemin"] + "index.html"] = page_prestataire(k)
     pages["pass/index.html"] = page_pass()
     pages["pass/exemple/index.html"] = page_exemple()
+    pages["pass/mon-pass/index.html"] = page_mon_pass()
+    pages["assets/pass-contenu.json"] = contenu_pass()
     pages["questions/index.html"] = page_questions()
     pages["journal/index.html"] = page_journal()
     pages["arnaques/index.html"] = page_arnaques()
     pages["a-propos/index.html"] = page_a_propos()
     pages["assets/reponses.json"] = reponses()
-    indexables = [c[:-len("index.html")] for c in pages if c.endswith("index.html")]
+    indexables = [c[:-len("index.html")] for c in pages if c.endswith("index.html") and 'content="noindex' not in pages[c]]
     if (RACINE / "tools" / "page_video.json").exists():
         indexables.append("video/")
     pages["sitemap.xml"] = sitemap(sorted(indexables, key=lambda c: (c.count("/"), c)))

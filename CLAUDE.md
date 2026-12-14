@@ -22,10 +22,15 @@
 - Page changée = pays « en cours de vérification » ; la Veille IA (tâche Claude) relit, corrige le JSON puis
   `python tools/veille.py --valider <pays> "<ce qui a changé>"`, `python tools/construire.py`, tests, envoi.
 - Preuves des conditions d'utilisation : `projets-ahmed/visa Tunisie/preuves conditions d'utilisation/<date>/`.
-- Achat des Pass (29 DT / 149 DT) : PAS encore branché (module commun pass-commun, § 87) ; tout est prêt dans `tools/pass-a-brancher/`.
+- Achat des Pass (29 DT / 149 DT) : BRANCHÉ le 14/12/2026 sur le module commun (`assets/pass-commun.js`, copie : JAMAIS modifiée ici ;
+  réglage `assets/pass-reglages.js`). Code `VISA-XXXXXX` ; bouton « paye » du dépôt PRIVÉ `Ah6259/visa-pass` -> `pass/acces.json`
+  (fiche chiffrée PBKDF2 + AES-GCM : nom fixé, pays, situation, formule, fin ; `assets/pass-acces.js`, vecteur commun avec ses tests).
+  Pass ouvert : `pass/mon-pass/` (noindex, `assets/mon-pass.js`, guide `assets/pass-contenu.json` construit depuis les fiches) ;
+  24 h dès « J'ai payé » sans feuille ; feuilles comptées (5 / 60) sur l'appareil. Pas encore faits : 2 appareils au plus et blocage
+  si ouvert de trop d'endroits (il faut un petit compteur en ligne).
 - Robot Telegram : `telegram/` (Worker Cloudflare), pas encore déployé (bot à créer par Ahmed chez BotFather).
 
 ## Construire et tester
-- `python tools/construire.py` (puis `--verifier`), `node tools/test_site.mjs` (après `npm install --no-save --no-package-lock jsdom@30`),
+- `python tools/construire.py` (puis `--verifier`), `node tools/test_site.mjs` (après `npm install --no-save --no-package-lock jsdom@30` ; il compare aussi le module avec projets-ahmed et l'e-mail avec le vrai `verifier()` s'il est à côté),
   `python tools/test_veille.py`, `node telegram/test_worker.mjs`.
 - Avant « en ligne » : `python "outils visibilite/controle_complet.py" visa` (dans projets-ahmed) -> ANOMALIES 0.

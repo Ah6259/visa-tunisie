@@ -240,3 +240,62 @@ h2{color:var(--marine)}
 .entete{border-bottom:3px solid var(--marine)}
 .achat-pass{flex-wrap:nowrap}.achat-pass .btn{flex:1 1 0;justify-content:center;text-align:center;min-width:0}
 .achat-pass+.achat-ligne{margin-top:10px}
+/* Achat du Pass (VISA.BRANCHER, 14/12/2026) : formulaire court § 87, « Dernière étape », « J'ai déjà un code », Mon Pass */
+input[type=tel],input[type=text]:not(.avis-piege),#f-nom,#code-saisi,#mp-client{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1.5px solid var(--ligne);border-radius:12px;background:var(--bg);color:var(--texte);min-height:46px}
+label small{font-weight:600;color:var(--doux)}
+.achat{border-top:4px solid var(--or)}
+.achat h2{display:flex;gap:8px;align-items:center}
+fieldset.formules{border:1px solid var(--ligne);border-radius:12px;padding:8px 12px;margin:0 0 12px}
+fieldset.formules legend{font-weight:700;font-size:14px;padding:0 4px}
+#pass-form .case-doc{margin:6px 0}
+#pass-form button[type=submit]{width:100%;justify-content:center;margin-top:12px}
+.achat-statut{min-height:1.4em;margin:10px 0 0;font-weight:700}
+.achat-statut.err,#code-status.err{color:var(--rouge)}
+.achat-statut.ok,#code-status.ok{color:var(--vert)}
+.derniere-etape h3{margin:0 0 8px;color:var(--marine)}
+.code-cadre{text-align:center;margin:6px 0 10px}
+.code-gros{display:inline-block;font-size:30px;letter-spacing:3px;font-weight:800;color:var(--p);border:2px dashed var(--p);border-radius:12px;padding:8px 16px}
+.code-court{letter-spacing:1px}
+.btn-wa{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;margin:14px 0 4px;padding:12px 16px;border-radius:14px;background:#1B7F3B;color:#fff;font-weight:800;text-decoration:none}
+.btn-wa svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2}
+.sans-capture,.commande-filet{font-size:13.5px;color:var(--doux);margin:6px 0}
+.commande-attente{border:2px solid var(--or)}
+.commande-attente .attente{color:var(--or);font-weight:700}
+.commande-attente .err{color:var(--rouge);font-weight:700}
+.carte-ok{margin:14px 0 0;padding:12px;border-radius:12px;background:var(--vert-clair);color:var(--vert);font-weight:700;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.code-ligne .achat-ligne{flex-wrap:nowrap;margin:0}
+.code-ligne .achat-ligne input{flex:1 1 auto;min-width:0;text-transform:uppercase;letter-spacing:1px}
+#code-status{min-height:1.2em;margin:8px 0 0;font-weight:700}
+.ecrans-liste{margin:0 0 10px;padding-left:20px}
+.ecrans-liste li{margin:0 0 10px}
+.ecrans-liste .btn{margin-top:6px}
+.centre{text-align:center}
+@media (prefers-color-scheme:dark){.btn-wa{background:#1F8F45}}
+
+/*PAIEMENT-COMMUN-DEBUT*/
+/* ÉTAPE DE PAIEMENT COMMUNE (règle § 74) : recopiée depuis le module commun du Pass (pass-commun.js, bloc PAIEMENT) par synchroniser.py. NE PAS MODIFIER ICI. */
+.paie-applis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px;max-width:300px}
+.appli-groupe{position:relative;display:block;min-width:0}
+.btn-appli{display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 3px 4px;border-radius:14px;background:#fff;border:2px solid var(--p,#1F5FA8);box-shadow:0 3px 0 var(--p,#1F5FA8),0 4px 10px rgba(0,0,0,.18);text-decoration:none;transition:transform .08s,box-shadow .08s}
+.btn-appli img{width:100%;max-width:52px;height:auto;aspect-ratio:1;border-radius:10px;display:block}
+.btn-appli .appli-ouvrir{font-size:11.5px;white-space:nowrap;font-weight:800;color:#1A4F8C;line-height:1}
+.btn-appli:active{transform:translateY(3px);box-shadow:0 0 0 var(--p,#1F5FA8),0 1px 4px rgba(0,0,0,.18)}
+.aide-une{position:absolute;top:-9px;right:-7px;z-index:2;margin:0;padding:0;border:0;background:none}
+html[dir="rtl"] .aide-une{right:auto;left:-7px}
+.aide-une>summary{list-style:none;cursor:pointer;box-sizing:border-box;width:24px;height:24px;min-height:0;padding:0;margin:0;gap:0;border:0;border-radius:50%;background:#F2B33D;color:#14202E;font-weight:800;font-size:14px;box-shadow:0 0 0 2px #fff;line-height:1;display:flex;align-items:center;justify-content:center;text-align:center;animation:paie-attire 1.6s ease-out .8s 3}
+.aide-une>summary::-webkit-details-marker{display:none}
+.aide-une>summary::after,.aide-une>summary::before{content:none!important}
+.aide-une[open]>summary{animation:none}
+@keyframes paie-attire{0%{box-shadow:0 0 0 0 rgba(242,179,61,.75);transform:scale(1)}35%{transform:scale(1.15)}70%{box-shadow:0 0 0 12px rgba(242,179,61,0);transform:scale(1)}100%{box-shadow:0 0 0 0 rgba(242,179,61,0)}}
+@media (prefers-reduced-motion:reduce){.aide-une>summary{animation:none}}
+.paie-aide-zone:empty{display:none}
+.paie-aide-image{margin:8px 0 0}
+.paie-aide-image img{width:100%;max-width:260px;height:auto;border-radius:12px;border:1px solid #E1E7EE;display:block}
+.paie-aide-image figcaption{font-weight:800;font-size:13px}
+.a-taper{display:inline-block;max-width:100%;background:#FFE08A;color:#14202E;border-radius:8px;padding:3px 10px;font-weight:800;line-height:1.3;letter-spacing:.3px}
+.a-taper-lignes{display:grid;gap:8px;margin-top:6px}
+.a-taper-lignes>div{line-height:1.3}
+.motif-ligne small{font-size:11px;font-weight:600;opacity:.85;letter-spacing:-.1px}
+.motif-avec-code .a-taper{padding:1px 6px;white-space:nowrap}
+.paie-vendeur{margin:6px 0 0;font-size:13px;font-weight:700}
+/*PAIEMENT-COMMUN-FIN*/

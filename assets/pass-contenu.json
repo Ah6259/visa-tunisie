@@ -1,0 +1,847 @@
+{
+ "maj": "2026-12-14",
+ "impressions": {
+  "Pass Visa": 5,
+  "Pass Agence": 60
+ },
+ "situations": {
+  "salarie": "Salarié",
+  "commercant": "Commerçant ou indépendant",
+  "etudiant": "Étudiant",
+  "retraite": "Retraité",
+  "sans-emploi": "Sans emploi"
+ },
+ "pays": [
+  {
+   "id": "france",
+   "nom": "France",
+   "visa": "Visa Schengen court séjour (type C)",
+   "schengen": true,
+   "decide": "Consulat général de France à Tunis",
+   "ecrans": [
+    {
+     "texte": "Ouvrez france-visas.gouv.fr/tunisie sur votre téléphone.",
+     "detail": "",
+     "lien": "https://france-visas.gouv.fr/tunisie",
+     "bouton": "Ouvrir France-Visas"
+    },
+    {
+     "texte": "Créez votre compte France-Visas avec votre propre e-mail.",
+     "detail": "Gardez votre mot de passe pour vous.",
+     "lien": "",
+     "bouton": ""
+    },
+    {
+     "texte": "Remplissez le formulaire : court séjour, tourisme.",
+     "detail": "Les dates doivent être celles de votre billet et de votre hôtel.",
+     "lien": "",
+     "bouton": ""
+    },
+    {
+     "texte": "Imprimez le formulaire et notez votre numéro de demande.",
+     "detail": "Ce numéro doit correspondre à votre rendez-vous.",
+     "lien": "",
+     "bouton": ""
+    },
+    {
+     "texte": "Suivez le lien vers TLScontact donné à la fin.",
+     "detail": "Ne passez jamais par un autre lien.",
+     "lien": "",
+     "bouton": ""
+    },
+    {
+     "texte": "Choisissez un créneau à Tunis ou Sfax, puis imprimez.",
+     "detail": "Pas de créneau ? Revenez plus tard, sans payer personne.",
+     "lien": "",
+     "bouton": ""
+    },
+    {
+     "texte": "Le jour J : dossier complet, originaux et copies, dans l'ordre.",
+     "detail": "Suivez la feuille à imprimer ci-dessous.",
+     "lien": "",
+     "bouton": ""
+    }
+   ],
+   "rendez_vous": {
+    "texte": "Rendez-vous uniquement en ligne chez TLScontact ; le lien est donné par France-Visas.",
+    "doute": true,
+    "source": "https://france-visas.gouv.fr/tunisie"
+   },
+   "depots": [
+    {
+     "ville": "Tunis",
+     "adresse": "Immeuble Majda, rue de la Feuille d'Érable, Les Berges du Lac 2, 1053 Tunis",
+     "doute": true
+    },
+    {
+     "ville": "Sfax",
+     "adresse": "Résidence Saray, route Lafrane km 3 / ceinture Bourguiba, Sfax",
+     "doute": true
+    }
+   ],
+   "frais": [
+    {
+     "quoi": "Visa adulte",
+     "texte": "90 €",
+     "dt": null,
+     "source": "https://ambtunisi.esteri.it/fr/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/quanto-costa-un-visto-e-come-pagare/",
+     "doute": false
+    },
+    {
+     "quoi": "Visa enfant de 6 à 12 ans",
+     "texte": "45 €",
+     "dt": null,
+     "source": "",
+     "doute": false
+    },
+    {
+     "quoi": "Visa adulte, payé en dinars",
+     "texte": "environ 305 DT",
+     "dt": 305,
+     "source": "https://france-visas.gouv.fr/tunisie",
+     "doute": true
+    },
+    {
+     "quoi": "Frais de service TLScontact",
+     "texte": "28 € par dossier",
+     "dt": 95,
+     "source": "https://france-visas.gouv.fr/tunisie",
+     "doute": true
+    }
+   ],
+   "documents": [
+    {
+     "id": "d1",
+     "texte": "Formulaire France-Visas imprimé et signé"
+    },
+    {
+     "id": "d2",
+     "texte": "Passeport valable 3 mois après le retour, 2 pages libres, et copie"
+    },
+    {
+     "id": "d3",
+     "texte": "Photo d'identité récente aux normes"
+    },
+    {
+     "id": "d4",
+     "texte": "Assurance voyage d'au moins 30 000 €, valable dans tout l'espace Schengen"
+    },
+    {
+     "id": "d5",
+     "texte": "Réservation ou billet d'avion aller-retour"
+    },
+    {
+     "id": "d6",
+     "texte": "Logement : réservation d'hôtel ou attestation d'accueil"
+    },
+    {
+     "id": "d7",
+     "texte": "Relevés bancaires des 3 derniers mois"
+    },
+    {
+     "id": "d8",
+     "texte": "Preuve de situation : attestation de travail et de congé, registre de commerce ou carte d'étudiant"
+    },
+    {
+     "id": "d9",
+     "texte": "Anciens visas Schengen (copies)"
+    }
+   ],
+   "documents_note": "France-Visas donne votre liste exacte à la fin du formulaire : c'est elle qui compte.",
+   "liens": [
+    {
+     "quoi": "Informations officielles (France-Visas, Tunisie)",
+     "url": "https://france-visas.gouv.fr/tunisie"
+    },
+    {
+     "quoi": "Formulaire en ligne France-Visas",
+     "url": "https://france-visas.gouv.fr"
+    }
+   ],
+   "verifie_le": "2026-12-14",
+   "en_verification": false,
+   "page": "/visa-france/"
+  },
+  {
+   "id": "italie",
+   "nom": "Italie",
+   "visa": "Visa Schengen court séjour (type C)",
+   "schengen": true,
+   "decide": "Ambassade d'Italie à Tunis",
+   "ecrans": [
+    {
+     "texte": "Remplissez le formulaire de demande de visa (type C).",
+     "detail": "",
+     "lien": "https://ambtunisi.esteri.it/fr/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/modelli-e-modulistica/",
+     "bouton": "Voir les formulaires"
+    },
+    {
+     "texte": "Prenez rendez-vous chez Almaviva Visa Services.",
+     "detail": "",
+     "lien": "https://ambtunisi.esteri.it/fr/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/dove-chiedere-un-visto/",
+     "bouton": "Voir la page officielle"
+    },
+    {
+     "texte": "Payez en espèces, en dinars, le jour du dépôt.",
+     "detail": "",
+     "lien": "https://ambtunisi.esteri.it/fr/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/quanto-costa-un-visto-e-come-pagare/",
+     "bouton": "Voir les frais"
+    }
+   ],
+   "rendez_vous": {
+    "texte": "L'ambassade ne donne pas de rendez-vous et ne reçoit aucune demande par e-mail : tout passe par Almaviva. Elle met en garde contre les personnes qui vendent des rendez-vous.",
+    "doute": false,
+    "source": "https://ambtunisi.esteri.it/fr/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/dove-chiedere-un-visto/"
+   },
+   "depots": [
+    {
+     "ville": "Tunis",
+     "adresse": "Almaviva Visa Services, 8 rue Alphonse Laveran, 1002 Tunis. Lundi à vendredi 9 h-17 h, samedi 9 h-13 h",
+     "doute": false
+    }
+   ],
+   "frais": [
+    {
+     "quoi": "Visa adulte (90 €)",
+     "texte": "307 DT",
+     "dt": 307,
+     "source": "https://ambtunisi.esteri.it/fr/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/quanto-costa-un-visto-e-come-pagare/",
+     "doute": false
+    },
+    {
+     "quoi": "Visa enfant de 6 à 12 ans (45 €)",
+     "texte": "153,500 DT",
+     "dt": 153.5,
+     "source": "https://ambtunisi.esteri.it/fr/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/quanto-costa-un-visto-e-come-pagare/",
+     "doute": false
+    },
+    {
+     "quoi": "Frais de dossier Almaviva",
+     "texte": "68,300 DT",
+     "dt": 68.3,
+     "source": "https://ambtunisi.esteri.it/fr/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/quanto-costa-un-visto-e-come-pagare/",
+     "doute": false
+    }
+   ],
+   "documents": [
+    {
+     "id": "d1",
+     "texte": "Formulaire de demande signé"
+    },
+    {
+     "id": "d2",
+     "texte": "Passeport valable 3 mois après le séjour"
+    },
+    {
+     "id": "d3",
+     "texte": "Photo récente"
+    },
+    {
+     "id": "d4",
+     "texte": "Relevés bancaires des 3 derniers mois"
+    },
+    {
+     "id": "d5",
+     "texte": "Assurance voyage d'au moins 30 000 €"
+    }
+   ],
+   "documents_note": "Liste complète dans la fiche officielle de votre motif (tourisme, famille, affaires).",
+   "liens": [
+    {
+     "quoi": "Où demander un visa (ambassade d'Italie)",
+     "url": "https://ambtunisi.esteri.it/fr/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/dove-chiedere-un-visto/"
+    },
+    {
+     "quoi": "Choisir son visa et ses documents",
+     "url": "https://ambtunisi.esteri.it/fr/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/scegli-il-visto-corretto-in-base-alle-tue-esigenze-e-controlla-quali-sono-i-documenti-necessari/"
+    },
+    {
+     "quoi": "Fiche officielle : visa tourisme (2026, PDF)",
+     "url": "https://ambtunisi.esteri.it/wp-content/uploads/2026/05/scheda_informativa_visto_turismo-ENG-FRA.pdf"
+    },
+    {
+     "quoi": "Formulaire de demande type C (PDF)",
+     "url": "https://ambtunisi.esteri.it/wp-content/uploads/2026/05/Application-Form-for-a-Type-C-Visa.pdf"
+    },
+    {
+     "quoi": "Demande en ligne",
+     "url": "https://e-applicationvisa.esteri.it/homepage"
+    },
+    {
+     "quoi": "Frais et paiement",
+     "url": "https://ambtunisi.esteri.it/fr/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/quanto-costa-un-visto-e-come-pagare/"
+    }
+   ],
+   "verifie_le": "2026-12-14",
+   "en_verification": false,
+   "page": "/visa-italie/"
+  },
+  {
+   "id": "allemagne",
+   "nom": "Allemagne",
+   "visa": "Visa Schengen court séjour (type C)",
+   "schengen": true,
+   "decide": "Ambassade d'Allemagne à Tunis",
+   "ecrans": [
+    {
+     "texte": "Remplissez le formulaire VIDEX en ligne, puis imprimez-le.",
+     "detail": "",
+     "lien": "https://videx.diplo.de/videx/visum-erfassung/#/videx-kurzfristiger-aufenthalt",
+     "bouton": "Ouvrir VIDEX"
+    },
+    {
+     "texte": "Prenez rendez-vous sur le site TLScontact Allemagne.",
+     "detail": "",
+     "lien": "https://visas-de.tlscontact.com/visa/tn/tnTUN2de/home",
+     "bouton": "Ouvrir TLScontact Allemagne"
+    },
+    {
+     "texte": "Déposez le dossier au centre TLScontact de Tunis.",
+     "detail": "",
+     "lien": "",
+     "bouton": ""
+    }
+   ],
+   "rendez_vous": {
+    "texte": "TLScontact obligatoire depuis le 01/04/2022. Ne rien envoyer à l'ambassade.",
+    "doute": false,
+    "source": "https://tunis.diplo.de/tn-fr/service/05-visaeinreise/1672722-1672722"
+   },
+   "depots": [
+    {
+     "ville": "Tunis",
+     "adresse": "Centre TLScontact de Tunis : adresse donnée lors de la prise de rendez-vous",
+     "doute": true
+    }
+   ],
+   "frais": [
+    {
+     "quoi": "Visa adulte",
+     "texte": "90 €",
+     "dt": null,
+     "source": "https://tunis.diplo.de/tn-fr/service/05-visaeinreise/1672722-1672722",
+     "doute": false
+    },
+    {
+     "quoi": "Visa enfant de 6 à 12 ans",
+     "texte": "45 €",
+     "dt": null,
+     "source": "https://tunis.diplo.de/tn-fr/service/05-visaeinreise/1672722-1672722",
+     "doute": false
+    },
+    {
+     "quoi": "Frais de service TLScontact",
+     "texte": "à vérifier sur le site officiel",
+     "source": "https://visas-de.tlscontact.com/visa/tn/tnTUN2de/home",
+     "doute": true
+    }
+   ],
+   "documents": [
+    {
+     "id": "d1",
+     "texte": "Formulaire signé (VIDEX imprimé)"
+    },
+    {
+     "id": "d2",
+     "texte": "Passeport valable 3 mois après le retour, et copie"
+    },
+    {
+     "id": "d3",
+     "texte": "2 photos biométriques"
+    },
+    {
+     "id": "d4",
+     "texte": "Lettre de motivation"
+    },
+    {
+     "id": "d5",
+     "texte": "Assurance voyage Schengen"
+    },
+    {
+     "id": "d6",
+     "texte": "Preuve des moyens financiers"
+    },
+    {
+     "id": "d7",
+     "texte": "Attestation de travail ou de scolarité"
+    },
+    {
+     "id": "d8",
+     "texte": "Réservation d'hôtel"
+    },
+    {
+     "id": "d9",
+     "texte": "Réservation de vol"
+    },
+    {
+     "id": "d10",
+     "texte": "Anciens visas"
+    }
+   ],
+   "documents_note": "Originaux et copies. Traduction en allemand si un document n'est pas en français.",
+   "liens": [
+    {
+     "quoi": "Informations officielles (ambassade d'Allemagne)",
+     "url": "https://tunis.diplo.de/tn-fr/service/05-visaeinreise/1672722-1672722"
+    },
+    {
+     "quoi": "Liste des documents : tourisme",
+     "url": "https://tunis.diplo.de/tn-fr/service/05-visaeinreise/2585064-2585064"
+    },
+    {
+     "quoi": "Liste des documents : visite familiale",
+     "url": "https://tunis.diplo.de/tn-fr/service/05-visaeinreise/2585054-2585054"
+    },
+    {
+     "quoi": "Liste des documents : affaires",
+     "url": "https://tunis.diplo.de/tn-fr/service/05-visaeinreise/2585056-2585056"
+    },
+    {
+     "quoi": "Formulaire VIDEX en ligne",
+     "url": "https://videx.diplo.de/videx/visum-erfassung/#/videx-kurzfristiger-aufenthalt"
+    }
+   ],
+   "verifie_le": "2026-12-14",
+   "en_verification": false,
+   "page": "/visa-allemagne/"
+  },
+  {
+   "id": "espagne",
+   "nom": "Espagne",
+   "visa": "Visa Schengen court séjour (type C)",
+   "schengen": true,
+   "decide": "Ambassade d'Espagne à Tunis",
+   "ecrans": [
+    {
+     "texte": "Préparez les documents de votre motif, un par un.",
+     "detail": "",
+     "lien": "#documents",
+     "bouton": "Ma liste de documents"
+    },
+    {
+     "texte": "Prenez rendez-vous sur le site BLS Espagne.",
+     "detail": "",
+     "lien": "https://tunisia.blsspainglobal.com/Global/Account/LogIn",
+     "bouton": "Ouvrir BLS Espagne"
+    },
+    {
+     "texte": "Déposez le dossier au centre BLS, Lac 1, Tunis.",
+     "detail": "",
+     "lien": "",
+     "bouton": ""
+    }
+   ],
+   "rendez_vous": {
+    "texte": "Les rendez-vous ouvriraient le premier dimanche de chaque mois à 10 h.",
+    "doute": true,
+    "source": "https://www.exteriores.gob.es/Embajadas/tunez/fr/ServiciosConsulares/Paginas/Consular/Visados-Schengen.aspx"
+   },
+   "depots": [
+    {
+     "ville": "Tunis",
+     "adresse": "BLS International, Immeuble Adonis, rue du Lac d'Annecy, Lac 1, 1053 Tunis",
+     "doute": false
+    }
+   ],
+   "frais": [
+    {
+     "quoi": "Visa adulte",
+     "texte": "90 €",
+     "dt": null,
+     "source": "https://tunisia.blsspainvisa.com/short_term_visa_tourist.php",
+     "doute": false
+    },
+    {
+     "quoi": "Visa adulte, payé en dinars",
+     "texte": "à vérifier sur le site officiel",
+     "source": "https://www.exteriores.gob.es/Embajadas/tunez/fr/ServiciosConsulares/Paginas/Consular/Visados-Schengen.aspx",
+     "doute": true
+    },
+    {
+     "quoi": "Frais de service BLS",
+     "texte": "57,810 DT TTC",
+     "dt": 57.81,
+     "source": "https://tunisia.blsspainvisa.com/short_term_visa_tourist.php",
+     "doute": false
+    }
+   ],
+   "documents": [
+    {
+     "id": "d1",
+     "texte": "Formulaire de demande signé"
+    },
+    {
+     "id": "d2",
+     "texte": "Passeport valable 3 mois après le retour, 2 pages libres, et copie"
+    },
+    {
+     "id": "d3",
+     "texte": "Photo d'identité récente"
+    },
+    {
+     "id": "d4",
+     "texte": "Assurance voyage obligatoire"
+    },
+    {
+     "id": "d5",
+     "texte": "Réservation de vol et de logement"
+    },
+    {
+     "id": "d6",
+     "texte": "Relevés bancaires des 3 derniers mois"
+    },
+    {
+     "id": "d7",
+     "texte": "Preuve de situation (travail, commerce, études)"
+    }
+   ],
+   "documents_note": "",
+   "liens": [
+    {
+     "quoi": "Site officiel BLS Espagne (Tunisie)",
+     "url": "https://tunisia.blsspainvisa.com/"
+    },
+    {
+     "quoi": "Documents : tourisme",
+     "url": "https://tunisia.blsspainvisa.com/short_term_visa_tourist.php"
+    },
+    {
+     "quoi": "Documents : visite familiale",
+     "url": "https://tunisia.blsspainvisa.com/short_term_visa_family.php"
+    },
+    {
+     "quoi": "Documents : affaires",
+     "url": "https://tunisia.blsspainvisa.com/short_term_visa_business.php"
+    },
+    {
+     "quoi": "Ambassade d'Espagne : visas Schengen",
+     "url": "https://www.exteriores.gob.es/Embajadas/tunez/fr/ServiciosConsulares/Paginas/Consular/Visados-Schengen.aspx"
+    }
+   ],
+   "verifie_le": "2026-12-14",
+   "en_verification": false,
+   "page": "/visa-espagne/"
+  },
+  {
+   "id": "canada",
+   "nom": "Canada",
+   "visa": "Visa de visiteur (visa de résident temporaire)",
+   "schengen": false,
+   "decide": "Immigration, Réfugiés et Citoyenneté Canada (IRCC)",
+   "ecrans": [
+    {
+     "texte": "Faites la demande en ligne et payez sur le portail IRCC.",
+     "detail": "",
+     "lien": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/apply-visitor-visa.html",
+     "bouton": "Ouvrir la page officielle"
+    },
+    {
+     "texte": "Après la lettre de biométrie, réservez au centre VFS.",
+     "detail": "",
+     "lien": "https://visa.vfsglobal.com/tun/en/can/book-an-appointment",
+     "bouton": "Réserver chez VFS"
+    },
+    {
+     "texte": "Donnez vos empreintes, puis déposez le passeport si demandé.",
+     "detail": "",
+     "lien": "",
+     "bouton": ""
+    }
+   ],
+   "rendez_vous": {
+    "texte": "Le rendez-vous de biométrie au centre VFS est gratuit. Il se prend après la lettre d'instructions (BIL).",
+    "doute": false,
+    "source": "https://visa.vfsglobal.com/tun/en/can/"
+   },
+   "depots": [
+    {
+     "ville": "Tunis",
+     "adresse": "Canada Visa Application Centre, Zen Building, 1er étage, rue du Lac du Tchad 07, Les Berges du Lac, 1053 Tunis. Lundi à vendredi 9 h-17 h",
+     "doute": false
+    }
+   ],
+   "frais": [
+    {
+     "quoi": "Visa de visiteur",
+     "texte": "100 CAD par personne",
+     "dt": null,
+     "source": "https://ircc.canada.ca/english/information/fees/fees.asp",
+     "doute": false
+    },
+    {
+     "quoi": "Biométrie",
+     "texte": "85 CAD par personne",
+     "dt": null,
+     "source": "https://ircc.canada.ca/english/information/fees/fees.asp",
+     "doute": false
+    },
+    {
+     "quoi": "Montant en dinars",
+     "texte": "à vérifier sur le site officiel",
+     "source": "https://ircc.canada.ca/english/information/fees/fees.asp",
+     "doute": true
+    }
+   ],
+   "documents": [
+    {
+     "id": "d1",
+     "texte": "Copie numérique du passeport (valable 6 mois après le voyage conseillé)"
+    },
+    {
+     "id": "d2",
+     "texte": "Documents selon le motif (par exemple lettre d'invitation)"
+    },
+    {
+     "id": "d3",
+     "texte": "Liste personnalisée donnée par le portail : c'est elle qui compte"
+    },
+    {
+     "id": "d4",
+     "texte": "Conseillés : anciens voyages, itinéraire, relevés bancaires, lettre de l'employeur"
+    }
+   ],
+   "documents_note": "Le portail officiel produit votre liste exacte selon vos réponses.",
+   "liens": [
+    {
+     "quoi": "Visa de visiteur : page officielle",
+     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/apply-visitor-visa.html"
+    },
+    {
+     "quoi": "Guide officiel 5256",
+     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/guide-5256-applying-visitor-visa-temporary-resident-visa.html"
+    },
+    {
+     "quoi": "Demande en ligne (portail IRCC)",
+     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/portal-application-process.html"
+    },
+    {
+     "quoi": "Frais officiels",
+     "url": "https://ircc.canada.ca/english/information/fees/fees.asp"
+    },
+    {
+     "quoi": "Délais de traitement (outil officiel)",
+     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/check-processing-times.html"
+    },
+    {
+     "quoi": "Centre VFS Canada à Tunis",
+     "url": "https://visa.vfsglobal.com/tun/en/can/"
+    },
+    {
+     "quoi": "Fraude : faux sites et faux intermédiaires",
+     "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/protect-fraud/internet-email-telephone.html"
+    }
+   ],
+   "verifie_le": "2026-12-14",
+   "en_verification": false,
+   "page": "/visa-canada/"
+  },
+  {
+   "id": "etats-unis",
+   "nom": "États-Unis",
+   "visa": "Visa visiteur B1/B2 (affaires, tourisme)",
+   "schengen": false,
+   "decide": "Ambassade des États-Unis à Tunis",
+   "ecrans": [
+    {
+     "texte": "Remplissez le formulaire DS-160 en ligne, avec la photo.",
+     "detail": "",
+     "lien": "https://ceac.state.gov/genniv",
+     "bouton": "Ouvrir le DS-160"
+    },
+    {
+     "texte": "Payez les frais uniquement dans une agence Attijari Bank.",
+     "detail": "",
+     "lien": "https://tn.usembassy.gov/visas/nonimmigrant-visas/",
+     "bouton": "Voir la page de l'ambassade"
+    },
+    {
+     "texte": "Prenez rendez-vous en ligne, puis passez l'entretien à l'ambassade.",
+     "detail": "",
+     "lien": "https://www.ustraveldocs.com/tn/en/",
+     "bouton": "Ouvrir le site des rendez-vous"
+    }
+   ],
+   "rendez_vous": {
+    "texte": "Un profil et une adresse e-mail par demandeur, enfants compris (système en place depuis février 2025).",
+    "doute": false,
+    "source": "https://tn.usembassy.gov/visas/nonimmigrant-visas/"
+   },
+   "depots": [
+    {
+     "ville": "Tunis",
+     "adresse": "Entretien en personne : ambassade des États-Unis, Les Berges du Lac, 1053 Tunis",
+     "doute": false
+    }
+   ],
+   "frais": [
+    {
+     "quoi": "Frais de demande B1/B2",
+     "texte": "185 USD",
+     "dt": null,
+     "source": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/fees/fees-visa-services.html",
+     "doute": true
+    },
+    {
+     "quoi": "Paiement",
+     "texte": "Attijari Bank seulement",
+     "dt": null,
+     "source": "https://tn.usembassy.gov/visas/nonimmigrant-visas/",
+     "doute": false
+    }
+   ],
+   "documents": [
+    {
+     "id": "d1",
+     "texte": "Passeport valable"
+    },
+    {
+     "id": "d2",
+     "texte": "Confirmation du DS-160 (code-barres)"
+    },
+    {
+     "id": "d3",
+     "texte": "Confirmation du rendez-vous"
+    },
+    {
+     "id": "d4",
+     "texte": "Preuves de vos attaches en Tunisie : travail, famille, biens"
+    },
+    {
+     "id": "d5",
+     "texte": "Preuves du but du voyage et de la prise en charge des frais"
+    }
+   ],
+   "documents_note": "L'ambassade n'a pas de liste fixe : « mieux vaut trop de documents que pas assez ». Lettre d'invitation et « Affidavit of Support » non nécessaires.",
+   "liens": [
+    {
+     "quoi": "Ambassade des États-Unis : visas visiteurs",
+     "url": "https://tn.usembassy.gov/fr/visas-fr/visas-pour-non-immigrants/"
+    },
+    {
+     "quoi": "Formulaire DS-160",
+     "url": "https://ceac.state.gov/genniv"
+    },
+    {
+     "quoi": "Rendez-vous et paiement (système officiel)",
+     "url": "https://www.ustraveldocs.com/tn/en/"
+    },
+    {
+     "quoi": "Délais d'attente (outil officiel, choisir Tunis)",
+     "url": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/global-visa-wait-times.html"
+    }
+   ],
+   "verifie_le": "2026-12-14",
+   "en_verification": false,
+   "page": "/visa-etats-unis/"
+  },
+  {
+   "id": "royaume-uni",
+   "nom": "Royaume-Uni",
+   "visa": "Standard Visitor visa (visiteur)",
+   "schengen": false,
+   "decide": "UK Visas and Immigration (gouvernement britannique)",
+   "ecrans": [
+    {
+     "texte": "Faites la demande en ligne sur gov.uk et payez.",
+     "detail": "",
+     "lien": "https://www.gov.uk/standard-visitor/apply-standard-visitor-visa",
+     "bouton": "Ouvrir gov.uk"
+    },
+    {
+     "texte": "Choisissez votre rendez-vous à la fin de la demande.",
+     "detail": "",
+     "lien": "https://www.gov.uk/find-a-visa-application-centre",
+     "bouton": "Centres de dépôt"
+    },
+    {
+     "texte": "Au centre : passeport, empreintes, photo. Passeport rendu le jour même.",
+     "detail": "",
+     "lien": "",
+     "bouton": ""
+    }
+   ],
+   "rendez_vous": {
+    "texte": "Le rendez-vous se choisit à la fin de la demande en ligne. Gratuit ou payant à Tunis : à vérifier.",
+    "doute": true,
+    "source": "https://www.gov.uk/standard-visitor/apply-standard-visitor-visa"
+   },
+   "depots": [
+    {
+     "ville": "Tunis",
+     "adresse": "VFS Global, Zen Building, rue du Lac du Tchad, Les Berges du Lac, 1053 Tunis",
+     "doute": true
+    }
+   ],
+   "frais": [
+    {
+     "quoi": "Visa visiteur 6 mois",
+     "texte": "135 £",
+     "dt": null,
+     "source": "https://www.gov.uk/standard-visitor",
+     "doute": false
+    },
+    {
+     "quoi": "Visa longue durée 2 ans",
+     "texte": "506 £",
+     "dt": null,
+     "source": "https://www.gov.uk/standard-visitor",
+     "doute": false
+    },
+    {
+     "quoi": "Montant en dinars",
+     "texte": "à vérifier sur le site officiel",
+     "source": "https://visa-fees.homeoffice.gov.uk/y/tunisia/tnd/visit/all",
+     "doute": true
+    }
+   ],
+   "documents": [
+    {
+     "id": "d1",
+     "texte": "Passeport valable"
+    },
+    {
+     "id": "d2",
+     "texte": "Dates du voyage, logement et coût prévu"
+    },
+    {
+     "id": "d3",
+     "texte": "Adresse, ancienneté, revenu annuel"
+    },
+    {
+     "id": "d4",
+     "texte": "Noms et dates de naissance des parents"
+    },
+    {
+     "id": "d5",
+     "texte": "Selon le cas : voyages des 10 dernières années, employeur, qui paie le voyage"
+    },
+    {
+     "id": "d6",
+     "texte": "Traduction certifiée de tout document qui n'est pas en anglais"
+    }
+   ],
+   "documents_note": "gov.uk liste les informations demandées dans le formulaire en ligne.",
+   "liens": [
+    {
+     "quoi": "Standard Visitor visa (gov.uk)",
+     "url": "https://www.gov.uk/standard-visitor"
+    },
+    {
+     "quoi": "Faire la demande",
+     "url": "https://www.gov.uk/standard-visitor/apply-standard-visitor-visa"
+    },
+    {
+     "quoi": "Trouver un centre de dépôt",
+     "url": "https://www.gov.uk/find-a-visa-application-centre"
+    },
+    {
+     "quoi": "Ai-je besoin d'un visa ? (outil officiel)",
+     "url": "https://www.gov.uk/check-uk-visa"
+    }
+   ],
+   "verifie_le": "2026-12-14",
+   "en_verification": false,
+   "page": "/visa-royaume-uni/"
+  }
+ ]
+}

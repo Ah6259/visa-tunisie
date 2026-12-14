@@ -4,7 +4,7 @@
 // « Acheter »). SABOTAGES=1 : chaque sabotage d'une copie doit être vu.
 import { readFileSync, existsSync, readdirSync, statSync } from "fs";
 import { join, dirname } from "path";
-import { fileURLToPath } from "url";
+import { fileURLToPath, pathToFileURL } from "url";
 import { createRequire } from "module";
 const require = createRequire(import.meta.url);
 const { JSDOM } = require("jsdom");
@@ -136,14 +136,115 @@ async function scripts() {
   ok(garde.pass_fin === "2028-01-01" && !JSON.stringify(garde).match(/[A-Z]\d{6,}/), "contrôle : gardé sur l'appareil, sans numéro");
   w.document.getElementById("imprimer").click();
   ok(w.imprime, "feuille : « Imprimer » ne lance pas l'impression");
-  // Acheter
-  w = await page("pass/index.html", "assets/pass.js");
-  w.document.getElementById("pass-pays").value = "italie";
-  w.document.getElementById("pass-pays").dispatchEvent(new w.Event("change"));
-  ok(w.document.querySelector("#pass-pays-lien a")?.getAttribute("href") === "/visa-italie/", "Pass : le choix du pays change le lien vers sa page gratuite (cliquer_tout)");
-  w.document.querySelector('[data-acheter="visa"]').click();
-  ok(!w.document.getElementById("achat-bientot").hidden, "Acheter : rien ne se passe à l'écran");
-  ok(w.compte.includes("/visa-tunisie/clic/pass-acheter-visa-italie") && w.compte.includes("/visa-tunisie/demande/italie"), "Acheter : clic et demande non comptés " + w.compte.join(","));
+  // ---- ACHAT DU PASS (VISA.BRANCHER, 14/12/2026) : module commun assets/pass-commun.js (§ 70.8, § 87) + réglage assets/pass-reglages.js ----
+  const VECTEUR = { code: "VISA-ABC234", id: "bb9430430617e14d8767b5e9163559c4",   // même vecteur que tools/test_pass.py du dépôt privé visa-pass
+    c: "AAAAAAAAAAAAAAAAvTreZWVpLJwZwYUB7rrkAypKNcaUvTnst9LznJaUt9b++gM3ggOzSy64dsqKDaXkh1x1wXxjttrfy8Gj0FQ7fegy1hnJXIh6QRstT0BknypISmQFIHuDuYCltHRudPyIIem0vcyTnjRnLHjD/jkcfzaa5VGp1SN7uiGFYcYIhqQD6vZPes8bduAtzA2ti8sfTijZL2XSDpZmfhTMfHwpwruG25mh0dd/wWJq2g==" };
+  const ACCES = { v: 1, codes: { [VECTEUR.id]: { fin: "2099-06-14", c: VECTEUR.c } } };
+  const ouvrirPass = async (chemin, fichiers, { stockage = {}, acces = ACCES, formspree = true } = {}) => {
+    const dom = new JSDOM(lire(chemin), { url: "https://visa.clicvia.com/" + chemin.replace(/index\.html$/, "") + (chemin.startsWith("pass/index") ? "?pays=italie" : ""), runScripts: "outside-only", pretendToBeVisual: true });
+    const w = dom.window; w.compte = []; w.envois = []; w.emails = [];
+    Object.defineProperty(w, "crypto", { value: globalThis.crypto, configurable: true });
+    w.TextEncoder = TextEncoder; w.TextDecoder = TextDecoder;
+    for (const [k, v] of Object.entries(stockage)) w.localStorage.setItem(k, typeof v === "string" ? v : JSON.stringify(v));
+    w.fetch = async (u, o) => {
+      u = String(u);
+      if (u.includes("formspree")) { w.envois.push(Object.fromEntries(o.body.entries())); return { ok: formspree, status: formspree ? 200 : 500 }; }
+      if (u.includes("api-email")) { w.emails.push(JSON.parse(o.body)); return { ok: true }; }
+      if (u.startsWith("/pass/acces.json")) return { ok: true, json: async () => acces };
+      if (u.startsWith("/assets/pass-contenu.json")) return { ok: true, json: async () => JSON.parse(lire("assets/pass-contenu.json")) };
+      throw new Error("réseau interdit " + u);
+    };
+    w.goatcounter = { count: o => w.compte.push(o.path) };
+    w.print = () => { w.imprime = (w.imprime || 0) + 1; };
+    for (const f of ["assets/page.js", ...fichiers]) w.eval(lire(f));
+    w.goatcounter.count = o => w.compte.push(o.path);
+    w.document.dispatchEvent(new w.Event("DOMContentLoaded"));
+    await new Promise(r => setTimeout(r, 900));
+    return w;
+  };
+  const SCRIPTS_PASS = ["assets/pass-acces.js", "assets/pass.js", "assets/pass-commun.js", "assets/pass-reglages.js"];
+  { // textes communs du parcours d'achat = module (data-pc), formulaire § 87, étape de paiement commune
+    const { verifierSite } = await import(pathToFileURL(join(RACINE, "tools/pass_commun_textes.mjs")).href);
+    const pb = verifierSite(RACINE);
+    ok(!pb.length, "module commun : " + pb.slice(0, 3).join(" | "));
+    const { createHash } = await import("crypto");
+    ok(createHash("sha256").update(readFileSync(join(RACINE, "assets/pass-commun.js"))).digest("hex") === lire("assets/pass-commun.empreinte").trim(), "assets/pass-commun.js modifié dans le site (empreinte)");
+    const PROJ = [process.env.PROJETS_AHMED, join(RACINE, "../projets-ahmed"), join(RACINE, "../..")].filter(Boolean).find(x => existsSync(join(x, "outils communs/pass-commun/pass-commun.js")));
+    if (PROJ) ok(readFileSync(join(PROJ, "outils communs/pass-commun/pass-commun.js")).equals(readFileSync(join(RACINE, "assets/pass-commun.js"))), "copie du module différente de projets-ahmed (synchroniser.py)");
+    ok(/connect-src[^;]*https:\/\/api-email\.clicvia\.com/.test(lire("pass/index.html")), "CSP pass/ : api-email.clicvia.com manque dans connect-src");
+    const ordre = (lire("pass/index.html").match(/assets\/[a-z-]+\.js/g) || []).filter(x => SCRIPTS_PASS.includes(x));
+    ok(ordre.join() === SCRIPTS_PASS.join(), "pass/ : scripts dans l'ordre pass-acces, pass, pass-commun, pass-reglages : " + ordre.join());
+    const ac = JSON.parse(lire("pass/acces.json"));
+    ok(ac.sel === "visa-pass-v1" && ac.tours === 150000 && typeof ac.codes === "object", "pass/acces.json : format du fichier d'accès");
+  }
+  w = await ouvrirPass("pass/index.html", SCRIPTS_PASS);
+  const D = w.document, t = x => (x ? x.textContent.replace(/\s+/g, " ").trim() : "");
+  ok(D.getElementById("pass-pays").value === "italie" && D.querySelector("#pass-pays-lien a")?.getAttribute("href") === "/visa-italie/", "Pass : ?pays=italie choisi d'avance, lien vers sa page gratuite");
+  D.querySelector('[data-choisir-formule="Pass Visa"]').click();
+  ok(w.compte.includes("/visa-tunisie/clic/pass-acheter-visa-italie") && w.compte.includes("/visa-tunisie/demande/italie"), "Choisir : clic et demande non comptés " + w.compte.join(","));
+  ok(D.querySelector('input[name="formule"][value="Pass Visa"]').checked, "Choisir le Pass Visa : formule cochée");
+  D.querySelector('input[name="formule"][value="Pass Agence"]').click(); D.getElementById("pass-form").dispatchEvent(new w.Event("change", { bubbles: true }));
+  ok([...D.querySelectorAll(".pour-visa")].every(x => x.hidden), "Pass Agence : pays et situation cachés");
+  D.querySelector('input[name="formule"][value="Pass Visa"]').click(); D.getElementById("pass-form").dispatchEvent(new w.Event("change", { bubbles: true }));
+  const F = D.getElementById("pass-form"), v = (n, x) => { F.querySelector(`[name=${n}]`).value = x; };
+  F.dispatchEvent(new w.Event("submit", { cancelable: true }));
+  ok(/nom/i.test(t(D.getElementById("pass-status"))) && !w.envois.length, "formulaire vide : erreur « nom », rien envoyé");
+  v("nom", "Sami Ben Ali"); v("telephone", "98 765 432"); v("email", "sami@exemple.tn"); v("situation", "salarie");
+  F.querySelector("[name=conditions]").checked = true;
+  F.dispatchEvent(new w.Event("submit", { cancelable: true }));
+  await new Promise(r => setTimeout(r, 50));
+  const code = t(D.getElementById("code-commande")), env = w.envois[0] || {};
+  ok(/^VISA-[A-HJ-NP-Z2-9]{6}$/.test(code) && F.hidden && !D.getElementById("apres-pass").hidden, "envoi : « Dernière étape » avec le code VISA-XXXXXX : " + code);
+  ok(env.pour_activer === `action: paye ; code: ${code} ; nom: Sami Ben Ali ; telephone: 98765432 ; email: sami@exemple.tn ; formule: Pass Visa ; pays: italie ; situation: salarie`,
+    "ligne pour_activer du bouton « paye » : " + env.pour_activer);
+  ok(env.code === code && env.pays === "italie" && env.situation === "salarie" && !/passeport/i.test(JSON.stringify(env)), "Formspree : code, pays, situation ; jamais de passeport");
+  const em = w.emails[0] || {};
+  ok(w.emails.length === 1 && em.site === "visa" && em.code === code && em.formule === "Pass Visa" && em.pays === "italie" && em.situation === "salarie", "e-mail automatique : JSON " + JSON.stringify(em));
+  { const dossierEmail = [join(RACINE, "../projets-ahmed/outils communs/email-clients"), join(RACINE, "../../outils communs/email-clients")].find(x => existsSync(join(x, "worker.js")));
+    if (dossierEmail) {
+      const { mkdtempSync, writeFileSync } = await import("fs"), { tmpdir } = await import("os");
+      const f = join(mkdtempSync(join(tmpdir(), "email-")), "worker.mjs");
+      writeFileSync(f, readFileSync(join(dossierEmail, "worker.js"), "utf8").replace("/*SITES_ICI*/ {}", readFileSync(join(dossierEmail, "sites.json"), "utf8").trim()));
+      const W = await import(pathToFileURL(f).href), r = W.verifier(em, "https://visa.clicvia.com");
+      ok(r.d && !r.erreur, "e-mail automatique : JSON refusé par le vrai verifier() du service : " + JSON.stringify(r.erreur));
+      const ag = W.verifier({ ...em, formule: "Pass Agence", pays: "tous", situation: "agence" }, "https://visa.clicvia.com");
+      ok(ag.d && !ag.erreur, "e-mail automatique (Pass Agence) refusé : " + JSON.stringify(ag.erreur));
+    } else console.log("(verifier() du service d'e-mail sauté : projets-ahmed absent)"); }
+  const memo = JSON.parse(w.localStorage.getItem("pass-commande") || "{}"), cmd = JSON.parse(w.localStorage.getItem("visa-commande") || "{}");
+  ok(memo.code && cmd.pays === "italie" && !/Sami|98765432|sami@/.test(Object.keys(w.localStorage).map(k => w.localStorage.getItem(k)).join(" ")), "mémoire : commande + pays, rien de personnel");
+  const wa = decodeURIComponent(D.getElementById("pass-preuve-apres").href);
+  ok(wa.includes("29 DT") && wa.includes(code) && wa.includes("Sami Ben Ali"), "WhatsApp « J'ai payé » : prix, code, nom : " + wa);
+  D.getElementById("pass-preuve-apres").click();
+  await new Promise(r => setTimeout(r, 20));
+  const prov = JSON.parse(w.localStorage.getItem("pass-provisoire") || "{}");
+  ok(prov.site === "visa" && prov.fin - prov.debut === 864e5 && !D.getElementById("pass-pret").hidden, "§ 87.2 : « J'ai payé » = Pass ouvert 24 h + « Ouvrir mon Pass »");
+  // code tapé
+  const VP = w.VisaPass;
+  ok((await VP.deriver("VISA-ABC234")).id === VECTEUR.id, "identifiant PBKDF2 JS = Python (vecteur commun)");
+  ok(VP.normaliser("visa abc 234") === "VISA-ABC234" && VP.normaliser("abc234") === "VISA-ABC234" && !VP.normaliser("VISA-ABC23O"), "normaliser le code");
+  let r = await VP.charger("abc234");
+  ok(r.etat === "ok" && r.fiche.nom === "Sami Ben Ali" && r.fiche.pays === "italie", "code payé : fiche déchiffrée (nom fixé) " + r.etat);
+  ok((await VP.charger("VISA-ZZZ234")).etat === "inconnu" && (await VP.charger("XX")).etat === "format", "code inconnu / au mauvais format");
+  // Mon Pass : code confirmé
+  w = await ouvrirPass("pass/mon-pass/index.html", ["assets/pass-acces.js", "assets/controle.js", "assets/mon-pass.js"], { stockage: { "visa-pass": { code: "VISA-ABC234" } } });
+  const M = w.document;
+  ok(!M.getElementById("mp-ouvert").hidden && t(M.getElementById("mp-titulaire")) === "Pass de Sami Ben Ali — Italie — Salarié", "Mon Pass : titulaire " + t(M.getElementById("mp-titulaire")));
+  ok(t(M.getElementById("mp-feuille-nom")).startsWith("Sami Ben Ali — visa Italie") && t(M.getElementById("mp-entete")).startsWith("Pass de Sami Ben Ali"), "nom sur la feuille et en tête de chaque page imprimée");
+  ok(M.querySelectorAll("#mp-docs input[name=doc]").length >= 5 && M.querySelectorAll("#mp-ecrans li").length >= 2, "Mon Pass : documents et étapes du pays");
+  for (let i = 0; i < 6; i++) M.getElementById("mp-imprimer").click();
+  ok(w.imprime === 5 && /Limite atteinte/.test(t(M.getElementById("mp-impressions"))), "impressions limitées à 5 (Pass Visa) : " + w.imprime);
+  M.getElementById("mp-controle").dispatchEvent(new w.Event("submit", { cancelable: true }));
+  ok(/Indiquez vos dates/.test(t(M.getElementById("mp-resultat"))), "Mon Pass : contrôle du dossier");
+  // Mon Pass : ouverture de 24 h (sans feuille)
+  w = await ouvrirPass("pass/mon-pass/index.html", ["assets/pass-acces.js", "assets/controle.js", "assets/mon-pass.js"],
+    { stockage: { "pass-provisoire": { site: "visa", code: "VISA-KKK234", debut: Date.now(), fin: Date.now() + 864e5 - 1000 }, "visa-commande": { code: "VISA-KKK234", pays: "canada", situation: "etudiant", formule: "Pass Visa" } } });
+  ok(/Pass provisoire/.test(t(w.document.getElementById("mp-titulaire"))) && /Canada/.test(t(w.document.getElementById("mp-titulaire"))), "24 h : Pass provisoire du pays de la commande");
+  w.document.getElementById("mp-imprimer").click();
+  ok(!w.imprime && w.document.querySelector("#mp-controle .schengen").hidden, "24 h : aucune feuille imprimée sans paiement vérifié ; Canada sans règles Schengen");
+  ok(w.VisaControle.verifier({ schengen: false, depart: "2027-05-10", retour: "2027-08-30", docs: [], tousDocs: [] }).length === 0, "hors Schengen : pas de règle des 90 jours");
+  // sans rien : formulaire « Ouvrir mon Pass »
+  w = await ouvrirPass("pass/mon-pass/index.html", ["assets/pass-acces.js", "assets/controle.js", "assets/mon-pass.js"]);
+  ok(w.document.getElementById("mp-ouvert").hidden && !w.document.getElementById("mp-ferme").hidden, "Mon Pass sans code : fermé, champ du code");
   // questions
   w = await page("questions/index.html");
   w.fetch = async () => ({ ok: true, json: async () => JSON.parse(lire("assets/reponses.json")) });
@@ -167,7 +268,7 @@ async function tout() {
   ok(/User-agent: GPTBot[\s\S]*?Disallow: \//.test(rb) && /User-agent: Claude-User[\s\S]*?Allow: \//.test(rb) && rb.includes("Sitemap: https://visa.clicvia.com/sitemap.xml"), "robots.txt");
   ok(lire("CNAME").trim() === "visa.clicvia.com", "CNAME");
   const sm = lire("sitemap.xml");
-  for (const c of liste) ok(sm.includes("<loc>https://visa.clicvia.com/" + c.replace(/index\.html$/, "") + "</loc>"), "sitemap : manque " + c);
+  for (const c of liste.filter(c => !/content="noindex/.test(lire(c)))) ok(sm.includes("<loc>https://visa.clicvia.com/" + c.replace(/index\.html$/, "") + "</loc>"), "sitemap : manque " + c);
   // aucun secret
   const tous = [];
   const parcourir = d => { for (const n of readdirSync(join(RACINE, d))) { if (/^(node_modules|\.git)$/.test(n)) continue; const c = join(d, n); statSync(join(RACINE, c)).isDirectory() ? parcourir(c) : /\.(js|mjs|py|json|html|yml|txt|md|toml)$/.test(n) && tous.push(c); } };

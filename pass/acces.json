@@ -1,0 +1,7 @@
+{
+ "_lisez_moi": "Pass Visa : fichier d acces ecrit par le robot du depot PRIVE visa-pass (bouton paye). Pour chaque code paye : identifiant PBKDF2 et fiche chiffree AES-256-GCM (cle tiree du code). Aucun nom, aucun telephone en clair.",
+ "v": 1,
+ "sel": "visa-pass-v1",
+ "tours": 150000,
+ "codes": {}
+}
