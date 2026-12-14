@@ -26,8 +26,12 @@
   réglage `assets/pass-reglages.js`). Code `VISA-XXXXXX` ; bouton « paye » du dépôt PRIVÉ `Ah6259/visa-pass` -> `pass/acces.json`
   (fiche chiffrée PBKDF2 + AES-GCM : nom fixé, pays, situation, formule, fin ; `assets/pass-acces.js`, vecteur commun avec ses tests).
   Pass ouvert : `pass/mon-pass/` (noindex, `assets/mon-pass.js`, guide `assets/pass-contenu.json` construit depuis les fiches) ;
-  24 h dès « J'ai payé » sans feuille ; feuilles comptées (5 / 60) sur l'appareil. Pas encore faits : 2 appareils au plus et blocage
-  si ouvert de trop d'endroits (il faut un petit compteur en ligne).
+  24 h dès « J'ai payé » sans feuille ; feuilles comptées (5 / 60) sur l'appareil.
+- Protections 4 et 6 (VISA.COMPTEUR, 15/12/2026) : Worker Cloudflare GRATUIT `pass-compteur` (https://pass-compteur.clicvia.com,
+  code dans projets-ahmed `outils communs/pass-compteur/`, KV `pass-compteur`). Mon Pass (code payé ET 24 h) envoie l'identifiant haché
+  du code + un numéro d'appareil au hasard (`visa-appareil`) : 2 appareils par Pass Visa, 5 par Pass Agence ; 3 (Agence 5) appareils
+  refusés en 24 h = code bloqué 7 jours tout seul ; appareil absent 30 jours = place libérée. Compteur en panne = Pass ouvert quand même.
+  CSP : `https://pass-compteur.clicvia.com` dans connect-src (testé). Débloquer avant 7 jours = effacer la fiche du code dans le KV.
 - Robot Telegram : `telegram/` (Worker Cloudflare), pas encore déployé (bot à créer par Ahmed chez BotFather).
 
 ## Construire et tester

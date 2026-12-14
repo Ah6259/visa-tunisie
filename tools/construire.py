@@ -32,7 +32,7 @@ JOURNAL = json.loads((D / "journal.json").read_text(encoding="utf-8")) if (D / "
 URL = SITE["url"].rstrip("/")
 GC = "https://prix-eaux-tunisie.goatcounter.com"
 CSP = ("default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self'; img-src 'self' data: " + GC +
-       "; connect-src 'self' " + GC + " https://formspree.io https://api-email.clicvia.com; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io")
+       "; connect-src 'self' " + GC + " https://formspree.io https://api-email.clicvia.com https://pass-compteur.clicvia.com; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io")
 NOMS_COURTS = {"etats-unis": "USA", "royaume-uni": "UK"}
 # Module commun du Pass (§ 70.8, § 87) : textes communs (bloc PARCOURS) et étape de paiement (bloc PAIEMENT), lus dans la copie du site
 MODULE = RACINE / "assets" / "pass-commun.js"
@@ -757,7 +757,7 @@ def page_a_propos():
   {replie("Qui sommes-nous ?", "<p>Visa Tunisie fait partie de Clicvia, qui réunit des services pratiques pour la Tunisie. Nous n'avons aucun lien avec les ambassades ni avec les prestataires (TLScontact, VFS Global, BLS, Almaviva).</p><p>Nous ne vendons ni rendez-vous ni visa. Nous n'encaissons aucun frais de visa. Seul le consulat décide.</p>", ouvert=True)}
   {replie("D'où viennent les informations ?", "<p>Uniquement des pages officielles : ambassades, ministères, prestataires officiels. Chaque information a son lien.</p><p>Une information lue sur la page officielle porte le badge « vérifié ». Sinon : « à confirmer » ou « à vérifier sur le site officiel ».</p>")}
   {replie("Comment c'est tenu à jour", "<p>Un robot relit chaque jour les pages officielles qui l'autorisent (" + e(", ".join(robots)) + "), en respectant leurs règles (robots.txt).</p><p>Une page qui change : la fiche passe « en cours de vérification » et le changement est noté au <a href='/journal/'>journal</a>.</p><p>Jamais lus par un robot : " + e(jamais) + ". Ceux-là sont contrôlés par notre Veille IA, par recherche web.</p>")}
-  {replie("Vos données", "<p>Aucun compte. Le contrôle du dossier se fait sur votre téléphone : rien n'est envoyé. Nous ne demandons jamais de numéro de passeport ni d'identifiant.</p><p>Visites comptées sans cookie (GoatCounter).</p>")}
+  {replie("Vos données", "<p>Aucun compte. Le contrôle du dossier se fait sur votre téléphone : rien n'est envoyé. Nous ne demandons jamais de numéro de passeport ni d'identifiant.</p><p>Pass : pour limiter le partage (2 appareils au plus), la page Mon Pass envoie seulement une empreinte de votre code et un numéro d'appareil tiré au hasard ; ni nom, ni téléphone, ni e-mail, ni adresse IP gardée.</p><p>Visites comptées sans cookie (GoatCounter).</p>")}
   {replie("Ce que nous ne ferons jamais", "<ul class='puces'><li>Réserver un rendez-vous à votre place, ou surveiller les créneaux par robot.</li><li>Vendre un rendez-vous ou promettre un visa.</li><li>Imiter un site officiel (ni drapeau, ni emblème).</li></ul>", 3)}
 </main>
 """

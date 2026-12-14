@@ -6,8 +6,11 @@
    - feuilles imprimées comptées sur l'appareil (protection 5 : 5 pour le Pass Visa, 60 pour le Pass Agence ; limite honnête : vider la
      mémoire du navigateur la remet à zéro) ;
    - Pass Agence : tous les pays, une feuille par client au nom du client (« Pass Agence de … » en pied de chaque feuille).
+   - protections 4 et 6 (VISA.COMPTEUR, 15/12/2026) : avant d'ouvrir (code payé OU 24 h), VisaPass.compteur() demande au compteur
+     en ligne si cet appareil a sa place (2 appareils par Pass Visa, 5 par Pass Agence ; code bloqué 7 jours si trop d'appareils
+     différents en 24 h). Compteur en panne ou muet 5 s = le Pass s'ouvre quand même.
    Le guide de chaque pays vient de assets/pass-contenu.json (même source que les pages gratuites). Tout est écrit avec textContent.
-   Rien n'est envoyé ; jamais de numéro de passeport. */
+   Le dossier (dates, documents) n'est jamais envoyé ; jamais de numéro de passeport. */
 (function () {
   "use strict";
   var VP = window.VisaPass, $ = function (id) { return document.getElementById(id); };
@@ -30,8 +33,24 @@
     format: "Code au mauvais format : VISA- puis 6 lettres ou chiffres (ex. VISA-ABC234).",
     inconnu: "Ce code n'est pas encore activé. Après votre paiement, il marche dans les 10 minutes qui suivent la confirmation.",
     expire: "Ce Pass est terminé.",
-    reseau: "Vérification impossible pour le moment (connexion) : réessayez dans un instant."
+    reseau: "Vérification impossible pour le moment (connexion) : réessayez dans un instant.",
+    bloque: "Ce Pass est bloqué pour 7 jours : il a été ouvert depuis trop d'appareils différents en peu de temps. Si c'est une erreur, écrivez-nous sur WhatsApp au 24 321 390."
   };
+  function refuse(r) {
+    return "Ce Pass est déjà utilisé sur " + (r.limite || 2) + " appareils (la limite de ce Pass). Ouvrez-le sur l'un de ces appareils ; si vous avez changé d'appareil, écrivez-nous sur WhatsApp au 24 321 390.";
+  }
+  // Protections 4 et 6 : ouvre seulement si le compteur ne refuse pas (panne = ouvert quand même)
+  function siAppareilAdmis(id, formule, ouvrirPass) {
+    VP.compteur(id, formule).then(function (r) {
+      if (r.etat === "refuse" || r.etat === "bloque") {
+        $("mp-ouvert").hidden = true; $("mp-ferme").hidden = false;
+        statut(r.etat === "bloque" ? MESSAGES.bloque : refuse(r), "err");
+        compter("pass-appareil-" + r.etat, r.etat === "bloque" ? "Pass bloqué (trop d'appareils)" : "Pass refusé (appareil en trop)");
+        return;
+      }
+      ouvrirPass();
+    });
+  }
 
   function rendre(pid) {
     var p = pays(pid); paysCourant = p.id;
@@ -106,11 +125,16 @@
     var code = VP.garde();
     var suite = function () {
       var p = VP.provisoire();
-      if (p) ouvrir({ code: p.code, nom: "", pays: p.pays || C.pays[0].id, situation: p.situation, formule: p.formule, finMs: p.fin }, false);
+      if (!p) return;
+      VP.deriver(p.code).then(function (d) { return d.id; }, function () { return ""; }).then(function (id) {
+        siAppareilAdmis(id, p.formule, function () {
+          ouvrir({ code: p.code, nom: "", pays: p.pays || C.pays[0].id, situation: p.situation, formule: p.formule, finMs: p.fin }, false);
+        });
+      });
     };
     if (!code) { suite(); return; }
     VP.charger(code).then(function (r) {
-      if (r.etat === "ok") { ouvrir(r.fiche, true); return; }
+      if (r.etat === "ok") { siAppareilAdmis(r.id, r.fiche.formule, function () { ouvrir(r.fiche, true); }); return; }
       if (r.etat === "reseau") statut(MESSAGES.reseau, "err");
       else { VP.oublier(); statut(MESSAGES[r.etat] || MESSAGES.inconnu, "err"); }
       suite();
@@ -122,7 +146,7 @@
     var code = $("code-saisi").value;
     statut("Vérification de votre code…");
     VP.charger(code).then(function (r) {
-      if (r.etat === "ok") { VP.garder(code); statut(""); ouvrir(r.fiche, true); }
+      if (r.etat === "ok") siAppareilAdmis(r.id, r.fiche.formule, function () { VP.garder(code); statut(""); ouvrir(r.fiche, true); });
       else statut(MESSAGES[r.etat] || MESSAGES.inconnu, "err");
     });
   });

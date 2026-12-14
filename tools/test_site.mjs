@@ -140,9 +140,9 @@ async function scripts() {
   const VECTEUR = { code: "VISA-ABC234", id: "bb9430430617e14d8767b5e9163559c4",   // même vecteur que tools/test_pass.py du dépôt privé visa-pass
     c: "AAAAAAAAAAAAAAAAvTreZWVpLJwZwYUB7rrkAypKNcaUvTnst9LznJaUt9b++gM3ggOzSy64dsqKDaXkh1x1wXxjttrfy8Gj0FQ7fegy1hnJXIh6QRstT0BknypISmQFIHuDuYCltHRudPyIIem0vcyTnjRnLHjD/jkcfzaa5VGp1SN7uiGFYcYIhqQD6vZPes8bduAtzA2ti8sfTijZL2XSDpZmfhTMfHwpwruG25mh0dd/wWJq2g==" };
   const ACCES = { v: 1, codes: { [VECTEUR.id]: { fin: "2099-06-14", c: VECTEUR.c } } };
-  const ouvrirPass = async (chemin, fichiers, { stockage = {}, acces = ACCES, formspree = true } = {}) => {
+  const ouvrirPass = async (chemin, fichiers, { stockage = {}, acces = ACCES, formspree = true, compteur = null } = {}) => {
     const dom = new JSDOM(lire(chemin), { url: "https://visa.clicvia.com/" + chemin.replace(/index\.html$/, "") + (chemin.startsWith("pass/index") ? "?pays=italie" : ""), runScripts: "outside-only", pretendToBeVisual: true });
-    const w = dom.window; w.compte = []; w.envois = []; w.emails = [];
+    const w = dom.window; w.compte = []; w.envois = []; w.emails = []; w.compteurs = [];
     Object.defineProperty(w, "crypto", { value: globalThis.crypto, configurable: true });
     w.TextEncoder = TextEncoder; w.TextDecoder = TextDecoder;
     for (const [k, v] of Object.entries(stockage)) w.localStorage.setItem(k, typeof v === "string" ? v : JSON.stringify(v));
@@ -150,6 +150,11 @@ async function scripts() {
       u = String(u);
       if (u.includes("formspree")) { w.envois.push(Object.fromEntries(o.body.entries())); return { ok: formspree, status: formspree ? 200 : 500 }; }
       if (u.includes("api-email")) { w.emails.push(JSON.parse(o.body)); return { ok: true }; }
+      if (u === "https://pass-compteur.clicvia.com/compter") {   // VISA.COMPTEUR : sans réponse prévue = compteur en panne
+        const b = JSON.parse(o.body); w.compteurs.push(b);
+        if (!compteur) throw new Error("compteur en panne");
+        return { ok: true, json: async () => compteur(b) };
+      }
       if (u.startsWith("/pass/acces.json")) return { ok: true, json: async () => acces };
       if (u.startsWith("/assets/pass-contenu.json")) return { ok: true, json: async () => JSON.parse(lire("assets/pass-contenu.json")) };
       throw new Error("réseau interdit " + u);
@@ -235,6 +240,26 @@ async function scripts() {
   ok(w.imprime === 5 && /Limite atteinte/.test(t(M.getElementById("mp-impressions"))), "impressions limitées à 5 (Pass Visa) : " + w.imprime);
   M.getElementById("mp-controle").dispatchEvent(new w.Event("submit", { cancelable: true }));
   ok(/Indiquez vos dates/.test(t(M.getElementById("mp-resultat"))), "Mon Pass : contrôle du dossier");
+  // VISA.COMPTEUR (protections 4 et 6) : ce qui part au compteur, panne = ouvert, 3e appareil refusé, code bloqué
+  { const b = w.compteurs[0] || {};
+    ok(w.compteurs.length === 1 && b.site === "visa" && b.id === VECTEUR.id && /^[0-9a-f]{32}$/.test(b.appareil) && b.formule === "Pass Visa"
+      && !/VISA-|Sami|Ben Ali/.test(JSON.stringify(w.compteurs)), "compteur : seulement identifiant haché + appareil au hasard + formule : " + JSON.stringify(b));
+    ok(w.localStorage.getItem("visa-appareil") === b.appareil, "compteur : numéro d'appareil gardé sur l'appareil");
+    ok(/connect-src[^;]*https:\/\/pass-compteur\.clicvia\.com/.test(lire("pass/mon-pass/index.html")), "CSP mon-pass : pass-compteur.clicvia.com manque dans connect-src"); }
+  ok(!M.getElementById("mp-ouvert").hidden, "compteur en panne : le Pass s'ouvre quand même");
+  w = await ouvrirPass("pass/mon-pass/index.html", ["assets/pass-acces.js", "assets/controle.js", "assets/mon-pass.js"],
+    { stockage: { "visa-pass": { code: "VISA-ABC234" } }, compteur: () => ({ etat: "refuse", limite: 2 }) });
+  ok(w.document.getElementById("mp-ouvert").hidden && /déjà utilisé sur 2 appareils/.test(t(w.document.getElementById("code-status"))), "3e appareil : Pass NON ouvert, message « déjà utilisé sur 2 appareils » : " + t(w.document.getElementById("code-status")));
+  w = await ouvrirPass("pass/mon-pass/index.html", ["assets/pass-acces.js", "assets/controle.js", "assets/mon-pass.js"],
+    { stockage: { "visa-pass": { code: "VISA-ABC234" } }, compteur: () => ({ etat: "bloque", limite: 2, jusqua: Date.now() + 6e8 }) });
+  ok(w.document.getElementById("mp-ouvert").hidden && /bloqué/.test(t(w.document.getElementById("code-status"))), "code bloqué : Pass NON ouvert, message « bloqué »");
+  w = await ouvrirPass("pass/mon-pass/index.html", ["assets/pass-acces.js", "assets/controle.js", "assets/mon-pass.js"],
+    { stockage: { "visa-pass": { code: "VISA-ABC234" } }, compteur: () => ({ etat: "ok", limite: 2 }) });
+  ok(!w.document.getElementById("mp-ouvert").hidden, "compteur « ok » : Pass ouvert");
+  w = await ouvrirPass("pass/mon-pass/index.html", ["assets/pass-acces.js", "assets/controle.js", "assets/mon-pass.js"],
+    { stockage: { "pass-provisoire": { site: "visa", code: "VISA-KKK234", debut: Date.now(), fin: Date.now() + 864e5 - 1000 }, "visa-commande": { code: "VISA-KKK234", pays: "canada", situation: "etudiant", formule: "Pass Visa" } },
+      compteur: () => ({ etat: "refuse", limite: 2 }) });
+  ok(w.document.getElementById("mp-ouvert").hidden && w.compteurs.length === 1 && /^[0-9a-f]{32}$/.test(w.compteurs[0].id), "§ 87.2 : Pass de 24 h compté aussi (3e appareil refusé)");
   // Mon Pass : ouverture de 24 h (sans feuille)
   w = await ouvrirPass("pass/mon-pass/index.html", ["assets/pass-acces.js", "assets/controle.js", "assets/mon-pass.js"],
     { stockage: { "pass-provisoire": { site: "visa", code: "VISA-KKK234", debut: Date.now(), fin: Date.now() + 864e5 - 1000 }, "visa-commande": { code: "VISA-KKK234", pays: "canada", situation: "etudiant", formule: "Pass Visa" } } });

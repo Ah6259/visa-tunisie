@@ -47,7 +47,7 @@
       if (e.fin < aujourdhui()) return { etat: "expire", fin: e.fin };
       return dechiffrer(d.cle, e.c).then(function (f) {
         if (!f || !f.nom || f.code !== c) return { etat: "inconnu" };
-        return { etat: "ok", fiche: f, fin: e.fin };
+        return { etat: "ok", fiche: f, fin: e.fin, id: d.id };
       }, function () { return { etat: "inconnu" }; });
     }).catch(function () { return { etat: "reseau" }; });
   }
@@ -67,6 +67,33 @@
                   formule: x.formule === "Pass Agence" ? "Pass Agence" : "Pass Visa" });
   }
   function oublier() { ecrire(CLE, null); }
+  /* Protections 4 et 6 (VISA.COMPTEUR, 15/12/2026) : compteur en ligne GRATUIT (Worker Cloudflare « pass-compteur »).
+     Envoyé : l'identifiant du code (déjà haché par PBKDF2, le même que dans pass/acces.json), un numéro d'appareil tiré au hasard
+     (gardé ici, « visa-appareil ») et la formule. Jamais le code, le nom, le téléphone ni l'e-mail.
+     -> Promise { etat: "ok" | "refuse" | "bloque" | "panne", limite, jusqua } ; « panne » (pas de réponse en 5 s, erreur) = le Pass
+     s'ouvre quand même : on ne punit jamais un vrai client pour une panne. */
+  var COMPTEUR = "https://pass-compteur.clicvia.com/compter", APP = "visa-appareil";
+  function appareil() {
+    try {
+      var a = localStorage.getItem(APP);
+      if (/^[0-9a-f]{32}$/.test(a || "")) return a;
+      var u = new Uint8Array(16); crypto.getRandomValues(u); a = hex(u);
+      localStorage.setItem(APP, a);
+      return localStorage.getItem(APP) === a ? a : "";
+    } catch (e) { return ""; }
+  }
+  function compteur(id, formule) {
+    var a = appareil();
+    if (!/^[0-9a-f]{32}$/.test(id || "") || !a || typeof fetch !== "function") return Promise.resolve({ etat: "panne" });
+    var attente = new Promise(function (ok) { setTimeout(function () { ok({ etat: "panne" }); }, 5000); });
+    var demande = Promise.resolve().then(function () {
+      return fetch(COMPTEUR, { method: "POST", headers: { "Content-Type": "text/plain" }, credentials: "omit",
+        body: JSON.stringify({ site: "visa", id: id, appareil: a, formule: formule === "Pass Agence" ? "Pass Agence" : "Pass Visa" }) });
+    }).then(function (r) { return r.ok ? r.json() : { etat: "panne" }; }).then(function (j) {
+      return j && (j.etat === "refuse" || j.etat === "bloque" || j.etat === "ok") ? j : { etat: "panne" };
+    }).catch(function () { return { etat: "panne" }; });
+    return Promise.race([demande, attente]);
+  }
   window.VisaPass = { normaliser: normaliser, deriver: deriver, dechiffrer: dechiffrer, charger: charger, garder: garder, garde: garde,
-                      provisoire: provisoire, commande: commande, oublier: oublier, alphabet: ALPH };
+                      provisoire: provisoire, commande: commande, oublier: oublier, compteur: compteur, alphabet: ALPH };
 })();
