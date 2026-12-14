@@ -136,7 +136,7 @@ def pied():
     <nav aria-label="Pages du site">{pays}{prest}
       <a href="/pass/">Pass Visa</a><a href="/pass/exemple/">Pass d'exemple</a><a href="/questions/">J'ai une question</a>
       <a href="/journal/">Journal des vérifications</a><a href="/arnaques/">Arnaques à éviter</a><a href="/a-propos/">Comment fonctionne le site ?</a>
-      <a href="/#avis">Votre avis</a>
+      <a href="/#avis">Votre avis</a>{'<a href="/video/">Vidéo de présentation</a>' if (RACINE / "tools" / "page_video.json").exists() else ""}
       <a href="https://clicvia.com/" rel="noopener" target="_blank">Tous nos services</a>
       <a href="https://clicvia.com/confidentialite/" rel="noopener" target="_blank">Confidentialité</a>
       <a href="https://clicvia.com/conditions/" rel="noopener" target="_blank">Conditions d'utilisation</a>
@@ -406,6 +406,7 @@ def page_pass():
   <section class="carte">
     <label for="pass-pays">Votre pays</label>
     <select id="pass-pays" name="pays">{choix}</select>
+    <p class="pass-pays-lien" id="pass-pays-lien">Avant d'acheter, lisez la page gratuite : <a href="/{PAYS[0]["chemin"]}">Visa {e(PAYS[0]["nom"])}</a></p>
   </section>
   <div class="offres">{offre("visa", v, "principale")}{offre("agence", a, "")}</div>
   <section class="carte achat-bientot" id="achat-bientot" hidden role="status" tabindex="-1">
@@ -657,7 +658,7 @@ def tout():
     pages["a-propos/index.html"] = page_a_propos()
     pages["assets/reponses.json"] = reponses()
     indexables = [c[:-len("index.html")] for c in pages if c.endswith("index.html")]
-    if (RACINE / "video" / "index.html").exists():
+    if (RACINE / "tools" / "page_video.json").exists():
         indexables.append("video/")
     pages["sitemap.xml"] = sitemap(sorted(indexables, key=lambda c: (c.count("/"), c)))
     pages["llms.txt"] = llms()
@@ -675,6 +676,10 @@ def main():
             if not verifier:
                 f.parent.mkdir(parents=True, exist_ok=True)
                 f.write_text(contenu, encoding="utf-8", newline="\n")
+    if not verifier and (RACINE / "tools" / "page_video.json").exists():
+        # page video/ refaite à partir de À propos (mêmes en-tête, pied, CSP) par l'outil vidéos d'Ahmed
+        import subprocess
+        subprocess.run(["node", str(RACINE / "tools" / "page_video.mjs")], check=True)
     if verifier:
         if diff:
             print("DÉFAUT pages pas à jour (lancer python tools/construire.py) : " + ", ".join(diff))

@@ -46,7 +46,7 @@ function controlerPage(chemin, h) {
   for (const s of d.querySelectorAll("script")) {
     const src = s.getAttribute("src");
     if (!src) ok(s.type === "application/ld+json", `${chemin} : script dans la page (interdit)`);
-    else ok(src.startsWith("/assets/") || src === "https://gc.zgo.at/count.js", `${chemin} : script externe non permis ${src}`);
+    else ok(src.startsWith("/assets/") || /^(\.\.\/)+assets\/video-son\.js$/.test(src) || src === "https://gc.zgo.at/count.js", `${chemin} : script externe non permis ${src}`);
   }
   ok(!!d.querySelector('script[data-goatcounter="https://prix-eaux-tunisie.goatcounter.com/count"]'), `${chemin} : GoatCounter`);
   ok(d.querySelector(".non-officiel")?.textContent.includes("non officiel"), `${chemin} : mention « non officiel »`);
@@ -139,6 +139,8 @@ async function scripts() {
   // Acheter
   w = await page("pass/index.html", "assets/pass.js");
   w.document.getElementById("pass-pays").value = "italie";
+  w.document.getElementById("pass-pays").dispatchEvent(new w.Event("change"));
+  ok(w.document.querySelector("#pass-pays-lien a")?.getAttribute("href") === "/visa-italie/", "Pass : le choix du pays change le lien vers sa page gratuite (cliquer_tout)");
   w.document.querySelector('[data-acheter="visa"]').click();
   ok(!w.document.getElementById("achat-bientot").hidden, "Acheter : rien ne se passe à l'écran");
   ok(w.compte.includes("/visa-tunisie/clic/pass-acheter-visa-italie") && w.compte.includes("/visa-tunisie/demande/italie"), "Acheter : clic et demande non comptés " + w.compte.join(","));

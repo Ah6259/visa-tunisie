@@ -6,6 +6,13 @@
   var choix = document.getElementById("pass-pays"), bientot = document.getElementById("achat-bientot");
   var demande = new URLSearchParams(location.search).get("pays");
   if (choix && demande && choix.querySelector('option[value="' + demande.replace(/[^a-z-]/g, "") + '"]')) choix.value = demande;
+  var lien = document.querySelector("#pass-pays-lien a");
+  function majLien() {                      // le choix du pays change le lien vers sa page gratuite
+    if (!choix || !lien) return;
+    var o = choix.options[choix.selectedIndex];
+    lien.href = "/visa-" + choix.value + "/"; lien.textContent = "Visa " + o.textContent;
+  }
+  if (choix) { choix.addEventListener("change", majLien); majLien(); }
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-acheter]");
     if (!b) return;

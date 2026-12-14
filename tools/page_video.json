@@ -1,0 +1,30 @@
+{
+ "site": "https://visa.clicvia.com/",
+ "logo": "assets/logo.svg",
+ "defaut": "fr",
+ "modele": "a-propos/index.html",
+ "nom": {
+  "fr": "Visa Tunisie"
+ },
+ "partager": {
+  "fr": "Partager la vidéo"
+ },
+ "pages": [
+  {
+   "chemin": "video/",
+   "video": "presentation",
+   "couverture": "couverture.jpg",
+   "apercu": "apercu-video.jpg",
+   "site": "",
+   "titre": {
+    "fr": "Vidéo de présentation"
+   },
+   "description": {
+    "fr": "Vidéo de présentation : rendez-vous TLS, VFS, BLS, étapes, frais et contrôle du dossier pour 7 pays, depuis la Tunisie."
+   },
+   "bouton": {
+    "fr": "Ouvrir le site"
+   }
+  }
+ ]
+}

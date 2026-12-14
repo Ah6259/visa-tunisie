@@ -22,7 +22,7 @@ document.addEventListener("click", function (e) {
 
 /* Bouton « Partager » : menu de partage du téléphone, sinon WhatsApp avec le lien de la page */
 document.addEventListener("click", function (e) {
-  var b = e.target && e.target.closest && e.target.closest(".partager");
+  var b = e.target && e.target.closest && e.target.closest(".partager, [data-partager-video]");
   if (!b) return;
   var url = location.href.split("#")[0], titre = document.title;
   compter("partage" + location.pathname, "Partage");
@@ -53,11 +53,12 @@ function brancherEcrans() {
       for (var j = 0; j < items.length; j++) items[j].classList.toggle("actif", j === n);
       prec.disabled = n === 0; suiv.disabled = n === items.length - 1;
     }
-    nav.addEventListener("click", function (e) {
-      var b = e.target.closest("button[data-sens]");
-      if (!b || b.disabled) return;
-      n = Math.max(0, Math.min(items.length - 1, n + Number(b.getAttribute("data-sens"))));
-      montrer();
+    [prec, suiv].forEach(function (b) {          // un écouteur par bouton (pas sur la zone : cliquer_tout, § 66)
+      b.addEventListener("click", function () {
+        if (b.disabled) return;
+        n = Math.max(0, Math.min(items.length - 1, n + Number(b.getAttribute("data-sens"))));
+        montrer();
+      });
     });
     tout.addEventListener("click", function () {
       var un = ol.classList.toggle("un-a-un");

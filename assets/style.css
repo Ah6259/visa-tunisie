@@ -222,3 +222,16 @@ footer p{margin:6px 0}
   .feuille h2{margin-top:24px}
   .chevauche{margin-top:0}
 }
+
+/* vidéo de présentation : page video/ (outil vidéos d'Ahmed) */
+.video-main{padding-bottom:10px}
+.video-page{max-width:560px;margin:0 auto;padding:22px 0 30px;text-align:center}
+.video-tete{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:6px}
+.video-tete img{width:52px;height:52px;border-radius:12px}
+.video-nom{font-weight:800;font-size:1.05rem;margin:0}
+.video-page h1{font-size:1.4rem;font-weight:800;line-height:1.25;margin:6px 0 14px}
+.video-lecteur{display:block;height:min(58vh,640px);width:auto;max-width:100%;aspect-ratio:9/16;object-fit:contain;margin:0 auto 18px;border-radius:18px;background:#111}
+.btn-video-son{display:block;margin:0 auto 12px;padding:10px 16px;border-radius:12px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit;cursor:pointer;min-height:44px}
+.btn-video-site{display:block;max-width:360px;margin:0 auto 12px;padding:16px;border-radius:14px;background:#0F5463;color:#fff;font-weight:800;font-size:1.15rem;text-decoration:none}
+.btn-video-partager{display:block;width:100%;max-width:360px;margin:0 auto;padding:13px;border-radius:14px;border:2px solid #0F5463;background:#fff;color:#0F5463;font-weight:700;font-size:1rem;cursor:pointer;font-family:inherit;min-height:44px}
+@media (prefers-color-scheme:dark){.btn-video-partager{background:transparent;color:#9fd8e3;border-color:#9fd8e3}}
