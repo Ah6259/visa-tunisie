@@ -1,8 +1,8 @@
-/* Visa Tunisie — feuille de style (design sérieux, NON officiel : ni drapeau, ni emblème, ni couleurs d'un État ; décision d'Ahmed du 14/12/2026) */
+/* Visa Tunisie — feuille de style (design sérieux, NON officiel : ni emblème ; décision d'Ahmed du 14/12/2026 ; 3e couleur bleu marine « Europe / passeport » et drapeaux sur les boutons des pays, demandes d'Ahmed du 14/12) */
 :root{
   --bg:#F3F6F7; --carte:#FFFFFF; --texte:#10262C; --doux:#4F6268; --ligne:#DCE5E8;
   --p:#0F5463; --p-fonce:#0A3A45; --p-clair:#E2EFF1; --p-tres-clair:#F1F8F9;
-  --or:#8F5400; --or-clair:#FFF3DF; --rouge:#B3261E; --vert:#1B6E3A; --vert-clair:#E5F3EA;
+  --or:#8F5400; --or-clair:#FFF3DF; --rouge:#B3261E; --vert:#1B6E3A; --vert-clair:#E5F3EA; --marine:#0B2A5B;
   --ombre:0 1px 2px rgba(16,38,44,.06),0 8px 24px rgba(16,38,44,.06);
   --rayon:16px;
 }
@@ -10,7 +10,7 @@
   :root{
     --bg:#0C171A; --carte:#132327; --texte:#E5EFF1; --doux:#A3B6BB; --ligne:#26393E;
     --p:#5CC3D6; --p-fonce:#0A3A45; --p-clair:#16343B; --p-tres-clair:#112A30;
-    --or:#F2B45A; --or-clair:#33270F; --rouge:#FF8A80; --vert:#7DDB9C; --vert-clair:#14301F;
+    --or:#F2B45A; --or-clair:#33270F; --rouge:#FF8A80; --vert:#7DDB9C; --vert-clair:#14301F; --marine:#AFC6F2;
     --ombre:0 1px 2px rgba(0,0,0,.35),0 8px 24px rgba(0,0,0,.25);
   }
 }
@@ -49,8 +49,8 @@ img,svg{display:block}
 .menu .wrap.deborde-fin{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
 
 /* ---- bandeau du haut ---- */
-.hero{background:linear-gradient(160deg,var(--p) 0%,var(--p-fonce) 100%);color:#fff;padding:22px 0 60px}
-@media (prefers-color-scheme:dark){.hero{background:linear-gradient(160deg,#0F4A57 0%,#08272E 100%)}}
+.hero{background:linear-gradient(160deg,#0B2A5B 0%,#0A3A45 100%);color:#fff;padding:22px 0 60px}
+@media (prefers-color-scheme:dark){.hero{background:linear-gradient(160deg,#0A1F45 0%,#08272E 100%)}}
 .fil{font-size:13px;margin:0 0 8px;opacity:.9}
 .fil a{color:#fff;display:inline-block;padding:6px 0;min-height:24px}
 h1{font-size:clamp(23px,6.2vw,32px);line-height:1.18;margin:0 0 8px}
@@ -205,7 +205,7 @@ fieldset.docs legend{font-weight:700;font-size:14px;padding:0 4px}
 .btn-avis-autre{min-height:44px;border:1.5px solid var(--p);background:var(--carte);color:var(--p);border-radius:12px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}
 
 /* ---- pied de page ---- */
-footer{background:var(--carte);border-top:1px solid var(--ligne);margin-top:24px;padding:22px 0 30px;color:var(--doux);font-size:13.5px}
+footer{background:var(--carte);border-top:3px solid var(--marine);margin-top:24px;padding:22px 0 30px;color:var(--doux);font-size:13.5px}
 footer .pied-logo{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--texte);margin-bottom:8px}
 footer nav{display:flex;flex-wrap:wrap;gap:0 14px;margin:6px 0 10px}
 footer nav a{color:var(--texte);text-decoration:none;font-weight:600;display:inline-flex;align-items:center;min-height:44px}
@@ -236,3 +236,5 @@ footer p{margin:6px 0}
 .btn-video-partager{display:block;width:100%;max-width:360px;margin:0 auto;padding:13px;border-radius:14px;border:2px solid #0F5463;background:#fff;color:#0F5463;font-weight:700;font-size:1rem;cursor:pointer;font-family:inherit;min-height:44px}
 @media (prefers-color-scheme:dark){.btn-video-partager{background:transparent;color:#9fd8e3;border-color:#9fd8e3}}
 .drapeau{width:24px;height:18px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.25);vertical-align:-3px;margin-right:8px;object-fit:cover;flex:none}
+h2{color:var(--marine)}
+.entete{border-bottom:3px solid var(--marine)}
