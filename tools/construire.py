@@ -205,12 +205,15 @@ def drapeau(p):
     return f'<img class="drapeau" src="/assets/drapeaux/{p["id"]}.svg" alt="" width="24" height="18" loading="lazy">'
 
 
-def boutons_achat(pays_id=None, nom=None):
+def boutons_achat(pays_id=None, nom=None, exemple=True):
+    """Pass + « Voir un Pass d'exemple » sur la MÊME ligne (demande d'Ahmed 14/12/2026), puis « J'ai une question »."""
     cible = f"/pass/?pays={pays_id}" if pays_id else "/pass/"
     quoi = f"Pass {e(nom)}" if nom else "Pass Visa"
-    return (f'<div class="achat-ligne"><a class="btn or" href="{cible}" data-clic="pass-vers-achat{("-" + pays_id) if pays_id else ""}">'
-            f'{ico("shopping-cart", "ic-mini")} {quoi} : {SITE["pass"]["visa"]["prix"]} DT</a>'
-            f'<a class="btn second" href="/questions/{("?pays=" + pays_id) if pays_id else ""}" data-clic="gratuit-question">'
+    ex = (f'<a class="btn second" href="/pass/exemple/" data-clic="gratuit-exemple">{ico("eye", "ic-mini")} Voir un Pass d\'exemple</a>'
+          if exemple else "")
+    return (f'<div class="achat-ligne achat-pass"><a class="btn or" href="{cible}" data-clic="pass-vers-achat{("-" + pays_id) if pays_id else ""}">'
+            f'{ico("shopping-cart", "ic-mini")} {quoi} : {SITE["pass"]["visa"]["prix"]} DT</a>{ex}</div>'
+            f'<div class="achat-ligne"><a class="btn second" href="/questions/{("?pays=" + pays_id) if pays_id else ""}" data-clic="gratuit-question">'
             f'{ico("message-question", "ic-mini")} J\'ai une question</a></div>')
 
 
@@ -315,7 +318,6 @@ def page_pays(p):
             f'<p class="note">{ico("file-check", "ic-mini")} {"+ " + str(reste) + " autres documents et " if reste > 0 else ""}la liste propre à votre situation '
             f'(salarié, étudiant, retraité…), cochée une par une, dans le Pass {e(p["nom"])}.</p>' +
             boutons_achat(p["id"], p["nom"]) +
-            '<p class="petit"><a href="/pass/exemple/" data-clic="gratuit-exemple">Voir un Pass d\'exemple (gratuit) →</a></p>'
             f'<p class="petit source-officielle"><a href="{e(source)}" rel="noopener" target="_blank" data-clic="gratuit-lien-officiel">Source officielle</a>'
             f' · vérifié le {date_fr(p["verifie_le"])}</p>')
     regles = "<ul class='puces'>" + "".join(f"<li>{e(x)}</li>" for x in p["regles"]) + "</ul>"
@@ -361,7 +363,6 @@ def page_pays(p):
     <h2>{ico("file-check", "ic-mini")} Votre dossier {e(p["nom"])}, sans erreur</h2>
     <p>Liste à votre nom, rendez-vous écran par écran, contrôle du dossier avant le dépôt.</p>
     {boutons_achat(p["id"], p["nom"])}
-    <p class="petit"><a href="/pass/exemple/" data-clic="gratuit-exemple">Voir d'abord le Pass d'exemple (gratuit) →</a></p>
   </section>
 </main>
 """
@@ -506,7 +507,7 @@ def page_exemple():
   <section class="carte pass-encart">
     <h2>Le même Pass, à votre nom</h2>
     <p>Votre pays, votre situation, vos dates : {SITE["pass"]["visa"]["prix"]} DT pour 6 mois.</p>
-    {boutons_achat()}
+    {boutons_achat(exemple=False)}
   </section>
   <div class="feuille-entete" aria-hidden="true">Pass de {e(x["nom"])} · visa.clicvia.com · usage personnel</div>
 </main>
