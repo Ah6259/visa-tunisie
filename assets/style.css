@@ -235,3 +235,4 @@ footer p{margin:6px 0}
 .btn-video-site{display:block;max-width:360px;margin:0 auto 12px;padding:16px;border-radius:14px;background:#0F5463;color:#fff;font-weight:800;font-size:1.15rem;text-decoration:none}
 .btn-video-partager{display:block;width:100%;max-width:360px;margin:0 auto;padding:13px;border-radius:14px;border:2px solid #0F5463;background:#fff;color:#0F5463;font-weight:700;font-size:1rem;cursor:pointer;font-family:inherit;min-height:44px}
 @media (prefers-color-scheme:dark){.btn-video-partager{background:transparent;color:#9fd8e3;border-color:#9fd8e3}}
+.drapeau{width:24px;height:18px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.25);vertical-align:-3px;margin-right:8px;object-fit:cover;flex:none}

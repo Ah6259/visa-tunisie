@@ -200,6 +200,11 @@ def replie(titre, contenu, nombre=None, ouvert=False, id_=None):
             f'<summary><h2>{e(titre)}{n}</h2></summary><div class="repli-corps">{contenu}</div></details>')
 
 
+def drapeau(p):
+    """Petit drapeau du pays sur ses boutons (demande d'Ahmed 14/12/2026 ; flag-icons MIT, assets/drapeaux/LICENCE.txt)."""
+    return f'<img class="drapeau" src="/assets/drapeaux/{p["id"]}.svg" alt="" width="24" height="18" loading="lazy">'
+
+
 def boutons_achat(pays_id=None, nom=None):
     cible = f"/pass/?pays={pays_id}" if pays_id else "/pass/"
     quoi = f"Pass {e(nom)}" if nom else "Pass Visa"
@@ -235,7 +240,7 @@ def avis():
 # ------------------------------------------------------------------ pages -------------------------------------------------
 def accueil():
     cartes = "".join(
-        f'<a class="pays-btn" href="/{p["chemin"]}"><span class="pays-nom">{e(p["nom"])}</span>'
+        f'<a class="pays-btn" href="/{p["chemin"]}"><span class="pays-nom">{drapeau(p)}{e(p["nom"])}</span>'
         f'<span class="pays-prest">{e(prest_nom(p))}</span></a>' for p in PAYS)
     prest = "".join(
         f'<a class="carte outil" href="/{PREST[k]["chemin"]}">{ico("calendar-event")}<span><h3>{e(PREST[k]["nom"])}</h3>'
@@ -512,7 +517,7 @@ def page_exemple():
 
 
 def page_questions():
-    choix = "".join(f'<button type="button" class="btn second" data-q-pays="{p["id"]}">{e(p["nom"])}</button>' for p in PAYS)
+    choix = "".join(f'<button type="button" class="btn second" data-q-pays="{p["id"]}">{drapeau(p)}{e(p["nom"])}</button>' for p in PAYS)
     corps = f"""<section class="hero"><div class="wrap">
   {fil((None, "J'ai une question"))}
   <h1>J'ai une question sur mon visa</h1>
