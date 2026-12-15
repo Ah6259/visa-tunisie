@@ -67,5 +67,6 @@
 - Mon Pass : encart « Nouveautés de votre pays » (`pass-contenu.json` -> `nouveautes`, changements depuis l'achat ; en haut si < 30 jours).
 - E-mail : robot `alerte-pass.yml` (à l'envoi de `donnees/journal.json`) + fin de `veille.yml` -> `POST https://api-email.clicvia.com/visa-nouveautes`
   (Worker de projets-ahmed `outils communs/email-clients/`, voir son LISEZMOI) ; liste privée des titulaires envoyée par le robot visa-pass (jeton GitHub OIDC).
+  § 88 : jamais la nuit (22 h - 8 h Tunis) ; ce qui est validé la nuit part à 8 h 00 (cron 7 h UTC de alerte-pass.yml).
   Une fois par changement et par client ; jamais d'adresse e-mail dans ce dépôt (test `aucune_adresse_client()` de test_veille.py).
 - Essai sans vrai client : `curl -X POST https://api-email.clicvia.com/visa-essai -d '{"ahmed":true}'` (faux clients vers delivered@resend.dev).

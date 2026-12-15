@@ -3,11 +3,14 @@
 # d'écrire aux titulaires d'un Pass ACTIF du pays. Dépôt PUBLIC = minutes gratuites (0 minute privée). AUCUNE donnée de client ici :
 # le service lit ce journal public et sa liste privée (envoyée par le robot privé visa-pass) ; une seule fois par changement et par client.
 # Filet : la fin du robot veille.yml refait la même demande chaque jour.
+# § 88 (Ahmed, 15/12/2026) : jamais la nuit. De 22 h à 8 h (Tunis) le service n'envoie rien ; ce robot redemande chaque jour à 8 h 00 Tunis (7 h 00 UTC).
 name: Alerte du Pass (page officielle changee)
 on:
   push:
     branches: [main]
     paths: ["donnees/journal.json"]
+  schedule:
+    - cron: "0 7 * * *"        # 8 h 00 a Tunis : envoie ce qui a ete valide la nuit (§ 88)
   workflow_dispatch:
 permissions:
   contents: read
