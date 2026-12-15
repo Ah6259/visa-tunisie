@@ -3,6 +3,7 @@
 # « vérifié le », et en cas de changement marque la fiche « en cours de vérification » (journal public + veille-etat.txt -> carnet § 22).
 # Puis tools/cours.py lit le cours moyen interbancaire de la BCT (croisé avec la BCE) -> donnees/cours.json -> « ≈ N DT » des frais (VISA.MONDE).
 # Le robot reste VERT : un défaut est noté au carnet, la Veille IA (tâche Claude programmée) le traite.
+# VISA.ALERTE (15/12/2026) : à la fin, filet de l'alerte des Pass (même demande que alerte-pass.yml ; le service n'envoie jamais deux fois).
 name: Veille des pages officielles
 on:
   schedule:
@@ -42,3 +43,8 @@ jobs:
           git commit -q -m "Veille : pages officielles relues"
           git pull --rebase --autostash -X theirs -q
           git push -q
+      - name: Filet de l'alerte des Pass (service e-mail, jamais deux fois le meme e-mail)
+        run: |
+          r=$(curl -sS -m 60 -X POST -H "Content-Type: application/json" -d '{}' -w ' HTTP%{http_code}' https://api-email.clicvia.com/visa-nouveautes || true)
+          echo "$r"
+          case "$r" in *" HTTP200"|*" HTTP429") ;; *) echo "::warning::alerte des Pass : service e-mail injoignable ($r)";; esac

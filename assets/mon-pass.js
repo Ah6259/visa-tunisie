@@ -9,6 +9,8 @@
    - protections 4 et 6 (VISA.COMPTEUR, 15/12/2026) : avant d'ouvrir (code payé OU 24 h), VisaPass.compteur() demande au compteur
      en ligne si cet appareil a sa place (2 appareils par Pass Visa, 5 par Pass Agence ; code bloqué 7 jours si trop d'appareils
      différents en 24 h). Compteur en panne ou muet 5 s = le Pass s'ouvre quand même.
+   - VISA.ALERTE (15/12/2026) : encart « Nouveautés de votre pays » = changements VALIDÉS du journal (C.nouveautes) pour ce pays depuis
+     l'achat ; en haut du Pass si le dernier a moins de 30 jours, sinon en bas (avant la feuille). Le titulaire est aussi prévenu par e-mail.
    Le guide de chaque pays vient de assets/pass-contenu.json (même source que les pages gratuites). Tout est écrit avec textContent.
    Le dossier (dates, documents) n'est jamais envoyé ; jamais de numéro de passeport. */
 (function () {
@@ -52,8 +54,29 @@
     });
   }
 
+  function nouveautes(p) {
+    var s = $("mp-nouveautes");
+    if (!s || !F) return;
+    var debut = F.debut || (F.finMs ? new Date(F.finMs - 864e5).toISOString().slice(0, 10) : "");
+    var liste = (C.nouveautes || []).filter(function (n) { return n.pays === p.id && n.date >= debut; })
+      .sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+    $("mp-nouv-titre-texte").textContent = agence() ? "Nouveautés : " + p.nom : "Nouveautés de votre pays";
+    var ul = vider($("mp-nouv-liste"));
+    liste.forEach(function (n) { var li = el("li"); li.appendChild(el("b", "", dateFr(n.date) + " : ")); li.appendChild(document.createTextNode(n.texte)); ul.appendChild(li); });
+    ul.hidden = !liste.length;
+    $("mp-nouv-note").textContent = liste.length ? "Votre liste ci-dessous est déjà à jour."
+      : p.nom + " : aucun changement des pages officielles depuis " + (debut ? "votre achat (" + dateFr(debut) + ")" : "votre achat")
+        + ". Si une page change, ce Pass est mis à jour et vous êtes prévenu par e-mail.";
+    var recent = liste.length && (Date.now() - Date.parse(liste[0].date + "T00:00:00Z")) < 30 * 864e5;
+    var parent = $("mp-ouvert"), avant = recent ? $("mp-agence").nextSibling : $("feuille");
+    if (avant && avant !== s) parent.insertBefore(s, avant);
+    s.className = "carte nouveautes" + (recent ? " recente" : "");
+    s.hidden = false;
+  }
+
   function rendre(pid) {
     var p = pays(pid); paysCourant = p.id;
+    nouveautes(p);
     var ul = vider($("mp-ecrans"));
     p.ecrans.forEach(function (x, i) {
       var li = el("li", "ecran-ligne");

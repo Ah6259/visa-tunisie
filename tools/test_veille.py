@@ -91,6 +91,19 @@ def scenario():
     veille.valider("allemagne", "Frais passés à 95 € (page de l'ambassade).")
     f = fiche(t, "allemagne")
     ok(f["etat"] == "a_jour" and f["verifie_le"] == "2026-12-18", "--valider : fiche pas remise à jour")
+    # VISA.ALERTE : la ligne validée porte alerte + id + ref unique (Mon Pass et e-mail aux titulaires) ; --sans-alerte / fiche légère / sans texte = rien
+    j = json.loads((t / "donnees" / "journal.json").read_text(encoding="utf-8"))
+    ok(j[-1].get("alerte") is True and j[-1].get("id") == "allemagne" and j[-1].get("ref") == "allemagne-2026-12-18-1"
+       and j[-1]["texte"] == "Frais passés à 95 € (page de l'ambassade).", "--valider : ligne « alerte » (id, ref) pour Mon Pass et l'e-mail : " + str(j[-1]))
+    veille.valider("allemagne", "Rendez-vous : nouveau lien.")
+    j = json.loads((t / "donnees" / "journal.json").read_text(encoding="utf-8"))
+    ok(j[-1].get("ref") == "allemagne-2026-12-18-2", "--valider 2 fois le même jour : 2 références différentes (un e-mail chacune)")
+    veille.valider("allemagne", "Mise en page seulement.", alerte=False)
+    veille.valider("allemagne", "")
+    leg = next(f.stem for f in (t / "donnees" / "pays").glob("*.json") if json.loads(f.read_text(encoding="utf-8")).get("fiche") == "legere")
+    veille.valider(leg, "Changement d'un pays sans Pass.")
+    j = json.loads((t / "donnees" / "journal.json").read_text(encoding="utf-8"))
+    ok(not any(x.get("alerte") for x in j[-3:]), "--sans-alerte, texte vide ou pays sans Pass : aucune alerte")
     veille._robots.clear(); veille.os.environ["VEILLE_AUJOURDHUI"] = "2026-12-19"
     l = veille.passage(monde(pages), 0, rien)
     ok("ok veille-visa-allemagne" in l, "après validation, la nouvelle page doit être « ok »")
@@ -156,11 +169,44 @@ def cours_dt():
     shutil.rmtree(t, ignore_errors=True)
 
 
+# Domaines permis dans le dépôt PUBLIC (exemples, robots, adresses de Clicvia) : toute autre adresse e-mail = adresse d'un client fuitée
+PERMIS_EMAIL = ("exemple.tn", "example.com", "x.tn", "users.noreply.github.com", "clicvia.com", "resend.dev", "konnect.network")
+
+
+def adresses_privees(racine):
+    """Adresses e-mail trouvées dans les fichiers du site (hors node_modules / .git) dont le domaine n'est pas permis."""
+    import re
+    trouve = []
+    for f in racine.rglob("*"):
+        if not f.is_file() or f.name == "test_veille.py" or any(x in f.parts for x in ("node_modules", ".git", "__pycache__")) or f.suffix in (".png", ".jpg", ".webp", ".ico", ".woff2", ".mp4", ".svg"):
+            continue
+        try:
+            t = f.read_text(encoding="utf-8", errors="ignore")
+        except OSError:
+            continue
+        for m in re.findall(r"[A-Za-z0-9._%+-]+@([A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,})", t):
+            if not any(m == d or m.endswith("." + d) for d in PERMIS_EMAIL):
+                trouve.append(f"{f.relative_to(racine)} ({m})")
+    return trouve
+
+
+def aucune_adresse_client():
+    """VISA.ALERTE : les e-mails des clients restent dans le dépôt PRIVÉ visa-pass et le service e-mail ; jamais ici (journal compris)."""
+    pb = adresses_privees(ICI.parent)
+    ok(not pb, "adresse e-mail privée dans le dépôt PUBLIC : " + ", ".join(pb[:5]))
+    t = pathlib.Path(tempfile.mkdtemp())       # sabotage : une adresse de client glissée dans le journal doit être vue
+    (t / "donnees").mkdir()
+    (t / "donnees" / "journal.json").write_text('[{"texte": "prévenu sami.client@gmail.com"}]', encoding="utf-8")
+    ok(adresses_privees(t) == ["donnees/journal.json (gmail.com)".replace("/", __import__("os").sep)], "sabotage : adresse d'un client dans le journal NON vue")
+    shutil.rmtree(t, ignore_errors=True)
+
+
 ORIG = {k: getattr(veille, k) for k in ("interdit", "permis", "texte_utile")}
 sauve_D = (veille.D, veille.ETAT, veille.SORTIE)
 scenario()
 fiches_sans_site_interdit()
 cours_dt()
+aucune_adresse_client()
 avant = list(erreurs)
 # ---- sabotages : chacun doit faire échouer au moins un contrôle ----
 SABOTAGES = {

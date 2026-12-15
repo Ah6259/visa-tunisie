@@ -795,7 +795,10 @@ def contenu_pass():
     """assets/pass-contenu.json : le guide de chaque pays pour le Pass (même source que les pages gratuites : donnees/pays/*.json).
     Le NOM, le pays, la situation et la formule viennent du fichier d'accès chiffré (pass/acces.json) : sans code payé, pas de feuille à un nom."""
     out = {"maj": MAJ, "impressions": {SITE["pass"][k]["formule"]: SITE["pass"][k]["impressions"] for k in ("visa", "agence")},
-           "situations": SITE["situations"], "pays": []}
+           "situations": SITE["situations"], "pays": [],
+           # VISA.ALERTE (15/12/2026) : changements VALIDÉS (veille.py --valider) des pays du Pass -> encart « Nouveautés de votre pays » de Mon Pass
+           "nouveautes": [{"date": j["date"], "pays": j["id"], "texte": j["texte"]} for j in sorted(JOURNAL, key=lambda j: j["date"], reverse=True)
+                          if j.get("alerte") and j.get("id") in {p["id"] for p in PAYS}]}
     for p in PAYS:
         frais = []
         for f in p["frais"]:
@@ -848,6 +851,11 @@ def page_mon_pass():
         <div class="champ"><label for="mp-client">Nom et prénom du client</label><input id="mp-client" maxlength="80" autocomplete="off"></div>
         <div class="champ"><label for="mp-pays">Pays</label><select id="mp-pays"></select></div>
       </div>
+    </section>
+    <section class="carte nouveautes" id="mp-nouveautes" hidden aria-labelledby="mp-nouv-titre">
+      <h2 id="mp-nouv-titre">{ico("history", "ic-mini")} <span id="mp-nouv-titre-texte">Nouveautés de votre pays</span></h2>
+      <ul class="puces" id="mp-nouv-liste"></ul>
+      <p class="petit" id="mp-nouv-note"></p>
     </section>
     <section class="carte" aria-labelledby="mp-rdv-titre">
       <h2 id="mp-rdv-titre">1. Le rendez-vous, étape par étape</h2>
@@ -1053,7 +1061,7 @@ def page_a_propos():
   {replie("D'où viennent les informations ?", "<p>Uniquement des pages officielles : ambassades, ministères, prestataires officiels. Chaque information a son lien.</p><p>Une information lue sur la page officielle porte le badge « vérifié ». Sinon : « à confirmer » ou « à vérifier sur le site officiel ».</p>")}
   {replie("Comment c'est tenu à jour", "<p>Un robot relit chaque jour les pages officielles qui l'autorisent (" + e(", ".join(robots)) + "), en respectant leurs règles (robots.txt).</p><p>Une page qui change : la fiche passe « en cours de vérification » et le changement est noté au <a href='/journal/'>journal</a>.</p><p>Jamais lus par un robot : " + e(jamais) + ". Ceux-là sont contrôlés par notre Veille IA, par recherche web.</p>")}
   {replie("Modèles de documents à remplir", "<p>Sous « Documents à préparer » et dans le Pass, des liens mènent aux modèles gratuits de notre site Documents Tunisie (documents.clicvia.com) : attestation de prise en charge, attestation de travail, demande de congé, autorisation de voyage d'un mineur. Le modèle se remplit sur votre téléphone ; rien n'est envoyé. Les clics sur ces liens sont comptés de façon anonyme.</p>")}
-  {replie("Vos données", "<p>Aucun compte. Le contrôle du dossier se fait sur votre téléphone : rien n'est envoyé. Nous ne demandons jamais de numéro de passeport ni d'identifiant.</p><p>Pass : pour limiter le partage (2 appareils au plus), la page Mon Pass envoie seulement une empreinte de votre code et un numéro d'appareil tiré au hasard ; ni nom, ni téléphone, ni e-mail, ni adresse IP gardée.</p><p>Visites comptées sans cookie (GoatCounter).</p>")}
+  {replie("Vos données", "<p>Aucun compte. Le contrôle du dossier se fait sur votre téléphone : rien n'est envoyé. Nous ne demandons jamais de numéro de passeport ni d'identifiant.</p><p>Pass : pour limiter le partage (2 appareils au plus), la page Mon Pass envoie seulement une empreinte de votre code et un numéro d'appareil tiré au hasard ; ni nom, ni téléphone, ni e-mail, ni adresse IP gardée.</p><p>Alerte du Pass : si la page officielle de votre pays change, nous vous écrivons une fois à l'e-mail donné à l'achat (service d'envoi Resend), avec un lien « Ne plus recevoir ces e-mails ». Votre adresse n'est jamais publiée.</p><p>Visites comptées sans cookie (GoatCounter).</p>")}
   {replie("Ce que nous ne ferons jamais", "<ul class='puces'><li>Réserver un rendez-vous à votre place, ou surveiller les créneaux par robot.</li><li>Vendre un rendez-vous ou promettre un visa.</li><li>Imiter un site officiel (ni drapeau, ni emblème).</li></ul>", 3)}
 </main>
 """

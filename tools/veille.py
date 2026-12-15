@@ -14,9 +14,15 @@ Pour chaque page : empreinte (SHA-256) du TEXTE UTILE (sans scripts, styles, men
   - page illisible (réseau, 403, robots.txt) -> compteur d'échecs ; DÉFAUT après 3 jours de suite (§ 51), la date n'avance pas.
 La Veille IA (tâche Claude programmée) lit la page changée, met la fiche à jour, puis : python tools/veille.py --valider <pays> "<ce qui a changé>"
 (nouvelles empreintes acceptées, fiche « à jour », vérifiée aujourd'hui, ligne au journal), puis reconstruit et envoie.
+VISA.ALERTE (15/12/2026) : la ligne du journal écrite par --valider porte « alerte »: true, l'id du pays et une référence unique (« ref ») :
+  - Mon Pass affiche ce changement (« Nouveautés de votre pays ») aux titulaires qui ont acheté avant ;
+  - le robot alerte-pass.yml (dépôt PUBLIC, à l'envoi de journal.json) et la fin de veille.yml préviennent le service e-mail, qui écrit
+    UNE fois à chaque titulaire d'un Pass ACTIF du pays (liste privée, jamais ici).
+  Changement sans intérêt pour le client (mise en page, faute corrigée) : --sans-alerte (ligne au journal, aucun e-mail, rien dans Mon Pass).
 
 Usage : python tools/veille.py                      (passage du jour ; écrit les fiches, le journal, veille-etat.txt, puis reconstruit)
-        python tools/veille.py --valider <pays> "<texte>"
+        python tools/veille.py --valider <pays> "<ce qui a changé>"          (texte court : il part tel quel dans l'e-mail aux clients)
+        python tools/veille.py --valider <pays> --sans-alerte "<texte>"
 Variables : VEILLE_AUJOURDHUI=AAAA-MM-JJ (tests), PAUSE_RELECTURE (défaut 180 s).
 """
 import datetime as dt
@@ -175,7 +181,7 @@ def passage(lire=None, pause_relecture=None, dormir=time.sleep):
     return lignes
 
 
-def valider(pays_id, texte):
+def valider(pays_id, texte, alerte=True):
     jour = aujourdhui()
     f = D / "pays" / f"{pays_id}.json"
     p = json.loads(f.read_text(encoding="utf-8"))
@@ -187,7 +193,11 @@ def valider(pays_id, texte):
     p["etat"] = "a_jour"; p["verifie_le"] = jour
     ecrire_json(f, p); ecrire_json(ETAT, etat)
     journal = lire_json(D / "journal.json", [])
-    journal.append({"date": jour, "pays": p["nom"], "texte": texte or "Fiche vérifiée par la Veille IA."})
+    ligne = {"date": jour, "pays": p["nom"], "texte": texte or "Fiche vérifiée par la Veille IA."}
+    if alerte and texte and p.get("fiche") != "legere":          # VISA.ALERTE : seulement les pays du Pass, seulement un vrai changement décrit
+        n = 1 + sum(1 for j in journal if j.get("id") == pays_id and j.get("date") == jour and j.get("ref"))
+        ligne.update(id=pays_id, alerte=True, ref=f"{pays_id}-{jour}-{n}")
+    journal.append(ligne)
     ecrire_json(D / "journal.json", journal)
 
 
@@ -201,7 +211,8 @@ def reconstruire():
 
 if __name__ == "__main__":
     if len(sys.argv) >= 3 and sys.argv[1] == "--valider":
-        valider(sys.argv[2], " ".join(sys.argv[3:]))
+        reste = sys.argv[3:]
+        valider(sys.argv[2], " ".join(x for x in reste if x != "--sans-alerte"), alerte="--sans-alerte" not in reste)
     else:
         for l in passage():
             print(l)

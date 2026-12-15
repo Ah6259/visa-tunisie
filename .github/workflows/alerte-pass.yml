@@ -1,0 +1,32 @@
+# VISA.ALERTE (15/12/2026, « oui garde chaque jour et construis l'alerte », Ahmed) : quand un changement VALIDÉ arrive dans donnees/journal.json
+# (python tools/veille.py --valider <pays> "<ce qui a changé>"), demande au service e-mail (Worker Cloudflare gratuit api-email.clicvia.com)
+# d'écrire aux titulaires d'un Pass ACTIF du pays. Dépôt PUBLIC = minutes gratuites (0 minute privée). AUCUNE donnée de client ici :
+# le service lit ce journal public et sa liste privée (envoyée par le robot privé visa-pass) ; une seule fois par changement et par client.
+# Filet : la fin du robot veille.yml refait la même demande chaque jour.
+name: Alerte du Pass (page officielle changee)
+on:
+  push:
+    branches: [main]
+    paths: ["donnees/journal.json"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: alerte-pass
+  cancel-in-progress: false
+jobs:
+  alerte:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Prevenir le service e-mail (il lit le journal public et sa liste privee)
+        run: |
+          sleep 20
+          for i in 1 2 3; do
+            r=$(curl -sS -m 60 -X POST -H "Content-Type: application/json" -d '{}' -w ' HTTP%{http_code}' https://api-email.clicvia.com/visa-nouveautes || true)
+            echo "$r"
+            case "$r" in *" HTTP200") exit 0;; esac
+            sleep 70
+          done
+          echo "::error::service e-mail injoignable : alerte non envoyee (la fin du robot veille la redemande demain)"
+          exit 1

@@ -343,3 +343,6 @@ html[dir="rtl"] .aide-une{right:auto;left:-7px}
 .carte-monde .point{stroke-width:1.5}
 .zoom{display:flex;gap:8px;justify-content:flex-end;margin:0 0 8px}
 .zoom .btn{min-width:44px;min-height:44px;padding:6px 12px;font-size:20px;line-height:1}
+/* VISA.ALERTE (15/12/2026) : encart « Nouveautés de votre pays » de Mon Pass ; liseré or quand un changement a moins de 30 jours */
+.nouveautes.recente{border-left:5px solid var(--or)}
+.nouveautes ul.puces li{margin:0 0 6px}

@@ -256,7 +256,7 @@ async function scripts() {
   const VECTEUR = { code: "VISA-ABC234", id: "bb9430430617e14d8767b5e9163559c4",   // même vecteur que tools/test_pass.py du dépôt privé visa-pass
     c: "AAAAAAAAAAAAAAAAvTreZWVpLJwZwYUB7rrkAypKNcaUvTnst9LznJaUt9b++gM3ggOzSy64dsqKDaXkh1x1wXxjttrfy8Gj0FQ7fegy1hnJXIh6QRstT0BknypISmQFIHuDuYCltHRudPyIIem0vcyTnjRnLHjD/jkcfzaa5VGp1SN7uiGFYcYIhqQD6vZPes8bduAtzA2ti8sfTijZL2XSDpZmfhTMfHwpwruG25mh0dd/wWJq2g==" };
   const ACCES = { v: 1, codes: { [VECTEUR.id]: { fin: "2099-06-14", c: VECTEUR.c } } };
-  const ouvrirPass = async (chemin, fichiers, { stockage = {}, acces = ACCES, formspree = true, compteur = null } = {}) => {
+  const ouvrirPass = async (chemin, fichiers, { stockage = {}, acces = ACCES, formspree = true, compteur = null, contenu = null, maintenant = null } = {}) => {
     const dom = new JSDOM(lire(chemin), { url: "https://visa.clicvia.com/" + chemin.replace(/index\.html$/, "") + (chemin.startsWith("pass/index") ? "?pays=italie" : ""), runScripts: "outside-only", pretendToBeVisual: true });
     const w = dom.window; w.compte = []; w.envois = []; w.emails = []; w.compteurs = [];
     Object.defineProperty(w, "crypto", { value: globalThis.crypto, configurable: true });
@@ -272,10 +272,11 @@ async function scripts() {
         return { ok: true, json: async () => compteur(b) };
       }
       if (u.startsWith("/pass/acces.json")) return { ok: true, json: async () => acces };
-      if (u.startsWith("/assets/pass-contenu.json")) return { ok: true, json: async () => JSON.parse(lire("assets/pass-contenu.json")) };
+      if (u.startsWith("/assets/pass-contenu.json")) return { ok: true, json: async () => ({ ...JSON.parse(lire("assets/pass-contenu.json")), ...(contenu || {}) }) };
       throw new Error("réseau interdit " + u);
     };
     w.goatcounter = { count: o => w.compte.push(o.path) };
+    if (maintenant) w.Date.now = () => maintenant;
     w.print = () => { w.imprime = (w.imprime || 0) + 1; };
     for (const f of ["assets/page.js", ...fichiers]) w.eval(lire(f));
     w.goatcounter.count = o => w.compte.push(o.path);
@@ -383,6 +384,25 @@ async function scripts() {
   w.document.getElementById("mp-imprimer").click();
   ok(!w.imprime && w.document.querySelector("#mp-controle .schengen").hidden, "24 h : aucune feuille imprimée sans paiement vérifié ; Canada sans règles Schengen");
   ok(w.VisaControle.verifier({ schengen: false, depart: "2027-05-10", retour: "2027-08-30", docs: [], tousDocs: [] }).length === 0, "hors Schengen : pas de règle des 90 jours");
+  // VISA.ALERTE (15/12/2026) : encart « Nouveautés de votre pays » (changements VALIDÉS depuis l'achat du 14/12/2026, pays du Pass seulement)
+  { const NOUV = { nouveautes: [{ date: "2027-01-10", pays: "italie", texte: "Nouveau formulaire de demande" }, { date: "2027-01-12", pays: "canada", texte: "Autre pays" },
+                                { date: "2026-11-02", pays: "italie", texte: "Avant l'achat" }] };
+    const MP = ["assets/pass-acces.js", "assets/controle.js", "assets/mon-pass.js"], S = { "visa-pass": { code: "VISA-ABC234" } };
+    w = await ouvrirPass("pass/mon-pass/index.html", MP, { stockage: S, contenu: NOUV, maintenant: Date.parse("2027-01-20T10:00:00Z") });
+    const N = w.document.getElementById("mp-nouveautes"), tn = t(N);
+    ok(N && !N.hidden && /Nouveautés de votre pays/.test(tn) && tn.includes("10/01/2027 : Nouveau formulaire de demande") && /déjà à jour/.test(tn), "Mon Pass : encart Nouveautés avec le changement validé : " + tn);
+    ok(!tn.includes("Autre pays"), "Mon Pass : changement d'un AUTRE pays jamais montré");
+    ok(!tn.includes("Avant l'achat"), "Mon Pass : changement d'avant l'achat jamais montré");
+    const sections = [...w.document.querySelectorAll("#mp-ouvert > section")].map(x => x.id || x.getAttribute("aria-labelledby"));
+    ok(sections.indexOf("mp-nouveautes") < sections.indexOf("mp-rdv-titre") && N.classList.contains("recente"), "Mon Pass : changement de moins de 30 jours = encart EN HAUT : " + sections.join(","));
+    w = await ouvrirPass("pass/mon-pass/index.html", MP, { stockage: S, contenu: NOUV, maintenant: Date.parse("2027-03-20T10:00:00Z") });
+    const s2 = [...w.document.querySelectorAll("#mp-ouvert > section")].map(x => x.id || x.getAttribute("aria-labelledby"));
+    ok(s2.indexOf("mp-nouveautes") > s2.indexOf("mp-cout-titre") && !w.document.getElementById("mp-nouveautes").classList.contains("recente"), "Mon Pass : changement ancien = encart en bas : " + s2.join(","));
+    w = await ouvrirPass("pass/mon-pass/index.html", MP, { stockage: S, contenu: { nouveautes: [] } });
+    ok(/Italie : aucun changement des pages officielles depuis votre achat \(14\/12\/2026\)/.test(t(w.document.getElementById("mp-nouveautes"))), "Mon Pass : aucun changement = phrase claire");
+    const pc = JSON.parse(lire("assets/pass-contenu.json"));
+    ok(Array.isArray(pc.nouveautes) && pc.nouveautes.every(n => /^\d{4}-\d{2}-\d{2}$/.test(n.date) && pc.pays.some(p => p.id === n.pays) && n.texte), "pass-contenu.json : nouveautes (date, pays du Pass, texte)");
+    ok(/id="mp-nouveautes"/.test(lire("pass/mon-pass/index.html")), "Mon Pass : section mp-nouveautes absente"); }
   // sans rien : formulaire « Ouvrir mon Pass »
   w = await ouvrirPass("pass/mon-pass/index.html", ["assets/pass-acces.js", "assets/controle.js", "assets/mon-pass.js"]);
   ok(w.document.getElementById("mp-ouvert").hidden && !w.document.getElementById("mp-ferme").hidden, "Mon Pass sans code : fermé, champ du code");

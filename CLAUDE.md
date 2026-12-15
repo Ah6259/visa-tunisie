@@ -60,3 +60,12 @@
 - Drapeaux : flag-icons MIT ; fichier > 20 Ko remplacé par une version simple (Mexique, Équateur, Oman, voir LICENCE.txt).
 - Tests : `controlerMonde()` / `scriptsMonde()` dans test_site.mjs (badge = régime, ≈ DT + date du cours, aucun prix `verifier`, filtres,
   carte -> bonne fiche, poids de l'accueil ≤ 300 Ko) ; `cours_dt()` dans test_veille.py.
+
+## Alerte « page officielle changée » du Pass (15/12/2026, VISA.ALERTE partie 1 — EN SERVICE)
+- Valider un changement : `python tools/veille.py --valider <pays> "<ce qui a changé>"` (texte COURT : il part tel quel dans l'e-mail aux clients) ;
+  changement sans intérêt pour le client : `--sans-alerte`. La ligne du journal porte `alerte`, `id`, `ref` (pays du Pass seulement).
+- Mon Pass : encart « Nouveautés de votre pays » (`pass-contenu.json` -> `nouveautes`, changements depuis l'achat ; en haut si < 30 jours).
+- E-mail : robot `alerte-pass.yml` (à l'envoi de `donnees/journal.json`) + fin de `veille.yml` -> `POST https://api-email.clicvia.com/visa-nouveautes`
+  (Worker de projets-ahmed `outils communs/email-clients/`, voir son LISEZMOI) ; liste privée des titulaires envoyée par le robot visa-pass (jeton GitHub OIDC).
+  Une fois par changement et par client ; jamais d'adresse e-mail dans ce dépôt (test `aucune_adresse_client()` de test_veille.py).
+- Essai sans vrai client : `curl -X POST https://api-email.clicvia.com/visa-essai -d '{"ahmed":true}'` (faux clients vers delivered@resend.dev).

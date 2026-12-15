@@ -29,7 +29,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Visa TN">
 <meta name="theme-color" content="#0B2A5B">
-<link rel="stylesheet" href="/assets/style.css?v=2dc15be072">
+<link rel="stylesheet" href="/assets/style.css?v=749e898e7d">
 <script src="/assets/page.js?v=27055d9c79"></script>
 </head>
 <body>
@@ -70,6 +70,11 @@
         <div class="champ"><label for="mp-client">Nom et prénom du client</label><input id="mp-client" maxlength="80" autocomplete="off"></div>
         <div class="champ"><label for="mp-pays">Pays</label><select id="mp-pays"></select></div>
       </div>
+    </section>
+    <section class="carte nouveautes" id="mp-nouveautes" hidden aria-labelledby="mp-nouv-titre">
+      <h2 id="mp-nouv-titre"><svg class="ic-mini" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 8l0 4l2 2" /><path d="M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5" /></svg> <span id="mp-nouv-titre-texte">Nouveautés de votre pays</span></h2>
+      <ul class="puces" id="mp-nouv-liste"></ul>
+      <p class="petit" id="mp-nouv-note"></p>
     </section>
     <section class="carte" aria-labelledby="mp-rdv-titre">
       <h2 id="mp-rdv-titre">1. Le rendez-vous, étape par étape</h2>
@@ -117,7 +122,7 @@
 </main>
 <script src="/assets/pass-acces.js?v=7f54b08af5" defer></script>
 <script src="/assets/controle.js?v=92f18c7b10" defer></script>
-<script src="/assets/mon-pass.js?v=66cd43e092" defer></script>
+<script src="/assets/mon-pass.js?v=225418dc5b" defer></script>
 <footer id="pied">
   <div class="wrap">
     <div class="pied-logo"><img src="/assets/logo.svg" alt="" width="24" height="24"> Visa Tunisie</div>
