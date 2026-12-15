@@ -1,0 +1,45 @@
+{
+ "id": "liban",
+ "nom": "Liban",
+ "fiche": "legere",
+ "ordre": 134,
+ "chemin": "visa-liban/",
+ "continent": "moyen-orient",
+ "iso2": "lb",
+ "iso_num": "422",
+ "regime": "arrivee",
+ "duree": "1 mois, prolongeable jusqu'à 3 mois",
+ "regime_statut": "sur",
+ "regime_source": "https://www.general-security.gov.lb/en/posts/38",
+ "demarche": "Visa accordé à l'arrivée, sans démarche avant, si les conditions sont remplies.",
+ "frais": [
+  {
+   "quoi": "Visa à l'arrivée",
+   "montant": null,
+   "monnaie": "USD",
+   "statut": "verifier",
+   "source": "https://www.general-security.gov.lb/en/posts/38",
+   "note": ""
+  }
+ ],
+ "documents": [
+  "Billet aller-retour",
+  "Réservation d'hôtel ou adresse et téléphone sur place",
+  "2 000 USD en espèces ou chèque certifié"
+ ],
+ "note": "",
+ "liens": [
+  {
+   "quoi": "Sûreté générale du Liban : visas par pays",
+   "url": "https://www.general-security.gov.lb/en/posts/38"
+  }
+ ],
+ "veille": [
+  {
+   "url": "https://www.general-security.gov.lb/en/posts/38",
+   "robot": true
+  }
+ ],
+ "verifie_le": "2026-12-15",
+ "etat": "a_jour"
+}

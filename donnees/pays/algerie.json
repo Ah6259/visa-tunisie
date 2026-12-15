@@ -1,0 +1,35 @@
+{
+ "id": "algerie",
+ "nom": "Algérie",
+ "fiche": "legere",
+ "ordre": 115,
+ "chemin": "visa-algerie/",
+ "continent": "afrique",
+ "iso2": "dz",
+ "iso_num": "012",
+ "regime": "sans_visa",
+ "duree": "90 jours",
+ "regime_statut": "confirmer",
+ "regime_source": "https://en.wikipedia.org/wiki/Visa_requirements_for_Tunisian_citizens",
+ "demarche": "Aucun visa : passeport à présenter à la frontière.",
+ "frais": [],
+ "documents": [
+  "Passeport valable 6 mois après l'entrée"
+ ],
+ "note": "",
+ "liens": [
+  {
+   "quoi": "Ministère algérien des Affaires étrangères",
+   "url": "https://www.mfa.gov.dz/"
+  }
+ ],
+ "veille": [
+  {
+   "url": "https://www.mfa.gov.dz/",
+   "robot": false,
+   "raison": "contrôlée par la Veille IA"
+  }
+ ],
+ "verifie_le": "2026-12-15",
+ "etat": "a_jour"
+}

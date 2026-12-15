@@ -1,0 +1,34 @@
+{
+ "id": "turquie",
+ "nom": "Turquie",
+ "fiche": "legere",
+ "ordre": 129,
+ "chemin": "visa-turquie/",
+ "continent": "moyen-orient",
+ "iso2": "tr",
+ "iso_num": "792",
+ "regime": "sans_visa",
+ "duree": "90 jours",
+ "regime_statut": "sur",
+ "regime_source": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa",
+ "demarche": "Aucun visa : passeport ordinaire tunisien dispensé jusqu'à 90 jours.",
+ "frais": [],
+ "documents": [
+  "Passeport valable au moins 60 jours après la fin du séjour"
+ ],
+ "note": "Règle des 90 jours sur 180 jours à confirmer ; passeport valable au moins 60 jours après la fin du séjour.",
+ "liens": [
+  {
+   "quoi": "Ministère turc des Affaires étrangères : informations visa",
+   "url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa"
+  }
+ ],
+ "veille": [
+  {
+   "url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa",
+   "robot": true
+  }
+ ],
+ "verifie_le": "2026-12-15",
+ "etat": "a_jour"
+}

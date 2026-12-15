@@ -1,0 +1,50 @@
+{
+ "id": "oman",
+ "nom": "Oman",
+ "fiche": "legere",
+ "ordre": 135,
+ "chemin": "visa-oman/",
+ "continent": "moyen-orient",
+ "iso2": "om",
+ "iso_num": "512",
+ "regime": "evisa",
+ "duree": "selon le visa",
+ "regime_statut": "sur",
+ "regime_source": "https://www.fm.gov.om/en/entry-visa/",
+ "demarche": "Visa électronique sur evisa.rop.gov.om ; sans visa 14 jours SEULEMENT avec un visa ou une résidence valable des États-Unis, du Canada, du Royaume-Uni, de Schengen, d'Australie ou du Japon.",
+ "frais": [
+  {
+   "quoi": "Visa touristique électronique",
+   "montant": null,
+   "monnaie": "OMR",
+   "statut": "verifier",
+   "source": "https://evisa.rop.gov.om/",
+   "note": ""
+  }
+ ],
+ "documents": [
+  "Passeport valable 6 mois",
+  "Billet retour",
+  "Réservation d'hôtel confirmée",
+  "Assurance santé"
+ ],
+ "note": "",
+ "liens": [
+  {
+   "quoi": "Ministère omanais des Affaires étrangères : visas d'entrée",
+   "url": "https://www.fm.gov.om/en/entry-visa/"
+  },
+  {
+   "quoi": "Portail e-visa de la police royale d'Oman",
+   "url": "https://evisa.rop.gov.om/"
+  }
+ ],
+ "veille": [
+  {
+   "url": "https://www.fm.gov.om/en/entry-visa/",
+   "robot": true
+  }
+ ],
+ "verifie_le": "2026-12-15",
+ "etat": "a_jour"
+}

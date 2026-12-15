@@ -1,0 +1,44 @@
+{
+ "id": "chine",
+ "nom": "Chine",
+ "fiche": "legere",
+ "ordre": 139,
+ "chemin": "visa-chine/",
+ "continent": "asie",
+ "iso2": "cn",
+ "iso_num": "156",
+ "regime": "avant",
+ "duree": "selon le visa",
+ "regime_statut": "confirmer",
+ "regime_source": "https://managers.tn/2026/12/07/la-tunisie-ne-figure-pas-parmi-les-49-pays-beneficiant-de-lexemption-de-visa-prolongee-par-la-chine/",
+ "demarche": "Visa à demander à l'ambassade de Chine à Tunis (ou au centre agréé) avant le départ.",
+ "frais": [
+  {
+   "quoi": "Visa touristique",
+   "montant": null,
+   "monnaie": "CNY",
+   "statut": "verifier",
+   "source": "http://tn.china-embassy.gov.cn/",
+   "note": ""
+  }
+ ],
+ "documents": [],
+ "note": "La Tunisie n'est pas dans la liste des pays dispensés de visa par la Chine.",
+ "liens": [
+  {
+   "quoi": "Ambassade de Chine en Tunisie",
+   "url": "http://tn.china-embassy.gov.cn/"
+  }
+ ],
+ "veille": [
+  {
+   "url": "http://tn.china-embassy.gov.cn/",
+   "robot": false,
+   "raison": "contrôlée par la Veille IA"
+  }
+ ],
+ "centre": "l'ambassade de Chine à Tunis",
+ "centre_statut": "confirmer",
+ "verifie_le": "2026-12-15",
+ "etat": "a_jour"
+}

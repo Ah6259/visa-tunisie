@@ -1,0 +1,44 @@
+{
+ "id": "argentine",
+ "nom": "Argentine",
+ "fiche": "legere",
+ "ordre": 154,
+ "chemin": "visa-argentine/",
+ "continent": "amerique-sud",
+ "iso2": "ar",
+ "iso_num": "032",
+ "regime": "avant",
+ "duree": "90 jours au plus",
+ "regime_statut": "confirmer",
+ "regime_source": "https://en.wikipedia.org/wiki/Visa_requirements_for_Tunisian_citizens",
+ "demarche": "Visa de tourisme à demander au consulat d'Argentine avant le départ.",
+ "frais": [
+  {
+   "quoi": "Visa de tourisme",
+   "montant": null,
+   "monnaie": "USD",
+   "statut": "verifier",
+   "source": "https://cmexi.cancilleria.gob.ar/es/visa-de-turismo-tourist-visa",
+   "note": ""
+  }
+ ],
+ "documents": [],
+ "note": "",
+ "liens": [
+  {
+   "quoi": "Ministère argentin des Affaires étrangères : visa de tourisme",
+   "url": "https://cmexi.cancilleria.gob.ar/es/visa-de-turismo-tourist-visa"
+  }
+ ],
+ "veille": [
+  {
+   "url": "https://cmexi.cancilleria.gob.ar/es/visa-de-turismo-tourist-visa",
+   "robot": false,
+   "raison": "contrôlée par la Veille IA"
+  }
+ ],
+ "centre": "un consulat d'Argentine",
+ "centre_statut": "confirmer",
+ "verifie_le": "2026-12-15",
+ "etat": "a_jour"
+}

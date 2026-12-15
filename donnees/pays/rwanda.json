@@ -1,0 +1,45 @@
+{
+ "id": "rwanda",
+ "nom": "Rwanda",
+ "fiche": "legere",
+ "ordre": 122,
+ "chemin": "visa-rwanda/",
+ "continent": "afrique",
+ "iso2": "rw",
+ "iso_num": "646",
+ "regime": "arrivee",
+ "duree": "30 jours",
+ "regime_statut": "sur",
+ "regime_source": "https://www.migration.gov.rw/visa-on-arrival",
+ "demarche": "Visa remis à l'arrivée (ou demandé en ligne avant le départ sur Irembo).",
+ "frais": [
+  {
+   "quoi": "Visa à l'arrivée 30 jours, pays de l'Union africaine",
+   "montant": 0,
+   "monnaie": "USD",
+   "statut": "confirmer",
+   "source": "https://www.migration.gov.rw/visa-on-arrival",
+   "note": "Gratuit pour les pays de l'Union africaine, de la Francophonie et du Commonwealth ; la page ne nomme pas la Tunisie"
+  }
+ ],
+ "documents": [
+  "Passeport valable 6 mois",
+  "Billet retour",
+  "Réservation d'hébergement"
+ ],
+ "note": "",
+ "liens": [
+  {
+   "quoi": "Direction de l'immigration du Rwanda : visa à l'arrivée",
+   "url": "https://www.migration.gov.rw/visa-on-arrival"
+  }
+ ],
+ "veille": [
+  {
+   "url": "https://www.migration.gov.rw/visa-on-arrival",
+   "robot": true
+  }
+ ],
+ "verifie_le": "2026-12-15",
+ "etat": "a_jour"
+}

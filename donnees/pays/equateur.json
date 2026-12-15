@@ -1,0 +1,33 @@
+{
+ "id": "equateur",
+ "nom": "Équateur",
+ "fiche": "legere",
+ "ordre": 155,
+ "chemin": "visa-equateur/",
+ "continent": "amerique-sud",
+ "iso2": "ec",
+ "iso_num": "218",
+ "regime": "sans_visa",
+ "duree": "90 jours",
+ "regime_statut": "confirmer",
+ "regime_source": "https://en.wikipedia.org/wiki/Visa_requirements_for_Tunisian_citizens",
+ "demarche": "Aucun visa : billet retour exigé.",
+ "frais": [],
+ "documents": [],
+ "note": "Galápagos : carte de transit payante en plus.",
+ "liens": [
+  {
+   "quoi": "Ministère équatorien des Affaires étrangères",
+   "url": "https://www.gob.ec/mremh/tramites/concesion-visa-visitante-temporal-turista-90-dias"
+  }
+ ],
+ "veille": [
+  {
+   "url": "https://www.gob.ec/mremh/tramites/concesion-visa-visitante-temporal-turista-90-dias",
+   "robot": false,
+   "raison": "contrôlée par la Veille IA"
+  }
+ ],
+ "verifie_le": "2026-12-15",
+ "etat": "a_jour"
+}

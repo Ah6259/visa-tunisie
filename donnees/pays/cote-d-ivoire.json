@@ -1,0 +1,36 @@
+{
+ "id": "cote-d-ivoire",
+ "nom": "Côte d'Ivoire",
+ "fiche": "legere",
+ "ordre": 118,
+ "chemin": "visa-cote-d-ivoire/",
+ "continent": "afrique",
+ "iso2": "ci",
+ "iso_num": "384",
+ "regime": "sans_visa",
+ "duree": "90 jours",
+ "regime_statut": "confirmer",
+ "regime_source": "https://en.wikipedia.org/wiki/Visa_requirements_for_Tunisian_citizens",
+ "demarche": "Aucun visa si l'exemption est toujours valable : confirmez auprès de l'ambassade.",
+ "frais": [],
+ "documents": [
+  "Passeport valable",
+  "Carnet de vaccination fièvre jaune"
+ ],
+ "note": "En 2023, la Côte d'Ivoire a annoncé vouloir rétablir le visa pour les Tunisiens ; les sources récentes disent sans visa. Carnet de fièvre jaune exigé.",
+ "liens": [
+  {
+   "quoi": "Portail officiel e-visa de Côte d'Ivoire",
+   "url": "https://snedai.com/"
+  }
+ ],
+ "veille": [
+  {
+   "url": "https://snedai.com/",
+   "robot": false,
+   "raison": "contrôlée par la Veille IA"
+  }
+ ],
+ "verifie_le": "2026-12-15",
+ "etat": "a_jour"
+}

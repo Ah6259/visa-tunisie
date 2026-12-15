@@ -1,0 +1,49 @@
+{
+ "id": "vietnam",
+ "nom": "Vietnam",
+ "fiche": "legere",
+ "ordre": 147,
+ "chemin": "visa-vietnam/",
+ "continent": "asie",
+ "iso2": "vn",
+ "iso_num": "704",
+ "regime": "evisa",
+ "duree": "jusqu'à 90 jours",
+ "regime_statut": "sur",
+ "regime_source": "https://en.baochinhphu.vn/understanding-viet-nams-e-visa-111250218154519057.htm",
+ "demarche": "Visa électronique à faire en ligne sur le portail officiel avant le départ.",
+ "frais": [
+  {
+   "quoi": "e-Visa une entrée",
+   "montant": 25,
+   "monnaie": "USD",
+   "statut": "sur",
+   "source": "https://en.baochinhphu.vn/understanding-viet-nams-e-visa-111250218154519057.htm",
+   "note": ""
+  },
+  {
+   "quoi": "e-Visa entrées multiples",
+   "montant": 50,
+   "monnaie": "USD",
+   "statut": "sur",
+   "source": "https://en.baochinhphu.vn/understanding-viet-nams-e-visa-111250218154519057.htm",
+   "note": ""
+  }
+ ],
+ "documents": [],
+ "note": "Seul evisa.gov.vn est officiel.",
+ "liens": [
+  {
+   "quoi": "Portail national e-Visa du Vietnam",
+   "url": "https://evisa.gov.vn/"
+  }
+ ],
+ "veille": [
+  {
+   "url": "https://en.baochinhphu.vn/understanding-viet-nams-e-visa-111250218154519057.htm",
+   "robot": true
+  }
+ ],
+ "verifie_le": "2026-12-15",
+ "etat": "a_jour"
+}

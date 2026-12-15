@@ -1,0 +1,44 @@
+{
+ "id": "mexique",
+ "nom": "Mexique",
+ "fiche": "legere",
+ "ordre": 152,
+ "chemin": "visa-mexique/",
+ "continent": "amerique-nord",
+ "iso2": "mx",
+ "iso_num": "484",
+ "regime": "avant",
+ "duree": "selon le visa",
+ "regime_statut": "confirmer",
+ "regime_source": "https://en.wikipedia.org/wiki/Visa_requirements_for_Tunisian_citizens",
+ "demarche": "Visa à demander à l'ambassade ou au consulat du Mexique avant le départ.",
+ "frais": [
+  {
+   "quoi": "Visa de visiteur",
+   "montant": null,
+   "monnaie": "USD",
+   "statut": "verifier",
+   "source": "https://portales.sre.gob.mx/guiadeviaje/103-ficha-de-paises/435-tunez",
+   "note": ""
+  }
+ ],
+ "documents": [],
+ "note": "",
+ "liens": [
+  {
+   "quoi": "Ministère mexicain des Affaires étrangères : fiche Tunisie",
+   "url": "https://portales.sre.gob.mx/guiadeviaje/103-ficha-de-paises/435-tunez"
+  }
+ ],
+ "veille": [
+  {
+   "url": "https://portales.sre.gob.mx/guiadeviaje/103-ficha-de-paises/435-tunez",
+   "robot": false,
+   "raison": "contrôlée par la Veille IA"
+  }
+ ],
+ "centre": "l'ambassade du Mexique compétente",
+ "centre_statut": "confirmer",
+ "verifie_le": "2026-12-15",
+ "etat": "a_jour"
+}

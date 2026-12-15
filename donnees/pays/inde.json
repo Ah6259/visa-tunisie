@@ -1,0 +1,54 @@
+{
+ "id": "inde",
+ "nom": "Inde",
+ "fiche": "legere",
+ "ordre": 142,
+ "chemin": "visa-inde/",
+ "continent": "asie",
+ "iso2": "in",
+ "iso_num": "356",
+ "regime": "avant",
+ "duree": "selon le visa",
+ "regime_statut": "sur",
+ "regime_source": "https://indianvisaonline.gov.in/evisa/tvoa.html",
+ "demarche": "Visa à demander à l'ambassade d'Inde à Tunis (dossier papier) : la Tunisie n'a pas accès à l'e-Visa indien.",
+ "frais": [
+  {
+   "quoi": "Visa touristique",
+   "montant": 85,
+   "monnaie": "TND",
+   "statut": "confirmer",
+   "source": "https://www.idaraty.tn/fr/procedures/voyage-inde-touristique",
+   "note": "Montant du portail tunisien idaraty.tn (02/01/2026)"
+  }
+ ],
+ "documents": [
+  "Passeport valable 6 mois après le retour, 2 pages vierges",
+  "Formulaire signé",
+  "2 photos récentes",
+  "Réservation d'hébergement",
+  "Billet aller-retour"
+ ],
+ "note": "",
+ "liens": [
+  {
+   "quoi": "Portail officiel e-Visa de l'Inde (liste des pays)",
+   "url": "https://indianvisaonline.gov.in/evisa/tvoa.html"
+  },
+  {
+   "quoi": "Idaraty (portail tunisien) : voyage en Inde",
+   "url": "https://www.idaraty.tn/fr/procedures/voyage-inde-touristique"
+  }
+ ],
+ "veille": [
+  {
+   "url": "https://www.idaraty.tn/fr/procedures/voyage-inde-touristique",
+   "robot": false,
+   "raison": "page lue par JavaScript seulement : contrôlée par la Veille IA"
+  }
+ ],
+ "centre": "l'ambassade d'Inde à Tunis",
+ "centre_statut": "confirmer",
+ "verifie_le": "2026-12-15",
+ "etat": "a_jour"
+}

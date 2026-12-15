@@ -1,0 +1,36 @@
+{
+ "id": "senegal",
+ "nom": "Sénégal",
+ "fiche": "legere",
+ "ordre": 117,
+ "chemin": "visa-senegal/",
+ "continent": "afrique",
+ "iso2": "sn",
+ "iso_num": "686",
+ "regime": "sans_visa",
+ "duree": "90 jours",
+ "regime_statut": "confirmer",
+ "regime_source": "https://en.wikipedia.org/wiki/Visa_requirements_for_Tunisian_citizens",
+ "demarche": "Aucun visa : passeport à présenter à l'arrivée.",
+ "frais": [],
+ "documents": [
+  "Passeport valable",
+  "Carnet de vaccination (fièvre jaune conseillée)"
+ ],
+ "note": "Vaccin contre la fièvre jaune conseillé.",
+ "liens": [
+  {
+   "quoi": "Ministère sénégalais des Affaires étrangères",
+   "url": "https://www.diplomatie.gouv.sn/"
+  }
+ ],
+ "veille": [
+  {
+   "url": "https://www.diplomatie.gouv.sn/",
+   "robot": false,
+   "raison": "contrôlée par la Veille IA"
+  }
+ ],
+ "verifie_le": "2026-12-15",
+ "etat": "a_jour"
+}

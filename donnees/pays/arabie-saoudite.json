@@ -1,0 +1,48 @@
+{
+ "id": "arabie-saoudite",
+ "nom": "Arabie saoudite",
+ "fiche": "legere",
+ "ordre": 131,
+ "chemin": "visa-arabie-saoudite/",
+ "continent": "moyen-orient",
+ "iso2": "sa",
+ "iso_num": "682",
+ "regime": "avant",
+ "duree": "selon le visa",
+ "regime_statut": "confirmer",
+ "regime_source": "https://en.wikipedia.org/wiki/Visa_requirements_for_Tunisian_citizens",
+ "demarche": "Visa à demander avant le départ (ambassade ou plateforme officielle) ; la Tunisie n'est pas dans la liste du visa touristique électronique.",
+ "frais": [
+  {
+   "quoi": "Visa touristique",
+   "montant": null,
+   "monnaie": "SAR",
+   "statut": "verifier",
+   "source": "https://visa.visitsaudi.com/",
+   "note": ""
+  }
+ ],
+ "documents": [],
+ "note": "Omra : par la plateforme officielle Nusuk et une agence agréée. Hajj : seulement par le quota et la procédure officielle tunisienne (ministère des Affaires religieuses).",
+ "liens": [
+  {
+   "quoi": "Visa saoudien (plateforme officielle)",
+   "url": "https://visa.visitsaudi.com/"
+  },
+  {
+   "quoi": "Nusuk : Omra (plateforme officielle)",
+   "url": "https://www.nusuk.sa/"
+  }
+ ],
+ "veille": [
+  {
+   "url": "https://visa.visitsaudi.com/",
+   "robot": false,
+   "raison": "page qui refuse les robots : contrôlée par la Veille IA"
+  }
+ ],
+ "centre": "l'ambassade d'Arabie saoudite à Tunis",
+ "centre_statut": "confirmer",
+ "verifie_le": "2026-12-15",
+ "etat": "a_jour"
+}

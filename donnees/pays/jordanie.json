@@ -1,0 +1,35 @@
+{
+ "id": "jordanie",
+ "nom": "Jordanie",
+ "fiche": "legere",
+ "ordre": 133,
+ "chemin": "visa-jordanie/",
+ "continent": "moyen-orient",
+ "iso2": "jo",
+ "iso_num": "400",
+ "regime": "sans_visa",
+ "duree": "3 mois",
+ "regime_statut": "confirmer",
+ "regime_source": "https://jordantimes.com/news/local/tunisians-exempt-visitor-entry-visas-—-interior-ministry",
+ "demarche": "Aucun visa annoncé pour les Tunisiens (ministère jordanien de l'Intérieur, selon la presse).",
+ "frais": [],
+ "documents": [
+  "Passeport valable"
+ ],
+ "note": "Confirmez auprès de l'ambassade de Jordanie à Tunis.",
+ "liens": [
+  {
+   "quoi": "Ministère jordanien des Affaires étrangères",
+   "url": "https://www.mfa.gov.jo/"
+  }
+ ],
+ "veille": [
+  {
+   "url": "https://www.mfa.gov.jo/",
+   "robot": false,
+   "raison": "contrôlée par la Veille IA"
+  }
+ ],
+ "verifie_le": "2026-12-15",
+ "etat": "a_jour"
+}

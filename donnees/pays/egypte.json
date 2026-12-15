@@ -1,0 +1,49 @@
+{
+ "id": "egypte",
+ "nom": "Égypte",
+ "fiche": "legere",
+ "ordre": 116,
+ "chemin": "visa-egypte/",
+ "continent": "afrique",
+ "iso2": "eg",
+ "iso_num": "818",
+ "regime": "avant",
+ "duree": "selon le visa",
+ "regime_statut": "confirmer",
+ "regime_source": "https://www.visa2egypt.gov.eg/eVisa/FAQ",
+ "demarche": "Visa à demander à l'ambassade ou au consulat d'Égypte en Tunisie avant le départ.",
+ "frais": [
+  {
+   "quoi": "Visa touristique",
+   "montant": null,
+   "monnaie": "USD",
+   "statut": "verifier",
+   "source": "https://www.visa2egypt.gov.eg/eVisa/FAQ",
+   "note": ""
+  }
+ ],
+ "documents": [
+  "Passeport valable 6 mois",
+  "Photo",
+  "Réservation d'hébergement",
+  "Billet retour"
+ ],
+ "note": "La Tunisie n'apparaît pas dans la liste du visa électronique lue sur le portail officiel. Exemption possible pour les voyages en groupe organisés par une agence.",
+ "liens": [
+  {
+   "quoi": "Portail officiel e-Visa Égypte",
+   "url": "https://www.visa2egypt.gov.eg/"
+  }
+ ],
+ "veille": [
+  {
+   "url": "https://www.visa2egypt.gov.eg/eVisa/FAQ",
+   "robot": false,
+   "raison": "contrôlée par la Veille IA"
+  }
+ ],
+ "centre": "l'ambassade d'Égypte à Tunis",
+ "centre_statut": "confirmer",
+ "verifie_le": "2026-12-15",
+ "etat": "a_jour"
+}

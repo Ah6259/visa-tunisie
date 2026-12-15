@@ -1,0 +1,35 @@
+{
+ "id": "iran",
+ "nom": "Iran",
+ "fiche": "legere",
+ "ordre": 138,
+ "chemin": "visa-iran/",
+ "continent": "moyen-orient",
+ "iso2": "ir",
+ "iso_num": "364",
+ "regime": "sans_visa",
+ "duree": "15 jours",
+ "regime_statut": "confirmer",
+ "regime_source": "https://en.wikipedia.org/wiki/Visa_requirements_for_Tunisian_citizens",
+ "demarche": "Aucun visa jusqu'à 15 jours (tourisme, une fois tous les 6 mois) ; au-delà, visa sur evisatraveller.mfa.ir.",
+ "frais": [],
+ "documents": [
+  "Passeport ordinaire valable"
+ ],
+ "note": "Séjour de 15 jours non prolongeable.",
+ "liens": [
+  {
+   "quoi": "Portail e-visa du ministère iranien des Affaires étrangères",
+   "url": "https://evisatraveller.mfa.ir/"
+  }
+ ],
+ "veille": [
+  {
+   "url": "https://evisatraveller.mfa.ir/",
+   "robot": false,
+   "raison": "contrôlée par la Veille IA"
+  }
+ ],
+ "verifie_le": "2026-12-15",
+ "etat": "a_jour"
+}

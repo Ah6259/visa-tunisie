@@ -1,0 +1,42 @@
+{
+ "id": "indonesie",
+ "nom": "Indonésie",
+ "fiche": "legere",
+ "ordre": 144,
+ "chemin": "visa-indonesie/",
+ "continent": "asie",
+ "iso2": "id",
+ "iso_num": "360",
+ "regime": "arrivee",
+ "duree": "30 jours",
+ "regime_statut": "confirmer",
+ "regime_source": "https://en.wikipedia.org/wiki/Visa_requirements_for_Tunisian_citizens",
+ "demarche": "Visa à l'arrivée, ou e-VOA en ligne avant le départ.",
+ "frais": [
+  {
+   "quoi": "Visa à l'arrivée / e-VOA 30 jours",
+   "montant": 500000,
+   "monnaie": "IDR",
+   "statut": "confirmer",
+   "source": "https://evisa.imigrasi.go.id/",
+   "note": "Prolongeable une fois 30 jours ; taxe touristique de Bali en plus"
+  }
+ ],
+ "documents": [],
+ "note": "",
+ "liens": [
+  {
+   "quoi": "Portail officiel e-Visa / e-VOA d'Indonésie",
+   "url": "https://evisa.imigrasi.go.id/"
+  }
+ ],
+ "veille": [
+  {
+   "url": "https://evisa.imigrasi.go.id/",
+   "robot": false,
+   "raison": "contrôlée par la Veille IA"
+  }
+ ],
+ "verifie_le": "2026-12-15",
+ "etat": "a_jour"
+}

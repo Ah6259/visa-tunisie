@@ -1,0 +1,61 @@
+{
+ "id": "russie",
+ "nom": "Russie",
+ "fiche": "legere",
+ "ordre": 113,
+ "chemin": "visa-russie/",
+ "continent": "europe-hors-schengen",
+ "iso2": "ru",
+ "iso_num": "643",
+ "regime": "avant",
+ "duree": "selon le visa",
+ "regime_statut": "confirmer",
+ "regime_source": "https://www.idaraty.tn/fr/procedures/voyage-russie-touristique",
+ "centre": "l'ambassade de Russie à Tunis",
+ "centre_statut": "confirmer",
+ "demarche": "Invitation touristique d'une agence agréée, puis demande à l'ambassade de Russie à Tunis.",
+ "frais": [
+  {
+   "quoi": "Visa standard (environ 7 jours)",
+   "montant": 53,
+   "monnaie": "TND",
+   "statut": "confirmer",
+   "source": "https://www.idaraty.tn/fr/procedures/voyage-russie-touristique",
+   "note": "Montant du portail tunisien idaraty.tn"
+  },
+  {
+   "quoi": "Visa urgent (1 à 3 jours)",
+   "montant": 117,
+   "monnaie": "TND",
+   "statut": "confirmer",
+   "source": "https://www.idaraty.tn/fr/procedures/voyage-russie-touristique",
+   "note": ""
+  }
+ ],
+ "documents": [
+  "Passeport valable 6 mois après le visa",
+  "1 photo 30 x 40 mm",
+  "Formulaire signé",
+  "Invitation touristique d'une agence agréée"
+ ],
+ "note": "La Tunisie n'a pas accès au visa électronique russe (portail idaraty.tn).",
+ "liens": [
+  {
+   "quoi": "Portail consulaire russe (formulaire)",
+   "url": "https://visa.kdmid.ru/"
+  },
+  {
+   "quoi": "Idaraty (portail tunisien) : voyage en Russie",
+   "url": "https://www.idaraty.tn/fr/procedures/voyage-russie-touristique"
+  }
+ ],
+ "veille": [
+  {
+   "url": "https://www.idaraty.tn/fr/procedures/voyage-russie-touristique",
+   "robot": false,
+   "raison": "page lue par JavaScript seulement : contrôlée par la Veille IA"
+  }
+ ],
+ "verifie_le": "2026-12-15",
+ "etat": "a_jour"
+}

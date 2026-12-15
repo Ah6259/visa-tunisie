@@ -1,0 +1,42 @@
+{
+ "id": "thailande",
+ "nom": "Thaïlande",
+ "fiche": "legere",
+ "ordre": 145,
+ "chemin": "visa-thailande/",
+ "continent": "asie",
+ "iso2": "th",
+ "iso_num": "764",
+ "regime": "evisa",
+ "duree": "selon le visa",
+ "regime_statut": "confirmer",
+ "regime_source": "https://businessnews.com.tn/2026/09/04/la-thailande-a-t-elle-supprime-le-visa-a-larrivee-pour-les-tunisiens/1405279/",
+ "demarche": "Visa électronique (e-Visa) à demander en ligne avant le départ.",
+ "frais": [
+  {
+   "quoi": "e-Visa touristique",
+   "montant": null,
+   "monnaie": "THB",
+   "statut": "verifier",
+   "source": "https://www.thaievisa.go.th/",
+   "note": ""
+  }
+ ],
+ "documents": [],
+ "note": "Le visa à l'arrivée a été supprimé pour les Tunisiens le 15/09/2026 (selon la presse).",
+ "liens": [
+  {
+   "quoi": "Portail officiel e-Visa de Thaïlande",
+   "url": "https://www.thaievisa.go.th/"
+  }
+ ],
+ "veille": [
+  {
+   "url": "https://www.thaievisa.go.th/",
+   "robot": false,
+   "raison": "contrôlée par la Veille IA"
+  }
+ ],
+ "verifie_le": "2026-12-15",
+ "etat": "a_jour"
+}

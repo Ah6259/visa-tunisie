@@ -1,0 +1,46 @@
+{
+ "id": "ghana",
+ "nom": "Ghana",
+ "fiche": "legere",
+ "ordre": 125,
+ "chemin": "visa-ghana/",
+ "continent": "afrique",
+ "iso2": "gh",
+ "iso_num": "288",
+ "regime": "evisa",
+ "duree": "jusqu'à 60 jours (fixé à la frontière)",
+ "regime_statut": "confirmer",
+ "regime_source": "https://evisa.immigration.gov.gh/",
+ "demarche": "Autorisation électronique (ETA) à demander en ligne avant le départ.",
+ "frais": [
+  {
+   "quoi": "ETA pour les pays de l'Union africaine",
+   "montant": 0,
+   "monnaie": "USD",
+   "statut": "confirmer",
+   "source": "https://evisa.immigration.gov.gh/",
+   "note": "Gratuite selon la presse ; en place depuis le 25/05/2026"
+  }
+ ],
+ "documents": [
+  "Passeport valable",
+  "Photo",
+  "Réservation d'hébergement",
+  "Billet retour"
+ ],
+ "note": "Le visa à l'arrivée a été remplacé par l'ETA en mai 2026.",
+ "liens": [
+  {
+   "quoi": "Portail officiel e-visa du Ghana",
+   "url": "https://evisa.immigration.gov.gh/"
+  }
+ ],
+ "veille": [
+  {
+   "url": "https://evisa.immigration.gov.gh/",
+   "robot": true
+  }
+ ],
+ "verifie_le": "2026-12-15",
+ "etat": "a_jour"
+}

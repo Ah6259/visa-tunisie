@@ -1,0 +1,37 @@
+{
+ "id": "maroc",
+ "nom": "Maroc",
+ "fiche": "legere",
+ "ordre": 114,
+ "chemin": "visa-maroc/",
+ "continent": "afrique",
+ "iso2": "ma",
+ "iso_num": "504",
+ "regime": "sans_visa",
+ "duree": "90 jours",
+ "regime_statut": "confirmer",
+ "regime_source": "https://en.wikipedia.org/wiki/Visa_requirements_for_Tunisian_citizens",
+ "demarche": "Aucun visa : passeport valable à présenter à la frontière.",
+ "frais": [],
+ "documents": [
+  "Passeport valable 6 mois",
+  "Billet retour",
+  "Réservation d'hébergement"
+ ],
+ "note": "De septembre 2025 à janvier 2026, une autorisation électronique temporaire a été demandée aux Tunisiens (Coupe d'Afrique) ; vérifiez avant de partir.",
+ "liens": [
+  {
+   "quoi": "Ministère marocain des Affaires étrangères",
+   "url": "https://www.diplomatie.ma/"
+  }
+ ],
+ "veille": [
+  {
+   "url": "https://www.diplomatie.ma/",
+   "robot": false,
+   "raison": "contrôlée par la Veille IA"
+  }
+ ],
+ "verifie_le": "2026-12-15",
+ "etat": "a_jour"
+}

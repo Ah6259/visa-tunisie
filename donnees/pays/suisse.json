@@ -1,0 +1,52 @@
+{
+ "id": "suisse",
+ "nom": "Suisse",
+ "fiche": "legere",
+ "ordre": 107,
+ "chemin": "visa-suisse/",
+ "continent": "europe-schengen",
+ "iso2": "ch",
+ "iso_num": "756",
+ "regime": "avant",
+ "duree": "90 jours sur 180",
+ "regime_statut": "sur",
+ "regime_source": "https://eur-lex.europa.eu/eli/reg/2018/1806/oj",
+ "centre": "VFS Global (Tunis)",
+ "centre_statut": "sur",
+ "demarche": "Visa Schengen court séjour (type C) à demander avant le départ ; dossier déposé chez VFS Global (Tunis).",
+ "frais": [
+  {
+   "quoi": "Visa Schengen adulte",
+   "montant": 90,
+   "monnaie": "EUR",
+   "statut": "sur",
+   "source": "https://eur-lex.europa.eu/eli/reg/2024/1415/oj",
+   "note": "Tarif commun Schengen (règlement UE 2024/1415) ; 45 € de 6 à 12 ans, gratuit avant 6 ans"
+  }
+ ],
+ "documents": [
+  "Formulaire de demande signé",
+  "Passeport valable 3 mois après le retour, 2 pages libres",
+  "Photo d'identité récente aux normes",
+  "Assurance voyage d'au moins 30 000 €, valable dans tout l'espace Schengen",
+  "Billet ou réservation aller-retour",
+  "Logement : hôtel ou attestation d'accueil",
+  "Relevés bancaires des 3 derniers mois"
+ ],
+ "note": "La Suisse traite aussi les visas pour le Liechtenstein et la Slovaquie.",
+ "liens": [
+  {
+   "quoi": "Ambassade de Suisse : où demander un visa Schengen",
+   "url": "https://www.schweiz-tunesien.eda.admin.ch/en/where-to-apply-for-a-schengen-visa"
+  }
+ ],
+ "veille": [
+  {
+   "url": "https://www.schweiz-tunesien.eda.admin.ch/en/where-to-apply-for-a-schengen-visa",
+   "robot": false,
+   "raison": "page qui refuse les robots : contrôlée par la Veille IA"
+  }
+ ],
+ "verifie_le": "2026-12-15",
+ "etat": "a_jour"
+}

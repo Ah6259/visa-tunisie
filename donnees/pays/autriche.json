@@ -1,0 +1,52 @@
+{
+ "id": "autriche",
+ "nom": "Autriche",
+ "fiche": "legere",
+ "ordre": 108,
+ "chemin": "visa-autriche/",
+ "continent": "europe-schengen",
+ "iso2": "at",
+ "iso_num": "040",
+ "regime": "avant",
+ "duree": "90 jours sur 180",
+ "regime_statut": "sur",
+ "regime_source": "https://eur-lex.europa.eu/eli/reg/2018/1806/oj",
+ "centre": "VFS Global (Tunis)",
+ "centre_statut": "sur",
+ "demarche": "Visa Schengen court séjour (type C) à demander avant le départ ; dossier déposé chez VFS Global (Tunis).",
+ "frais": [
+  {
+   "quoi": "Visa Schengen adulte",
+   "montant": 90,
+   "monnaie": "EUR",
+   "statut": "sur",
+   "source": "https://eur-lex.europa.eu/eli/reg/2024/1415/oj",
+   "note": "Tarif commun Schengen ; payé en espèces, en dinars, au taux de l'ambassade"
+  }
+ ],
+ "documents": [
+  "Formulaire de demande signé",
+  "Passeport valable 3 mois après le retour, 2 pages libres",
+  "Photo d'identité récente aux normes",
+  "Assurance voyage d'au moins 30 000 €, valable dans tout l'espace Schengen",
+  "Billet ou réservation aller-retour",
+  "Logement : hôtel ou attestation d'accueil",
+  "Relevés bancaires des 3 derniers mois"
+ ],
+ "note": "L'Autriche traite aussi les visas pour la Slovénie.",
+ "liens": [
+  {
+   "quoi": "Ambassade d'Autriche à Tunis (Informations VISA C)",
+   "url": "https://www.bmeia.gv.at/oeb-tunis/"
+  }
+ ],
+ "veille": [
+  {
+   "url": "https://www.bmeia.gv.at/oeb-tunis/",
+   "robot": false,
+   "raison": "robots.txt interdit les robots : contrôlée par la Veille IA"
+  }
+ ],
+ "verifie_le": "2026-12-15",
+ "etat": "a_jour"
+}

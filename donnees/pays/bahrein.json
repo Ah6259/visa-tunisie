@@ -1,0 +1,42 @@
+{
+ "id": "bahrein",
+ "nom": "Bahreïn",
+ "fiche": "legere",
+ "ordre": 137,
+ "chemin": "visa-bahrein/",
+ "continent": "moyen-orient",
+ "iso2": "bh",
+ "iso_num": "048",
+ "regime": "evisa",
+ "duree": "14 jours",
+ "regime_statut": "confirmer",
+ "regime_source": "https://en.wikipedia.org/wiki/Visa_requirements_for_Tunisian_citizens",
+ "demarche": "Visa électronique à demander en ligne sur evisa.gov.bh.",
+ "frais": [
+  {
+   "quoi": "e-Visa 14 jours",
+   "montant": null,
+   "monnaie": "BHD",
+   "statut": "verifier",
+   "source": "https://www.evisa.gov.bh/",
+   "note": ""
+  }
+ ],
+ "documents": [],
+ "note": "",
+ "liens": [
+  {
+   "quoi": "Portail officiel e-visa de Bahreïn",
+   "url": "https://www.evisa.gov.bh/"
+  }
+ ],
+ "veille": [
+  {
+   "url": "https://www.evisa.gov.bh/",
+   "robot": false,
+   "raison": "contrôlée par la Veille IA"
+  }
+ ],
+ "verifie_le": "2026-12-15",
+ "etat": "a_jour"
+}

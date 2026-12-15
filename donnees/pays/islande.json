@@ -1,0 +1,56 @@
+{
+ "id": "islande",
+ "nom": "Islande",
+ "fiche": "legere",
+ "ordre": 104,
+ "chemin": "visa-islande/",
+ "continent": "europe-schengen",
+ "iso2": "is",
+ "iso_num": "352",
+ "regime": "avant",
+ "duree": "90 jours sur 180",
+ "regime_statut": "sur",
+ "regime_source": "https://eur-lex.europa.eu/eli/reg/2018/1806/oj",
+ "centre": "VFS Global (Tunis), pour la Finlande",
+ "centre_statut": "sur",
+ "demarche": "Visa Schengen court séjour (type C) à demander avant le départ ; dossier déposé chez VFS Global (Tunis), pour la Finlande.",
+ "frais": [
+  {
+   "quoi": "Visa Schengen adulte",
+   "montant": 90,
+   "monnaie": "EUR",
+   "statut": "sur",
+   "source": "https://eur-lex.europa.eu/eli/reg/2024/1415/oj",
+   "note": "Tarif commun Schengen (règlement UE 2024/1415) ; 45 € de 6 à 12 ans, gratuit avant 6 ans"
+  }
+ ],
+ "documents": [
+  "Formulaire de demande signé",
+  "Passeport valable 3 mois après le retour, 2 pages libres",
+  "Photo d'identité récente aux normes",
+  "Assurance voyage d'au moins 30 000 €, valable dans tout l'espace Schengen",
+  "Billet ou réservation aller-retour",
+  "Logement : hôtel ou attestation d'accueil",
+  "Relevés bancaires des 3 derniers mois"
+ ],
+ "note": "En Tunisie, l'Islande est représentée par la Finlande pour les visas (tableau UE du 10/12/2026) : procédure finlandaise.",
+ "liens": [
+  {
+   "quoi": "Direction de l'immigration d'Islande",
+   "url": "https://utl.is/index.php/en/"
+  },
+  {
+   "quoi": "Ambassade de Finlande à Tunis : où demander le visa",
+   "url": "https://finlandabroad.fi/web/tun/where-to-apply-for-a-visa-"
+  }
+ ],
+ "veille": [
+  {
+   "url": "https://finlandabroad.fi/web/tun/where-to-apply-for-a-visa-",
+   "robot": false,
+   "raison": "page qui refuse les robots : contrôlée par la Veille IA"
+  }
+ ],
+ "verifie_le": "2026-12-15",
+ "etat": "a_jour"
+}

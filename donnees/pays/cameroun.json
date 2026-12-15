@@ -1,0 +1,48 @@
+{
+ "id": "cameroun",
+ "nom": "Cameroun",
+ "fiche": "legere",
+ "ordre": 119,
+ "chemin": "visa-cameroun/",
+ "continent": "afrique",
+ "iso2": "cm",
+ "iso_num": "120",
+ "regime": "evisa",
+ "duree": "selon le visa",
+ "regime_statut": "confirmer",
+ "regime_source": "https://en.wikipedia.org/wiki/Visa_requirements_for_Tunisian_citizens",
+ "demarche": "Visa électronique à demander en ligne sur evisacam.cm, payé par carte.",
+ "frais": [
+  {
+   "quoi": "e-Visa court séjour",
+   "montant": 100000,
+   "monnaie": "XAF",
+   "statut": "confirmer",
+   "source": "https://evisacam.cm/",
+   "note": "Express : 150 000 XAF (presse citant le ministère)"
+  }
+ ],
+ "documents": [
+  "Passeport valable",
+  "Photo",
+  "Réservation d'hébergement",
+  "Billet retour",
+  "Certificat de fièvre jaune"
+ ],
+ "note": "Attention aux faux sites au nom proche : seul evisacam.cm est officiel.",
+ "liens": [
+  {
+   "quoi": "Portail officiel e-visa du Cameroun",
+   "url": "https://evisacam.cm/"
+  }
+ ],
+ "veille": [
+  {
+   "url": "https://evisacam.cm/",
+   "robot": false,
+   "raison": "contrôlée par la Veille IA"
+  }
+ ],
+ "verifie_le": "2026-12-15",
+ "etat": "a_jour"
+}

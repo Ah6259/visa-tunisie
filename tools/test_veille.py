@@ -123,10 +123,44 @@ def fiches_sans_site_interdit():
                 ok(not veille.interdit(s["url"]), f"{f.name} : {s['url']} est interdit aux robots mais marqué robot: true")
 
 
+def cours_dt():
+    """Robot du cours DT (tools/cours.py) : lit SEULEMENT le tableau interbancaire de la BCT (pas le change manuel), croise avec la BCE,
+    refuse un écart EUR/USD > 3 %, garde l'ancien cours en cas d'échec, DÉFAUT si le cours a plus de 7 jours, monnaies croisées par l'euro."""
+    import cours
+    t = pathlib.Path(tempfile.mkdtemp())
+    cours.FICHIER, cours.SORTIE = t / "cours.json", t / "veille-etat.txt"
+    bct = ("<td>Cours Moyens des Devises Cotées en dinar tunisien</td><td>sur le Marché des Changes interbancaire</td><td>Journée du 11/12/2026</td>"
+           + "".join(f"<tr><td>X</td><td>{s}</td><td>{u}</td><td>{v}</td></tr>" for s, u, v in
+                     [("DZD", 10, "0,2207"), ("SAR", 10, "8,2810"), ("CAD", 1, "2,1324"), ("USD", 1, "3,0831"), ("GBP", 1, "3,9648"), ("JPY", 1000, "19,0097"),
+                      ("MAD", 10, "3,0063"), ("CHF", 10, "35,5738"), ("AED", 10, "8,3408"), ("EUR", 1, "3,3584"), ("QAR", 10, "8,4026")])
+           + "<td>Cours Moyens en dinar tunisien pour le Change Manuel</td><tr><td>EUR</td><td>1</td><td>9,9999</td></tr>")
+    bce = ('<gesmes:Envelope xmlns:gesmes="http://www.gesmes.org/xml/2002-08-01" xmlns="http://www.ecb.int/vocabulary/2002-08-01/eurofxref">'
+           '<Cube><Cube time="2026-12-14"><Cube currency="USD" rate="1.0950"/><Cube currency="KRW" rate="1500"/><Cube currency="EUR_X" rate="1"/></Cube></Cube></gesmes:Envelope>')
+    pages = {cours.BCT: bct, cours.BCE: bce}
+    veille._robots.clear()
+    l = cours.passage(monde(pages), "2026-12-15")
+    c = json.loads(cours.FICHIER.read_text(encoding="utf-8"))
+    ok(l.startswith("ok cours-dt-bct") and c["date"] == "2026-12-11" and c["taux"]["EUR"] == 3.3584 and c["taux"]["SAR"] == 0.8281, "cours : tableau interbancaire lu (pas le change manuel) " + l)
+    ok(abs(c["croises"]["KRW"] - 3.3584 / 1500) < 1e-7 and abs(c["croises"]["XAF"] - 3.3584 / 655.957) < 1e-7, "cours : monnaies croisées par l'euro (BCE, parité fixe du franc CFA)")
+    pages[cours.BCE] = bce.replace("1.0950", "1.30")
+    l = cours.passage(monde(pages), "2026-12-16")
+    ok(l.startswith("ok cours-dt-bct") and "gardé" in l and json.loads(cours.FICHIER.read_text(encoding="utf-8"))["ecart_eur_usd"] < 0.03, "cours : écart BCT/BCE > 3 % refusé, ancien cours gardé " + l)
+    pages[cours.BCT] = None
+    l = cours.passage(monde(pages), "2026-12-30")
+    ok(l.startswith("DÉFAUT cours-dt-bct") and "trop ancien" in l, "cours : BCT illisible et cours de plus de 7 jours = DÉFAUT " + l)
+    veille._robots.clear()
+    l = cours.passage(monde({cours.BCT: bct, cours.BCE: bce}, robots={"https://www.bct.gov.tn": "User-agent: *\nDisallow: /\n"}), "2026-12-16")
+    ok("robots.txt" in l, "cours : robots.txt de la BCT respecté " + l)
+    ok(cours.SORTIE.read_text(encoding="utf-8").count("cours-dt-bct") == 1, "cours : une seule ligne cours-dt-bct dans veille-etat.txt")
+    veille._robots.clear()
+    shutil.rmtree(t, ignore_errors=True)
+
+
 ORIG = {k: getattr(veille, k) for k in ("interdit", "permis", "texte_utile")}
 sauve_D = (veille.D, veille.ETAT, veille.SORTIE)
 scenario()
 fiches_sans_site_interdit()
+cours_dt()
 avant = list(erreurs)
 # ---- sabotages : chacun doit faire échouer au moins un contrôle ----
 SABOTAGES = {

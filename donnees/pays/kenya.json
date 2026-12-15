@@ -1,0 +1,36 @@
+{
+ "id": "kenya",
+ "nom": "Kenya",
+ "fiche": "legere",
+ "ordre": 120,
+ "chemin": "visa-kenya/",
+ "continent": "afrique",
+ "iso2": "ke",
+ "iso_num": "404",
+ "regime": "sans_visa",
+ "duree": "60 jours",
+ "regime_statut": "sur",
+ "regime_source": "https://etakenya.go.ke/how-to-apply",
+ "demarche": "Aucun visa ni autorisation électronique : la Tunisie est dans la liste des pays africains dispensés.",
+ "frais": [],
+ "documents": [
+  "Passeport valable 6 mois avec une page libre",
+  "Itinéraire",
+  "Réservation d'hébergement"
+ ],
+ "note": "Des sites de voyage parlent encore d'une eTA payante : la page officielle dit le contraire pour la Tunisie.",
+ "liens": [
+  {
+   "quoi": "Portail officiel eTA du Kenya",
+   "url": "https://etakenya.go.ke/how-to-apply"
+  }
+ ],
+ "veille": [
+  {
+   "url": "https://etakenya.go.ke/how-to-apply",
+   "robot": true
+  }
+ ],
+ "verifie_le": "2026-12-15",
+ "etat": "a_jour"
+}

@@ -1,0 +1,47 @@
+{
+ "id": "maldives",
+ "nom": "Maldives",
+ "fiche": "legere",
+ "ordre": 149,
+ "chemin": "visa-maldives/",
+ "continent": "asie",
+ "iso2": "mv",
+ "iso_num": "462",
+ "regime": "arrivee",
+ "duree": "30 jours",
+ "regime_statut": "sur",
+ "regime_source": "https://immigration.gov.mv/visa/tourist-visa",
+ "demarche": "Visa remis à l'arrivée ; déclaration du voyageur en ligne 96 h avant.",
+ "frais": [
+  {
+   "quoi": "Visa touristique à l'arrivée",
+   "montant": 0,
+   "monnaie": "USD",
+   "statut": "confirmer",
+   "source": "https://immigration.gov.mv/visa/tourist-visa",
+   "note": "Gratuit ; la page ne donne ni prix ni durée"
+  }
+ ],
+ "documents": [
+  "Passeport valable au moins 1 mois",
+  "Déclaration du voyageur (gratuite, 96 h avant)",
+  "Billet retour confirmé",
+  "Réservation d'hôtel payée",
+  "Argent suffisant"
+ ],
+ "note": "",
+ "liens": [
+  {
+   "quoi": "Immigration des Maldives : visa touristique",
+   "url": "https://immigration.gov.mv/visa/tourist-visa"
+  }
+ ],
+ "veille": [
+  {
+   "url": "https://immigration.gov.mv/visa/tourist-visa",
+   "robot": true
+  }
+ ],
+ "verifie_le": "2026-12-15",
+ "etat": "a_jour"
+}

@@ -25,8 +25,21 @@ import pass_commun_textes as PCT  # noqa: E402  (copie du module commun du Pass,
 RACINE = ICI.parent
 D = RACINE / "donnees"
 SITE = json.loads((D / "site.json").read_text(encoding="utf-8"))
-PAYS = sorted((json.loads(f.read_text(encoding="utf-8")) for f in (D / "pays").glob("*.json")), key=lambda p: p["ordre"])
-PAR_ID = {p["id"]: p for p in PAYS}
+TOUS = sorted((json.loads(f.read_text(encoding="utf-8")) for f in (D / "pays").glob("*.json")), key=lambda p: p["ordre"])
+# VISA.MONDE (15/12/2026) : fiches « légères » (fiche: legere) = régime, durée, frais + DT, lien officiel ; les 7 fiches détaillées restent seules
+# dans le Pass, les questions, le menu et le robot Telegram.
+PAYS = [p for p in TOUS if p.get("fiche") != "legere"]
+LEGERS = [p for p in TOUS if p.get("fiche") == "legere"]
+PAR_ID = {p["id"]: p for p in TOUS}
+COURS = json.loads((D / "cours.json").read_text(encoding="utf-8")) if (D / "cours.json").exists() else None
+CARTE = json.loads((D / "carte-monde.json").read_text(encoding="utf-8")) if (D / "carte-monde.json").exists() else None
+CONTINENTS = [("europe-schengen", "Europe : espace Schengen"), ("europe-hors-schengen", "Europe hors Schengen"), ("afrique", "Afrique"),
+              ("moyen-orient", "Moyen-Orient"), ("asie", "Asie"), ("amerique-nord", "Amérique du Nord"), ("amerique-sud", "Amérique du Sud")]
+NOM_CONTINENT = dict(CONTINENTS)
+# régime -> (badge, mot du filtre « type de visa »)
+REGIMES = {"sans_visa": ("Sans visa", "Sans visa"), "arrivee": ("Visa à l'arrivée", "Visa à l'arrivée"),
+           "evisa": ("e-Visa", "Visa électronique (e-Visa)"), "avant": ("Visa avant le départ", "Visa par dossier, avant le départ")}
+SYMBOLES = {"EUR": "€", "TND": "DT"}
 PREST = json.loads((D / "prestataires.json").read_text(encoding="utf-8"))
 JOURNAL = json.loads((D / "journal.json").read_text(encoding="utf-8")) if (D / "journal.json").exists() else []
 URL = SITE["url"].rstrip("/")
@@ -54,7 +67,7 @@ def date_fr(iso):
     return f"{j}/{m}/{a}"
 
 
-MAJ = max(p["verifie_le"] for p in PAYS)
+MAJ = max(p["verifie_le"] for p in TOUS)
 
 
 def ico(nom, cls="ic"):
@@ -70,7 +83,7 @@ def insecables(page):
     def texte(m):
         t = m.group(0)
         t = re.sub(r"(\d) (\d{3})(?!\d)", "\\1\u202f\\2", t)
-        t = re.sub(r"(\d) (DT|€|CAD|USD|£|%|jours|mois|ans|h|semaines)(?![\w])", "\\1\u00a0\\2", t)
+        t = re.sub(r"(\d) (DT|€|CAD|USD|£|%|jours|mois|ans|h|semaines|[A-Z]{3})(?![\w])", "\\1\u00a0\\2", t)
         t = re.sub(r"(\d) h (\d)", "\\1\u00a0h\u00a0\\2", t)
         return t
     morceaux = re.split(r"(<script\b[\s\S]*?</script>|<[^>]+>)", page)
@@ -130,7 +143,7 @@ def tete(chemin, titre, description, jsonld=None, noindex=False, og_type="websit
 
 
 def menu(chemin):
-    liens = [(p["chemin"], NOMS_COURTS.get(p["id"], p["nom"])) for p in PAYS] + \
+    liens = [("#pays", "Tous les pays"), ("carte/", "Carte")] + [(p["chemin"], NOMS_COURTS.get(p["id"], p["nom"])) for p in PAYS] + \
             [(PREST[k]["chemin"], PREST[k]["nom"].replace(" International", "")) for k in ("tlscontact", "vfs", "bls")]
     return "".join(f'<a href="/{c}"' + (' aria-current="page"' if c == chemin else "") + f">{e(n)}</a>" for c, n in liens)
 
@@ -143,6 +156,7 @@ def pied():
   <div class="wrap">
     <div class="pied-logo"><img src="/assets/logo.svg" alt="" width="24" height="24"> Visa Tunisie</div>
     <nav aria-label="Pages du site">{pays}{prest}
+      <a href="/#pays">Tous les pays ({len(TOUS)})</a><a href="/carte/">Carte des visas</a>
       <a href="/pass/">Pass Visa</a><a href="/pass/exemple/">Pass d'exemple</a><a href="/questions/">J'ai une question</a>
       <a href="/journal/">Journal des vérifications</a><a href="/arnaques/">Arnaques à éviter</a><a href="/a-propos/">Comment fonctionne le site ?</a>
       <a href="/#avis">Votre avis</a>{'<a href="/video/">Vidéo de présentation</a>' if (RACINE / "tools" / "page_video.json").exists() else ""}
@@ -250,11 +264,270 @@ def avis():
 </section>"""
 
 
+# ------------------------------------------------------------------ VISA.MONDE : régimes, frais en DT, fiches légères, carte --------
+def centre_cle(p):
+    """Où se dépose le dossier (filtre « Visa par dossier ») : tlscontact, vfs, bls, almaviva, ambassade, autre."""
+    if p.get("fiche") != "legere":
+        return p.get("prestataire") or "ambassade"
+    c = (p.get("centre") or "").lower()
+    for cle, mot in (("vfs", "vfs"), ("tlscontact", "tlscontact"), ("bls", "bls"), ("almaviva", "almaviva")):
+        if mot in c:
+            return cle
+    return "ambassade" if re.search(r"ambassade|consulat", c) else "autre"
+
+
+CENTRES = [("tlscontact", "TLScontact"), ("vfs", "VFS Global"), ("bls", "BLS"), ("almaviva", "Almaviva"), ("ambassade", "ambassade ou consulat"),
+           ("autre", "agence ou parrain")]
+
+
+def badge_regime(p, petit=False):
+    r = p["regime"]
+    return f'<span class="badge-regime r-{r}{" petit" if petit else ""}">{e(REGIMES[r][0])}</span>'
+
+
+def sous_titre(p):
+    """Petite ligne sous le nom du pays sur son bouton : où déposer (visa avant), sinon la durée."""
+    if p.get("fiche") != "legere":
+        return prest_nom(p) if p.get("prestataire") else "Ambassade"
+    if p["regime"] == "avant":
+        return dict(CENTRES)[centre_cle(p)].capitalize() if centre_cle(p) not in ("vfs", "tlscontact", "bls") else dict(CENTRES)[centre_cle(p)]
+    return p.get("duree") or ""
+
+
+def norm(t):
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFD", t.lower()) if unicodedata.category(c) != "Mn")
+
+
+def bouton_pays(p):
+    return (f'<a class="pays-btn" href="/{p["chemin"]}" data-continent="{p["continent"]}" data-type="{p["regime"]}" data-centre="{centre_cle(p)}" '
+            f'data-nom="{e(norm(p["nom"]))}"><span class="pays-nom">{drapeau(p)}{e(p["nom"])}</span>{badge_regime(p, True)}'
+            f'<span class="pays-prest">{e(sous_titre(p))}</span></a>')
+
+
+def arrondi_dt(v):
+    """Équivalent indicatif : jamais présenté comme exact (moins de 20 DT : à l'unité ; moins de 200 : à 5 DT ; sinon à 10 DT)."""
+    if v < 20:
+        return max(1, round(v))
+    if v < 200:
+        return int(5 * round(v / 5))
+    return int(10 * round(v / 10))
+
+
+def nombre(n):
+    n = int(n) if float(n).is_integer() else n
+    return f"{n:,}".replace(",", " ").replace(".", ",") if isinstance(n, int) else str(n).replace(".", ",")
+
+
+def montant_txt(x):
+    if x["montant"] == 0:
+        return "Gratuit"
+    return f'{nombre(x["montant"])} {SYMBOLES.get(x["monnaie"], x["monnaie"])}'
+
+
+def taux_dt(monnaie):
+    """(DT pour 1 unité, croisé par la BCE ?) ou (None, False) si la monnaie n'est pas connue."""
+    if not COURS:
+        return None, False
+    if monnaie in COURS["taux"]:
+        return COURS["taux"][monnaie], False
+    if monnaie in COURS.get("croises", {}):
+        return COURS["croises"][monnaie], True
+    return None, False
+
+
+def equivalent_dt(x):
+    """« ≈ N DT (cours BCT du JJ/MM/AAAA) » pour un montant en devise ; rien pour un montant en dinars, gratuit ou non vérifié."""
+    if not x.get("montant") or x["monnaie"] == "TND" or x["statut"] == "verifier":
+        return ""
+    t, croise = taux_dt(x["monnaie"])
+    if t is None:
+        return ""
+    return (f' <span class="dt">≈ {arrondi_dt(x["montant"] * t)} DT <small>(cours BCT du {date_fr(COURS["date"])}'
+            f'{", croisé avec la BCE" if croise else ""})</small></span>')
+
+
+def frais_leger(x, officiel):
+    quoi = f'<span class="quoi">{e(x["quoi"])}</span> '
+    src = x.get("source") or officiel
+    note = f'<span class="note">{e(x["note"])}</span>' if x.get("note") else ""
+    if x["statut"] == "verifier" or x.get("montant") is None:
+        return f'{quoi}<span class="badge doute">Prix à vérifier sur le <a href="{e(src)}" rel="noopener" target="_blank">site officiel</a></span>'
+    badge = ('<span class="badge ok">vérifié</span>' if x["statut"] == "sur" else
+             f'<span class="badge doute">à confirmer sur le <a href="{e(src)}" rel="noopener" target="_blank">site officiel</a></span>')
+    return f'{quoi}<b>{e(montant_txt(x))}</b>{equivalent_dt(x)} {badge}{note}'
+
+
+def titre_leger(p):
+    n = p["nom"]
+    if p["regime"] == "sans_visa":
+        choix = [f"{n} sans visa pour les Tunisiens : durée et règles", f"{n} sans visa pour les Tunisiens", f"{n} : sans visa pour Tunisiens"]
+    else:
+        mot = {"evisa": "e-visa", "arrivee": "visa à l'arrivée", "avant": "démarches"}[p["regime"]]
+        choix = [f"Visa {n} pour Tunisiens : {mot}, prix en DT", f"Visa {n} pour Tunisiens : prix en DT", f"Visa {n} pour Tunisiens"]
+    return next(t for t in choix if len(t) <= 60)
+
+
+def description_legere(p):
+    r = {"sans_visa": "sans visa", "evisa": "visa électronique (e-visa)", "arrivee": "visa à l'arrivée", "avant": "visa à demander avant le départ"}[p["regime"]]
+    d = (f"{p['nom']} pour un passeport tunisien : {r}" + (f", {p['duree']}" if p.get("duree") and p["duree"] != "selon le visa" else "") +
+         ". Frais en dinars, lien officiel, vérifié le " + date_fr(p["verifie_le"]) + ".")
+    return d if len(d) <= 155 else d[:150].rsplit(" ", 1)[0] + "…"
+
+
+def page_legere(p):
+    off = p["liens"][0]["url"] if p.get("liens") else ""
+    doute = "" if p["regime_statut"] == "sur" else (f' <span class="badge doute">à confirmer sur le <a href="{e(off)}" rel="noopener" target="_blank">site officiel</a></span>'
+                                                     if off else ' <span class="badge doute">à confirmer auprès de l\'ambassade</span>')
+    lignes = [f'<li>{ico("clock", "ic-mini")}<span><b>Durée</b> : {e(p.get("duree") or "à vérifier")}</span></li>',
+              f'<li>{ico("file-text", "ic-mini")}<span><b>Démarche</b> : {e(p["demarche"])}</span></li>']
+    k = centre_cle(p)
+    if p["regime"] == "avant" and p.get("centre"):
+        lien_c = (f' <a href="/{PREST[k]["chemin"]}">Fiche {e(PREST[k]["nom"])} →</a>' if k in PREST and PREST[k].get("chemin") else "")
+        lignes.append(f'<li>{ico("map-pin", "ic-mini")}<span><b>Dossier déposé chez</b> : {e(p["centre"])}'
+                      f'{"" if p.get("centre_statut") == "sur" else " (à confirmer)"}{lien_c}</span></li>')
+    if not p["frais"]:
+        lignes.append(f'<li>{ico("coin", "ic-mini")}<span><b>Frais de visa</b> : aucun</span></li>')
+    note = f'<p class="note">{e(p["note"])}</p>' if p.get("note") else ""
+    bouton = (f'<p><a class="btn" href="{e(off)}" rel="noopener" target="_blank" data-clic="gratuit-lien-officiel">{ico("world", "ic-mini")} Page officielle</a></p>'
+              if off else "")
+    schengen = ""
+    if p["continent"] == "europe-schengen":
+        schengen = ('<p class="petit">Visa Schengen : mêmes règles et mêmes pièces de base que pour la France ou l\'Allemagne. '
+                    '<a href="/visa-france/">Voir la fiche détaillée Visa France →</a></p>')
+    frais = "<ul class='lignes'>" + "".join(f'<li>{ico("coin", "ic-mini")}<span>{frais_leger(x, off)}</span></li>' for x in p["frais"]) + "</ul>"
+    frais += ('<p class="petit">« ≈ » : équivalent indicatif en dinars, arrondi, au cours moyen publié par la Banque centrale de Tunisie '
+              '(croisé avec la Banque centrale européenne pour les monnaies que la BCT ne publie pas). Le montant payé le jour même peut différer.</p>'
+              if any(equivalent_dt(x) for x in p["frais"]) else "")
+    docs = "<ul class='cases'>" + "".join(f"<li>{e(x)}</li>" for x in p["documents"]) + "</ul>"
+    liens = "<ul class='lignes'>" + "".join(f'<li>{ico("world", "ic-mini")}<a href="{e(x["url"])}" rel="noopener" target="_blank" data-clic="gratuit-lien-officiel">{e(x["quoi"])}</a></li>' for x in p["liens"]) + "</ul>"
+    sources = "<ul class='lignes'>" + "".join(
+        f'<li>{ico("eye" if s["robot"] else "search", "ic-mini")}<span><a href="{e(s["url"])}" rel="noopener" target="_blank">{e(court(s["url"]))}</a> — '
+        f'{"relue chaque jour par notre robot" if s["robot"] else e(s.get("raison", "contrôlée par la Veille IA"))}</span></li>' for s in p["veille"]) + "</ul>"
+    voisins = [x for x in TOUS if x["continent"] == p["continent"] and x["id"] != p["id"]]
+    autres = "<div class='pays-grille'>" + "".join(bouton_pays(x) for x in sorted(voisins, key=lambda x: norm(x["nom"]))) + "</div>"
+    reponse = {"sans_visa": f"Non : un Tunisien entre sans visa ({p.get('duree')}).", "evisa": "Oui : un visa électronique (e-visa) à demander en ligne avant le départ.",
+               "arrivee": "Un visa est remis à l'arrivée, sans démarche avant le départ.", "avant": "Oui : un visa à demander avant le départ."}[p["regime"]]
+    if p["regime_statut"] != "sur":
+        reponse += " À confirmer sur le site officiel."
+    jsonld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Visa Tunisie", "item": URL + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Visa " + p["nom"], "item": f'{URL}/{p["chemin"]}'}]},
+        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": f"Faut-il un visa pour aller en {p['nom']} avec un passeport tunisien ?",
+                                              "acceptedAnswer": {"@type": "Answer", "text": reponse + " " + p["demarche"]}}]}]}
+    corps = f"""<section class="hero"><div class="wrap">
+  {fil(("?continent=" + p["continent"] + "#pays", NOM_CONTINENT[p["continent"]]), (None, "Visa " + p["nom"]))}
+  <h1>Visa {e(p["nom"])} pour les Tunisiens</h1>
+  <p class="intro">Passeport tunisien ordinaire, voyage touristique : ce qu'il faut, combien ça coûte, le lien officiel.</p>
+  {etat(p)}
+</div></section>
+<main class="wrap chevauche">
+  <section class="carte" aria-labelledby="bref-titre">
+    <h2 id="bref-titre">En bref</h2>
+    <p class="regime-ligne">{badge_regime(p)}{doute}</p>
+    <ul class="lignes">{"".join(lignes)}</ul>
+    {note}
+    {bouton}
+    {schengen}
+  </section>
+  {replie("Combien ça coûte", frais, len(p["frais"]), ouvert=True) if p["frais"] else ""}
+  {replie("Documents principaux", docs, len(p["documents"])) if p["documents"] else ""}
+  {replie("Liens officiels", liens, len(p["liens"]))}
+  {replie("Sources et vérification", sources + f'<p class="petit">Dernière vérification : {date_fr(p["verifie_le"])}. <a href="/journal/">Journal des vérifications</a></p>', len(p["veille"]))}
+  {replie("Autres pays : " + NOM_CONTINENT[p["continent"]], autres, len(voisins))}
+  <p class="centre petit"><a href="/carte/">Carte des visas pour les Tunisiens →</a> · <a href="/#pays">Tous les pays →</a></p>
+</main>
+"""
+    return page(p["chemin"], p.get("titre") or titre_leger(p), p.get("description") or description_legere(p), corps, jsonld)
+
+
+def choix_pays():
+    """Bloc « Choisissez votre pays » de l'accueil : barre de filtres titrée en haut (solution des annuaires, 08/12/2026 :
+    [Rechercher] [Continent] [Type de visa] + affichage), groupes par continent repliés (§ 66), liste A à Z faite par assets/filtres.js.
+    Sans JavaScript : tous les groupes restent ouvrables, chaque bouton est un lien."""
+    groupes = []
+    for i, (cle, nom) in enumerate(CONTINENTS):
+        liste = sorted((p for p in TOUS if p["continent"] == cle), key=lambda p: norm(p["nom"]))
+        if not liste:
+            continue
+        groupes.append(f'<details class="groupe" data-groupe="{cle}"{" open" if i == 0 else ""}><summary><h3>{e(nom)} <span class="nb">{len(liste)}</span></h3></summary>'
+                       f'<div class="pays-grille">{"".join(bouton_pays(p) for p in liste)}</div></details>')
+    o_cont = "".join(f'<option value="{k}">{e(n)}</option>' for k, n in CONTINENTS)
+    o_type = "".join(f'<option value="{k}">{e(v[1])}</option>' for k, v in REGIMES.items())
+    o_type += "".join(f'<option value="avant-{k}">Par dossier, chez {e(n)}</option>' for k, n in CENTRES if any(centre_cle(p) == k and p["regime"] == "avant" for p in TOUS))
+    legende = " ".join(f'<span class="badge-regime r-{k} petit">{e(v[0])}</span>' for k, v in REGIMES.items())
+    return f"""<section class="carte" aria-labelledby="choix-titre" id="pays">
+    <h2 id="choix-titre">Choisissez votre pays <span class="nb">{len(TOUS)}</span></h2>
+    <p class="petit">Pour un passeport tunisien : {legende} · <a href="/carte/">Voir la carte du monde →</a></p>
+    <form class="filtres" id="filtres" role="search" aria-label="Trouver un pays" novalidate>
+      <div class="champ"><label for="f-q">Rechercher</label><input id="f-q" name="q" type="search" placeholder="Nom du pays" autocomplete="off" maxlength="40"></div>
+      <div class="champ"><label for="f-continent">Continent</label><select id="f-continent" name="continent"><option value="">Tous les continents</option>{o_cont}</select></div>
+      <div class="champ"><label for="f-type">Type de visa</label><select id="f-type" name="type"><option value="">Tous les types</option>{o_type}</select></div>
+      <div class="champ"><label for="f-ordre">Affichage</label><select id="f-ordre" name="ordre"><option value="">Par continent</option><option value="az">De A à Z</option></select></div>
+    </form>
+    <p class="filtres-resultat" id="filtres-resultat" role="status" aria-live="polite"></p>
+    <div id="groupes">{"".join(groupes)}</div>
+    <div class="pays-grille" id="liste-az" hidden></div>
+  </section>"""
+
+
+def page_carte():
+    """Carte du monde (page à part : l'accueil reste léger) : chaque pays de nos fiches colorié selon son régime et relié à sa fiche ;
+    fond Natural Earth 1:110m (domaine public) préparé par tools/carte_monde.mjs ; liste équivalente pour les lecteurs d'écran."""
+    par_num = {p["iso_num"]: p for p in TOUS}
+    formes = []
+    for num, d in CARTE["pays"].items():
+        p = par_num.get(num)
+        if p:
+            formes.append(f'<a href="/{p["chemin"]}" aria-label="{e(p["nom"])} : {e(REGIMES[p["regime"]][0])}"><path class="r-{p["regime"]}" d="{d}"><title>{e(p["nom"])} : {e(REGIMES[p["regime"]][0])}</title></path></a>')
+        elif num == "788":
+            formes.append(f'<path class="tn" d="{d}"><title>Tunisie</title></path>')
+        else:
+            formes.append(f'<path class="hors" d="{d}"/>')
+    for num, (x, y) in CARTE["points"].items():
+        p = par_num.get(num)
+        if p:
+            formes.append(f'<a href="/{p["chemin"]}" aria-label="{e(p["nom"])} : {e(REGIMES[p["regime"]][0])}"><circle class="r-{p["regime"]} point" cx="{x}" cy="{y}" r="5">'
+                          f'<title>{e(p["nom"])} : {e(REGIMES[p["regime"]][0])}</title></circle></a>')
+    legende = "".join(f'<li><span class="pastille r-{k}"></span>{e(v[0])} <span class="nb">{sum(p["regime"] == k for p in TOUS)}</span></li>' for k, v in REGIMES.items())
+    legende += '<li><span class="pastille hors"></span>Pas encore de fiche</li><li><span class="pastille tn"></span>Tunisie</li>'
+    listes = "".join(
+        replie(f"{v[0]}", "<ul class='lignes'>" + "".join(f'<li>{drapeau(p)}<a href="/{p["chemin"]}">{e(p["nom"])}</a></li>'
+                                                          for p in sorted((p for p in TOUS if p["regime"] == k), key=lambda p: norm(p["nom"]))) + "</ul>",
+               sum(p["regime"] == k for p in TOUS))
+        for k, v in REGIMES.items())
+    corps = f"""<section class="hero"><div class="wrap">
+  {fil((None, "Carte des visas"))}
+  <h1>Carte des visas pour les Tunisiens</h1>
+  <p class="intro">Touchez un pays pour ouvrir sa fiche : sans visa, visa à l'arrivée, e-visa ou visa avant le départ.</p>
+  <span class="maj">Fiches vérifiées le {date_fr(MAJ)}</span>
+</div></section>
+<main class="wrap chevauche">
+  <section class="carte carte-bloc" aria-labelledby="carte-titre">
+    <h2 id="carte-titre">Le monde, vu avec un passeport tunisien</h2>
+    <ul class="legende">{legende}</ul>
+    <div class="zoom" id="zoom"><button type="button" class="btn second" data-zoom="1" aria-label="Agrandir la carte">+</button><button type="button" class="btn second" data-zoom="-1" aria-label="Réduire la carte">−</button></div>
+    <div class="carte-cadre" id="carte-cadre"><svg class="carte-monde" id="carte-monde" viewBox="0 0 {CARTE["largeur"]} {CARTE["hauteur"]}" role="img" aria-labelledby="carte-svg-titre">
+<title id="carte-svg-titre">Carte du monde des visas pour les Tunisiens ; la même information est dans la liste sous la carte.</title>
+{"".join(formes)}
+</svg></div>
+    <p class="petit">Fond de carte : Natural Earth (domaine public). Les petits pays sont des points. Frontières simplifiées, sans valeur officielle.</p>
+  </section>
+  <section aria-labelledby="liste-titre">
+    <h2 class="titre-section" id="liste-titre">Les mêmes pays, en liste</h2>
+    {listes}
+  </section>
+  <p class="centre"><a class="btn second" href="/#pays">Chercher un pays (filtres) →</a></p>
+</main>
+"""
+    return page("carte/", "Carte des visas pour les Tunisiens : sans visa, e-visa",
+                f"Carte du monde des visas pour un passeport tunisien : {len(TOUS)} pays, sans visa, visa à l'arrivée, e-visa ou visa avant le départ, avec frais en dinars.",
+                corps, scripts=("carte.js",))
+
+
 # ------------------------------------------------------------------ pages -------------------------------------------------
 def accueil():
-    cartes = "".join(
-        f'<a class="pays-btn" href="/{p["chemin"]}"><span class="pays-nom">{drapeau(p)}{e(p["nom"])}</span>'
-        f'<span class="pays-prest">{e(prest_nom(p))}</span></a>' for p in PAYS)
     prest = "".join(
         f'<a class="carte outil" href="/{PREST[k]["chemin"]}">{ico("calendar-event")}<span><h3>{e(PREST[k]["nom"])}</h3>'
         f'<p>{e(", ".join(x["nom"].split(" (")[0] for x in PREST[k]["pays"][:4]))}{"…" if len(PREST[k]["pays"]) > 4 else ""}</p></span><span class="fleche">→</span></a>'
@@ -267,18 +540,14 @@ def accueil():
          "isPartOf": {"@type": "WebSite", "name": "Clicvia", "url": "https://clicvia.com/"},
          "publisher": {"@type": "Organization", "name": "Clicvia", "url": "https://clicvia.com/"}},
         {"@type": "ItemList", "name": "Visa depuis la Tunisie, pays par pays", "itemListElement": [
-            {"@type": "ListItem", "position": i, "name": "Visa " + p["nom"], "url": f'{URL}/{p["chemin"]}'} for i, p in enumerate(PAYS, 1)]}]}
+            {"@type": "ListItem", "position": i, "name": "Visa " + p["nom"], "url": f'{URL}/{p["chemin"]}'} for i, p in enumerate(TOUS, 1)]}]}
     corps = f"""<section class="hero"><div class="wrap">
   <h1>{e(SITE['titre'])}</h1>
-  <p class="intro">Pour chaque pays : qui reçoit le dossier, le lien officiel du rendez-vous, l'adresse, les frais et les documents.</p>
+  <p class="intro">Pour chaque pays : sans visa, e-visa, visa à l'arrivée ou dossier ; le lien officiel, les frais en dinars et les documents.</p>
   <span class="maj">Fiches vérifiées le {date_fr(MAJ)}</span>
 </div></section>
 <main class="wrap chevauche">
-  <section class="carte" aria-labelledby="choix-titre">
-    <h2 id="choix-titre">Choisissez votre pays</h2>
-    <div class="pays-grille">{cartes}</div>
-    <p class="petit">D'autres pays d'Europe et les pays nordiques arrivent bientôt.</p>
-  </section>
+  {choix_pays()}
   <section aria-labelledby="prest-titre">
     <h2 class="titre-section" id="prest-titre">Rendez-vous par prestataire</h2>
     <div class="outils">{prest}</div>
@@ -288,6 +557,7 @@ def accueil():
     <p>Visa France, tourisme, salarié : documents, rendez-vous écran par écran, contrôle du dossier, coût, feuille à imprimer.</p>
     <div class="achat-ligne"><a class="btn" href="/pass/exemple/" data-clic="gratuit-exemple">Voir le Pass d'exemple</a>
     <a class="btn or" href="/pass/" data-clic="pass-vers-achat">Pass Visa : {SITE['pass']['visa']['prix']} DT</a></div>
+    <p class="petit">Pass disponible pour : {", ".join(e(p["nom"]) for p in PAYS)}.</p>
   </section>
   {replie("Comment ça marche ?", comment, 3)}
   {replie("Arnaques à éviter", arn, len(SITE["arnaques"]))}
@@ -299,7 +569,7 @@ def accueil():
   {avis()}
 </main>
 """
-    return page("", SITE["titre"], SITE["description"], corps, jsonld)
+    return page("", SITE["titre"], SITE["description"], corps, jsonld, scripts=("filtres.js",))
 
 
 def prest_nom(p):
@@ -734,14 +1004,14 @@ def page_questions():
 def page_journal():
     lignes = "".join(f'<li><b>{date_fr(j["date"])}</b> — {e(j["pays"])} : {e(j["texte"])}</li>' for j in sorted(JOURNAL, key=lambda j: j["date"], reverse=True)[:200])
     etats = "".join(f'<li>{ico("shield-check" if p.get("etat") != "en_verification" else "clock", "ic-mini")}<span><a href="/{p["chemin"]}">{e(p["nom"])}</a> : '
-                    f'{"vérifié le " + date_fr(p["verifie_le"]) if p.get("etat") != "en_verification" else "en cours de vérification"}</span></li>' for p in PAYS)
+                    f'{"vérifié le " + date_fr(p["verifie_le"]) if p.get("etat") != "en_verification" else "en cours de vérification"}</span></li>' for p in TOUS)
     corps = f"""<section class="hero"><div class="wrap">
   {fil((None, "Journal des vérifications"))}
   <h1>Journal des vérifications</h1>
   <p class="intro">Ce qui a été vérifié, et ce qui a changé sur les pages officielles, jour après jour.</p>
 </div></section>
 <main class="wrap chevauche">
-  {replie("État des fiches", "<ul class='lignes'>" + etats + "</ul>", len(PAYS), ouvert=True)}
+  {replie("État des fiches", "<ul class='lignes'>" + etats + "</ul>", len(TOUS))}
   {replie("Changements et vérifications", "<ul class='journal'>" + lignes + "</ul>", len(JOURNAL), ouvert=True)}
   <section class="carte"><h2>Comment c'est vérifié</h2>
   <p>Un robot relit chaque jour les pages officielles qui l'autorisent. Les autres sont contrôlées par notre Veille IA.</p>
@@ -771,7 +1041,7 @@ def page_arnaques():
 
 
 def page_a_propos():
-    robots = sorted({re.sub(r"^https?://(www\.)?", "", s["url"]).split("/")[0] for p in PAYS for s in p["veille"] if s["robot"]})
+    robots = sorted({re.sub(r"^https?://(www\.)?", "", s["url"]).split("/")[0] for p in TOUS for s in p["veille"] if s["robot"]})
     jamais = "VFS Global, TLScontact, France-Visas, le site de l'ambassade d'Autriche, ni aucun système de rendez-vous"
     corps = f"""<section class="hero"><div class="wrap">
   {fil((None, "Comment fonctionne le site ?"))}
@@ -824,6 +1094,8 @@ def sitemap(pages):
 def llms():
     pays = "".join(f'- [Visa {p["nom"]} depuis la Tunisie]({URL}/{p["chemin"]}) : {p["description"]}\n' for p in PAYS)
     prest = "".join(f'- [{PREST[k]["titre"]}]({URL}/{PREST[k]["chemin"]}) : {PREST[k]["description"]}\n' for k in ("tlscontact", "vfs", "bls"))
+    autres = "".join(f'- [Visa {p["nom"]} pour les Tunisiens]({URL}/{p["chemin"]}) : {REGIMES[p["regime"]][0]}'
+                     f'{" (à confirmer)" if p["regime_statut"] != "sur" else ""}{", " + p["duree"] if p.get("duree") else ""}\n' for p in LEGERS)
     return f"""# Visa Tunisie — rendez-vous TLS, VFS, BLS et documents
 
 > Aide au visa depuis la Tunisie, pays par pays : qui reçoit le dossier (TLScontact, VFS Global, BLS, Almaviva, ambassade), lien officiel du rendez-vous, adresse de dépôt, frais, documents et règles. Chaque fiche a sa date de vérification et ses liens officiels ; une information non lue sur une page officielle est marquée « à confirmer ».
@@ -832,9 +1104,12 @@ Site indépendant et non officiel, publié par Clicvia (https://clicvia.com/). A
 
 ## Pays
 {pays}
+## Autres pays (fiches courtes : régime pour un passeport tunisien, frais en dinars, lien officiel)
+{autres}
 ## Prestataires
 {prest}
 ## Autres pages
+- [Carte des visas]({URL}/carte/) : carte du monde des régimes de visa pour les Tunisiens.
 - [Pass d'exemple]({URL}/pass/exemple/) : exemple complet ouvert à tous (visa France, tourisme, salarié).
 - [Arnaques à éviter]({URL}/arnaques/) : le rendez-vous ne s'achète pas ; seuls liens officiels.
 - [Journal des vérifications]({URL}/journal/) : changements des pages officielles, datés.
@@ -851,6 +1126,10 @@ def tout():
     pages = {"index.html": accueil()}
     for p in PAYS:
         pages[p["chemin"] + "index.html"] = page_pays(p)
+    for p in LEGERS:
+        pages[p["chemin"] + "index.html"] = page_legere(p)
+    if CARTE:
+        pages["carte/index.html"] = page_carte()
     for k in ("tlscontact", "vfs", "bls"):
         pages[PREST[k]["chemin"] + "index.html"] = page_prestataire(k)
     pages["pass/index.html"] = page_pass()

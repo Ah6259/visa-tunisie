@@ -1,0 +1,52 @@
+{
+ "id": "grece",
+ "nom": "Grèce",
+ "fiche": "legere",
+ "ordre": 110,
+ "chemin": "visa-grece/",
+ "continent": "europe-schengen",
+ "iso2": "gr",
+ "iso_num": "300",
+ "regime": "avant",
+ "duree": "90 jours sur 180",
+ "regime_statut": "sur",
+ "regime_source": "https://eur-lex.europa.eu/eli/reg/2018/1806/oj",
+ "centre": "VFS Global (Tunis), à confirmer",
+ "centre_statut": "confirmer",
+ "demarche": "Visa Schengen court séjour (type C) à demander avant le départ ; dossier déposé chez VFS Global (Tunis), à confirmer.",
+ "frais": [
+  {
+   "quoi": "Visa Schengen adulte",
+   "montant": 90,
+   "monnaie": "EUR",
+   "statut": "sur",
+   "source": "https://eur-lex.europa.eu/eli/reg/2024/1415/oj",
+   "note": "Tarif commun Schengen (règlement UE 2024/1415) ; 45 € de 6 à 12 ans, gratuit avant 6 ans"
+  }
+ ],
+ "documents": [
+  "Formulaire de demande signé",
+  "Passeport valable 3 mois après le retour, 2 pages libres",
+  "Photo d'identité récente aux normes",
+  "Assurance voyage d'au moins 30 000 €, valable dans tout l'espace Schengen",
+  "Billet ou réservation aller-retour",
+  "Logement : hôtel ou attestation d'accueil",
+  "Relevés bancaires des 3 derniers mois"
+ ],
+ "note": "Lieu de dépôt à confirmer auprès de l'ambassade (sources en désaccord).",
+ "liens": [
+  {
+   "quoi": "Ambassade de Grèce en Tunisie (section consulaire)",
+   "url": "https://www.mfa.gr/missionsabroad/en/tunisia-en/news/working-schedule-of-the-consular-office-of-the-embassy-of-greece-in-tunisia.html"
+  }
+ ],
+ "veille": [
+  {
+   "url": "https://www.mfa.gr/missionsabroad/en/tunisia-en/news/working-schedule-of-the-consular-office-of-the-embassy-of-greece-in-tunisia.html",
+   "robot": false,
+   "raison": "page qui refuse les robots : contrôlée par la Veille IA"
+  }
+ ],
+ "verifie_le": "2026-12-15",
+ "etat": "a_jour"
+}

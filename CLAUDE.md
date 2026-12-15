@@ -45,3 +45,18 @@
   (`modele` dans site.json) : « Modèle gratuit : … » sous le document concerné. Clics comptés `clic/lien-site-documents-<slug>`. Test dans test_site.mjs.
 - Choix (fiches officielles lues le 15/12) : prise en charge = France, Italie (mineurs/étudiants : ressources des parents), États-Unis, Royaume-Uni ;
   autorisation de voyage d'un mineur = Italie, Allemagne (signée par les deux parents, légalisée) ; attestation de travail = tous ; demande de congé = France.
+
+## Tous les pays, régimes, cours DT, carte, filtres (15/12/2026, VISA.MONDE)
+- Fiches légères : `donnees/pays/<id>.json` avec `"fiche": "legere"` (régime `sans_visa|evisa|arrivee|avant`, `regime_statut` `sur|confirmer`,
+  `duree`, `demarche`, `centre` si avant, `frais` = `{quoi, montant (nombre ou null), monnaie ISO, statut, source}`, `liens`, `veille`, `continent`,
+  `iso2`, `iso_num`). Les 7 fiches détaillées ont aussi `continent`, `regime`, `iso2`, `iso_num`. construire.py : `TOUS` = toutes,
+  `PAYS` = les 7 détaillées (Pass, questions, reponses.json, Telegram, menu), `LEGERS` = page courte `page_legere` (pas de Pass).
+- Frais : « ≈ N DT (cours BCT du JJ/MM/AAAA) » arrondi, depuis `donnees/cours.json` écrit par `tools/cours.py` (étape du robot `veille`) :
+  BCT (cours moyens interbancaires) croisée avec la BCE (écart EUR/USD > 3 % refusé ; monnaies absentes de la BCT calculées par l'euro ;
+  franc CFA = parité fixe). Prix `verifier` ou `null` = « Prix à vérifier sur le site officiel », jamais un chiffre.
+- Accueil : `choix_pays()` = barre de filtres (solution des annuaires) + groupes par continent repliés ; `assets/filtres.js` (?q, ?continent,
+  ?type, ?ordre=az ; type `avant-<centre>` = tlscontact, vfs, bls, almaviva, ambassade, autre).
+- Carte : `/carte/` (`page_carte`, `assets/carte.js` zoom) ; fond `donnees/carte-monde.json` fait par `tools/carte_monde.mjs` (Natural Earth 1:110m).
+- Drapeaux : flag-icons MIT ; fichier > 20 Ko remplacé par une version simple (Mexique, Équateur, Oman, voir LICENCE.txt).
+- Tests : `controlerMonde()` / `scriptsMonde()` dans test_site.mjs (badge = régime, ≈ DT + date du cours, aucun prix `verifier`, filtres,
+  carte -> bonne fiche, poids de l'accueil ≤ 300 Ko) ; `cours_dt()` dans test_veille.py.

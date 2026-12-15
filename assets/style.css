@@ -299,3 +299,47 @@ html[dir="rtl"] .aide-une{right:auto;left:-7px}
 .motif-avec-code .a-taper{padding:1px 6px;white-space:nowrap}
 .paie-vendeur{margin:6px 0 0;font-size:13px;font-weight:700}
 /*PAIEMENT-COMMUN-FIN*/
+/* VISA.MONDE (15/12/2026) : badges de régime, filtres de l'accueil, groupes par continent, fiches légères, carte du monde ; sombre ET clair (§ 65) */
+[hidden]{display:none!important}
+:root{--r-sans:#1B6E3A;--r-sans-f:#E3F4E8;--r-arr:#0B5E8A;--r-arr-f:#E1F0F8;--r-ev:#5B3A9E;--r-ev-f:#EEE8F8;--r-av:#8F4A00;--r-av-f:#FFEEDB;--hors:#D5DEE1;--tn:#B3261E}
+@media (prefers-color-scheme:dark){:root{--r-sans:#86E0A6;--r-sans-f:#143021;--r-arr:#8FD0F5;--r-arr-f:#10293A;--r-ev:#C9B4F5;--r-ev-f:#261B3D;--r-av:#FFC27A;--r-av-f:#3A2810;--hors:#2E4248;--tn:#FF8A80}}
+.badge-regime{display:inline-block;font-size:13px;font-weight:800;border-radius:999px;padding:3px 10px;line-height:1.3}
+.badge-regime.petit{font-size:11.5px;padding:1px 8px;margin:4px 0 2px;align-self:flex-start}
+.badge-regime.r-sans_visa{background:var(--r-sans-f);color:var(--r-sans)}
+.badge-regime.r-arrivee{background:var(--r-arr-f);color:var(--r-arr)}
+.badge-regime.r-evisa{background:var(--r-ev-f);color:var(--r-ev)}
+.badge-regime.r-avant{background:var(--r-av-f);color:var(--r-av)}
+.regime-ligne{margin:0 0 10px}
+.carte h2 .nb,.groupe .nb{display:inline-block;min-width:24px;text-align:center;font-size:12.5px;font-weight:800;background:var(--p-clair);color:var(--p);border-radius:999px;padding:1px 7px;margin-inline-start:6px;vertical-align:2px}
+.filtres{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 10px;margin:10px 0 4px}
+.filtres .champ{margin:0}
+.filtres label{display:block;font-size:12.5px;font-weight:700;color:var(--doux);margin-bottom:3px}
+.filtres input,.filtres select{width:100%;min-height:44px;font:inherit;font-size:15px;padding:8px 10px;border:1.5px solid var(--ligne);border-radius:10px;background:var(--carte);color:var(--texte)}
+.filtres-resultat{font-size:13.5px;font-weight:700;color:var(--p);margin:4px 0 6px;min-height:1em}
+.groupe{border-top:1px solid var(--ligne)}
+.groupe summary{list-style:none;cursor:pointer;display:flex;align-items:center;min-height:48px}
+.groupe summary::-webkit-details-marker{display:none}
+.groupe summary::after{content:"+";margin-inline-start:auto;font-weight:800;color:var(--p);font-size:20px}
+.groupe[open] summary::after{content:"−"}
+.groupe h3{font-size:16px;margin:0}
+.groupe .pays-grille{padding:0 0 12px}
+#liste-az{margin-top:8px}
+.dt{font-weight:700;color:var(--p)}
+.dt small{font-weight:400;color:var(--doux)}
+.legende{list-style:none;display:flex;flex-wrap:wrap;gap:6px 14px;padding:0;margin:0 0 10px;font-size:13.5px}
+.legende li{display:flex;align-items:center;gap:6px}
+.pastille{display:inline-block;width:14px;height:14px;border-radius:4px}
+.pastille.r-sans_visa,.carte-monde .r-sans_visa{background:var(--r-sans);fill:var(--r-sans)}
+.pastille.r-arrivee,.carte-monde .r-arrivee{background:var(--r-arr);fill:var(--r-arr)}
+.pastille.r-evisa,.carte-monde .r-evisa{background:var(--r-ev);fill:var(--r-ev)}
+.pastille.r-avant,.carte-monde .r-avant{background:var(--r-av);fill:var(--r-av)}
+.pastille.hors,.carte-monde .hors{background:var(--hors);fill:var(--hors)}
+.pastille.tn,.carte-monde .tn{background:var(--tn);fill:var(--tn)}
+.carte-cadre{overflow:auto;border:1px solid var(--ligne);border-radius:12px;background:var(--p-tres-clair);-webkit-overflow-scrolling:touch}
+.carte-monde{display:block;width:100%;height:auto}
+.carte-monde path,.carte-monde circle{stroke:var(--carte);stroke-width:.6}
+.carte-monde a:hover path,.carte-monde a:focus path,.carte-monde a:hover circle,.carte-monde a:focus circle{opacity:.75;stroke:var(--texte);stroke-width:1.2}
+.carte-monde a:focus{outline:none}
+.carte-monde .point{stroke-width:1.5}
+.zoom{display:flex;gap:8px;justify-content:flex-end;margin:0 0 8px}
+.zoom .btn{min-width:44px;min-height:44px;padding:6px 12px;font-size:20px;line-height:1}

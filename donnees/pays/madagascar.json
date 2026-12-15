@@ -1,0 +1,42 @@
+{
+ "id": "madagascar",
+ "nom": "Madagascar",
+ "fiche": "legere",
+ "ordre": 128,
+ "chemin": "visa-madagascar/",
+ "continent": "afrique",
+ "iso2": "mg",
+ "iso_num": "450",
+ "regime": "evisa",
+ "duree": "jusqu'à 90 jours",
+ "regime_statut": "confirmer",
+ "regime_source": "https://en.wikipedia.org/wiki/Visa_requirements_for_Tunisian_citizens",
+ "demarche": "Visa électronique en ligne, ou visa à l'arrivée.",
+ "frais": [
+  {
+   "quoi": "e-Visa 16 à 30 jours",
+   "montant": 35,
+   "monnaie": "EUR",
+   "statut": "confirmer",
+   "source": "https://evisamada-mg.com/",
+   "note": "15 jours : 30 € (presse)"
+  }
+ ],
+ "documents": [],
+ "note": "",
+ "liens": [
+  {
+   "quoi": "Portail officiel e-Visa de Madagascar",
+   "url": "https://evisamada-mg.com/"
+  }
+ ],
+ "veille": [
+  {
+   "url": "https://evisamada-mg.com/",
+   "robot": false,
+   "raison": "contrôlée par la Veille IA"
+  }
+ ],
+ "verifie_le": "2026-12-15",
+ "etat": "a_jour"
+}

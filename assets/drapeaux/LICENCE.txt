@@ -1,1 +1,2 @@
 Drapeaux : flag-icons (https://github.com/lipis/flag-icons), licence MIT, © 2013 Panayiotis Lipiridis. Espagne : drapeau civil simplifié, sans armoiries.
+Drapeaux simplifiés, sans armoiries (fichier d'origine > 20 Ko) : Mexique (emblème réduit à un disque), Équateur (drapeau civil), Oman (emblème réduit à deux sabres croisés stylisés) — 15/12/2026, VISA.MONDE.

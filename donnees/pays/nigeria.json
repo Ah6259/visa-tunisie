@@ -1,0 +1,47 @@
+{
+ "id": "nigeria",
+ "nom": "Nigeria",
+ "fiche": "legere",
+ "ordre": 124,
+ "chemin": "visa-nigeria/",
+ "continent": "afrique",
+ "iso2": "ng",
+ "iso_num": "566",
+ "regime": "evisa",
+ "duree": "30 jours",
+ "regime_statut": "confirmer",
+ "regime_source": "https://en.wikipedia.org/wiki/Visa_requirements_for_Tunisian_citizens",
+ "demarche": "Visa électronique obligatoire avant le départ.",
+ "frais": [
+  {
+   "quoi": "e-Visa tourisme",
+   "montant": null,
+   "monnaie": "USD",
+   "statut": "verifier",
+   "source": "https://immigration.gov.ng/visa",
+   "note": ""
+  }
+ ],
+ "documents": [
+  "Passeport valable 6 mois",
+  "Photo",
+  "Réservation d'hébergement",
+  "Billet retour"
+ ],
+ "note": "",
+ "liens": [
+  {
+   "quoi": "Service d'immigration du Nigeria",
+   "url": "https://immigration.gov.ng/visa"
+  }
+ ],
+ "veille": [
+  {
+   "url": "https://immigration.gov.ng/visa",
+   "robot": false,
+   "raison": "contrôlée par la Veille IA"
+  }
+ ],
+ "verifie_le": "2026-12-15",
+ "etat": "a_jour"
+}

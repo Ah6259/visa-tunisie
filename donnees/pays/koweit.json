@@ -1,0 +1,47 @@
+{
+ "id": "koweit",
+ "nom": "Koweït",
+ "fiche": "legere",
+ "ordre": 136,
+ "chemin": "visa-koweit/",
+ "continent": "moyen-orient",
+ "iso2": "kw",
+ "iso_num": "414",
+ "regime": "avant",
+ "duree": "selon le visa",
+ "regime_statut": "confirmer",
+ "regime_source": "https://en.wikipedia.org/wiki/Visa_requirements_for_Tunisian_citizens",
+ "demarche": "Visa à demander à l'ambassade du Koweït à Tunis avant le départ.",
+ "frais": [
+  {
+   "quoi": "Visa touristique",
+   "montant": null,
+   "monnaie": "KWD",
+   "statut": "verifier",
+   "source": "https://kuwaitvisa.moi.gov.kw/",
+   "note": ""
+  }
+ ],
+ "documents": [
+  "Passeport valable 6 mois",
+  "Billet retour"
+ ],
+ "note": "",
+ "liens": [
+  {
+   "quoi": "Portail des visas du Koweït (ministère de l'Intérieur)",
+   "url": "https://kuwaitvisa.moi.gov.kw/"
+  }
+ ],
+ "veille": [
+  {
+   "url": "https://kuwaitvisa.moi.gov.kw/",
+   "robot": false,
+   "raison": "contrôlée par la Veille IA"
+  }
+ ],
+ "centre": "l'ambassade du Koweït à Tunis",
+ "centre_statut": "confirmer",
+ "verifie_le": "2026-12-15",
+ "etat": "a_jour"
+}

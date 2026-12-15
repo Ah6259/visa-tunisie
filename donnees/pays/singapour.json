@@ -1,0 +1,43 @@
+{
+ "id": "singapour",
+ "nom": "Singapour",
+ "fiche": "legere",
+ "ordre": 146,
+ "chemin": "visa-singapour/",
+ "continent": "asie",
+ "iso2": "sg",
+ "iso_num": "702",
+ "regime": "avant",
+ "duree": "selon le visa",
+ "regime_statut": "sur",
+ "regime_source": "https://www.ica.gov.sg/enter-transit-depart/entering-singapore/visa_requirements",
+ "demarche": "Visa à demander avant le départ par un agent agréé ou un contact à Singapour (pas d'ambassade en Tunisie).",
+ "frais": [
+  {
+   "quoi": "Frais de dossier",
+   "montant": 30,
+   "monnaie": "SGD",
+   "statut": "confirmer",
+   "source": "https://www.ica.gov.sg/enter-transit-depart/entering-singapore/visa_requirements",
+   "note": "L'agent ajoute ses frais"
+  }
+ ],
+ "documents": [],
+ "note": "",
+ "liens": [
+  {
+   "quoi": "ICA Singapour : pays soumis au visa",
+   "url": "https://www.ica.gov.sg/enter-transit-depart/entering-singapore/visa_requirements"
+  }
+ ],
+ "veille": [
+  {
+   "url": "https://www.ica.gov.sg/enter-transit-depart/entering-singapore/visa_requirements",
+   "robot": true
+  }
+ ],
+ "centre": "un agent agréé ou une mission de Singapour",
+ "centre_statut": "confirmer",
+ "verifie_le": "2026-12-15",
+ "etat": "a_jour"
+}

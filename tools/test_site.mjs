@@ -11,7 +11,9 @@ const { JSDOM } = require("jsdom");
 
 const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..");
 const lire = f => readFileSync(join(RACINE, f), "utf8");
-const pays = readdirSync(join(RACINE, "donnees/pays")).map(f => JSON.parse(lire("donnees/pays/" + f)));
+const tousPays = readdirSync(join(RACINE, "donnees/pays")).map(f => JSON.parse(lire("donnees/pays/" + f)));
+const pays = tousPays.filter(p => p.fiche !== "legere");          // les 7 fiches détaillées (Pass, questions, Telegram)
+const legers = tousPays.filter(p => p.fiche === "legere");        // VISA.MONDE (15/12/2026) : fiches courtes
 const site = JSON.parse(lire("donnees/site.json"));
 let erreurs = [];
 const ok = (c, t) => { if (!c) erreurs.push(t); return c; };
@@ -36,7 +38,7 @@ for (const f of readdirSync(join(RACINE, "donnees/pays"))) {
   }
   ok(!/documents\.clicvia\.com\/(?!fr\/)/.test(h), `${p.chemin} : liens vers documents.clicvia.com toujours en français (fr/)`);
 }
-const CONCURRENTS = /axa[- ]schengen|izivisas|europevisacheck|atlys|visahq|visaguide|schengenvisainfo|traveltodo|fikrat ?safar|visa-algerie|lesafriques/i;
+const CONCURRENTS = /axa[- ]schengen|izivisas|europevisacheck|atlys|visahq|visaguide|schengenvisainfo|traveltodo|fikrat ?safar|visa-algerie\.|lesafriques/i;
 
 function controlerPage(chemin, h) {
   const d = new JSDOM(h).window.document;
@@ -102,6 +104,110 @@ function controlerDonnees() {
     const cout = r.sujets.find(s => s.id === "cout").reponse.join(" ");
     for (const f of p.frais.filter(f => f.statut !== "sur")) ok(cout.includes("site officiel"), `reponses.json ${p.id} : « ${f.quoi} » non vérifié sans renvoi au site officiel`);
   }
+}
+
+// ---- VISA.MONDE (15/12/2026) : régimes, badges, frais en DT au cours BCT, aucun chiffre « verifier » affiché, filtres, carte, poids ----
+const REGIMES = { sans_visa: "Sans visa", arrivee: "Visa à l'arrivée", evisa: "e-Visa", avant: "Visa avant le départ" };
+const CONTINENTS = ["europe-schengen", "europe-hors-schengen", "afrique", "moyen-orient", "asie", "amerique-nord", "amerique-sud"];
+const cours = existsSync(join(RACINE, "donnees/cours.json")) ? JSON.parse(lire("donnees/cours.json")) : null;
+const dateFr = iso => iso.split("-").reverse().join("/");
+const arrondiDt = v => v < 20 ? Math.max(1, Math.round(v)) : v < 200 ? 5 * Math.round(v / 5) : 10 * Math.round(v / 10);
+const sansEsp = t => t.replace(/[\s  ]+/g, " ");
+
+function controlerMonde() {
+  ok(legers.length >= 40, "VISA.MONDE : au moins 40 fiches légères attendues (" + legers.length + ")");
+  ok(cours && /^\d{4}-\d{2}-\d{2}$/.test(cours.date) && cours.taux.EUR > 1 && cours.taux.USD > 1, "donnees/cours.json : cours BCT daté avec EUR et USD");
+  const ids = new Set();
+  for (const p of tousPays) {
+    ok(!ids.has(p.iso_num) && /^\d{3}$/.test(p.iso_num || "") && /^[a-z]{2}$/.test(p.iso2 || ""), `${p.id} : codes ISO (iso2, iso_num unique)`); ids.add(p.iso_num);
+    ok(REGIMES[p.regime] && CONTINENTS.includes(p.continent), `${p.id} : régime et continent connus`);
+    const dr = join(RACINE, "assets/drapeaux", p.id + ".svg");
+    ok(existsSync(dr) && statSync(dr).size <= 20480, `${p.id} : drapeau présent et ≤ 20 Ko`);
+  }
+  const acc = new JSDOM(lire("index.html")).window.document;
+  for (const p of tousPays) {
+    const b = acc.querySelector(`#groupes a.pays-btn[href="/${p.chemin}"]`);
+    ok(b && b.dataset.type === p.regime && b.dataset.continent === p.continent && b.querySelector(`.badge-regime.r-${p.regime}`)?.textContent === REGIMES[p.regime],
+      `accueil : bouton ${p.id} avec le badge « ${REGIMES[p.regime]} » du bon régime et le bon continent`);
+  }
+  for (const p of pays) {
+    const d = new JSDOM(lire(p.chemin + "index.html")).window.document;
+    ok(p.regime === "avant", `${p.id} : fiche détaillée = visa avant le départ`);
+  }
+  for (const p of legers) {
+    const h = lire(p.chemin + "index.html"), d = new JSDOM(h).window.document;
+    ok(["sur", "confirmer"].includes(p.regime_statut), `${p.id} : régime « sur » ou « confirmer » (jamais publié sans source)`);
+    ok(p.liens.length >= 1 && /^https:\/\//.test(p.liens[0].url.replace(/^http:/, "https:")), `${p.id} : lien officiel`);
+    ok(/^\d{4}-\d{2}-\d{2}$/.test(p.verifie_le) && /Vérifié le|En cours de vérification/.test(d.body.textContent), `${p.id} : « vérifié le »`);
+    const badge = d.querySelector(".regime-ligne .badge-regime");
+    ok(badge && badge.classList.contains("r-" + p.regime) && badge.textContent === REGIMES[p.regime], `${p.id} : badge « ${REGIMES[p.regime]} » cohérent avec le régime`);
+    ok((p.regime_statut === "sur") === !d.querySelector(".regime-ligne .badge.doute"), `${p.id} : régime non vérifié = « à confirmer » à côté du badge`);
+    ok(new RegExp(`^(Visa ${p.nom}|${p.nom} sans visa|${p.nom} :)`).test(d.title) && /Tunisiens/.test(d.title), `${p.id} : titre « Visa ${p.nom} pour Tunisiens… » (${d.title})`);
+    const lignes = [...d.querySelectorAll("main li")].filter(li => li.querySelector(".quoi")).map(li => sansEsp(li.textContent));
+    for (const f of p.frais) {
+      ok(["sur", "confirmer", "verifier"].includes(f.statut), `${p.id} : statut de frais inconnu`);
+      const li = lignes.find(t => t.includes(sansEsp(f.quoi)));
+      ok(!!li, `${p.id} : ligne de frais « ${f.quoi} » absente`);
+      if (!li) continue;
+      if (f.statut === "verifier" || f.montant == null) {
+        ok(/Prix à vérifier sur le site officiel/.test(li) && !(f.montant && li.includes(String(f.montant))), `${p.id} : prix NON VÉRIFIÉ affiché (${f.quoi})`);
+        continue;
+      }
+      ok(f.statut === "sur" ? /vérifié/.test(li) : /à confirmer sur le site officiel/.test(li), `${p.id} : badge du prix « ${f.quoi} » selon son statut`);
+      if (f.montant > 0 && f.monnaie !== "TND") {
+        const t = cours.taux[f.monnaie] ?? cours.croises[f.monnaie];
+        if (t) ok(li.includes(`≈ ${sansEsp(String(arrondiDt(f.montant * t)))} DT (cours BCT du ${dateFr(cours.date)}`), `${p.id} : équivalent en DT avec la date du cours BCT (${f.quoi}) : ${li}`);
+      }
+    }
+    ok(!d.querySelector('a[href^="/pass/?pays="]'), `${p.id} : pas de Pass pour une fiche légère`);
+  }
+  // poids de l'accueil (§ 58 : ≤ ~300 Ko) : page + CSS + scripts + logo + drapeaux du groupe ouvert
+  const ouverts = [...acc.querySelectorAll("#groupes details[open] img.drapeau")].map(i => i.getAttribute("src").slice(1));
+  const poids = ["index.html", "assets/style.css", "assets/page.js", "assets/filtres.js", "assets/avis.js", "assets/logo.svg", ...ouverts]
+    .reduce((n, f) => n + statSync(join(RACINE, f)).size, 0);
+  ok(poids <= 300 * 1024, `accueil trop lourd : ${Math.round(poids / 1024)} Ko (≤ 300 Ko)`);
+  // carte : chaque pays de nos fiches est un lien vers SA fiche ; aucun lien vers une page absente
+  const carte = new JSDOM(lire("carte/index.html")).window.document;
+  const liens = [...carte.querySelectorAll("svg.carte-monde a")];
+  for (const p of tousPays) {
+    const a = liens.find(x => x.getAttribute("href") === "/" + p.chemin);
+    ok(a && a.getAttribute("aria-label") === `${p.nom} : ${REGIMES[p.regime]}` && a.querySelector(".r-" + p.regime), `carte : ${p.id} relié à sa fiche, couleur du régime`);
+  }
+  ok(liens.length === tousPays.length, `carte : ${liens.length} liens pour ${tousPays.length} pays`);
+  ok(carte.querySelectorAll(".lignes a").length === tousPays.length, "carte : liste équivalente (lecteur d'écran) complète");
+  const vs = JSON.parse(lire("donnees/veille.json"));
+  for (const p of legers) for (const s of p.veille) ok(typeof s.robot === "boolean" && (s.robot || s.raison), `${p.id} : source de veille sans raison`);
+  ok(vs && typeof vs === "object", "veille.json lisible");
+}
+
+async function scriptsMonde() {
+  const ouvrir = async (chemin, recherche, fichiers) => {
+    const dom = new JSDOM(lire(chemin), { url: "https://visa.clicvia.com/" + chemin.replace(/index\.html$/, "") + recherche, runScripts: "outside-only", pretendToBeVisual: true });
+    const w = dom.window; w.goatcounter = { count() {} };
+    for (const f of ["assets/page.js", ...fichiers]) w.eval(lire(f));
+    return w;
+  };
+  const vus = w => [...w.document.querySelectorAll("#groupes .pays-btn:not([hidden])")].map(b => b.getAttribute("href")).sort();
+  const attendus = f => tousPays.filter(f).map(p => "/" + p.chemin).sort();
+  let w = await ouvrir("index.html", "?continent=afrique&type=sans_visa", ["assets/filtres.js"]);
+  ok(JSON.stringify(vus(w)) === JSON.stringify(attendus(p => p.continent === "afrique" && p.regime === "sans_visa")), "filtres : Afrique + Sans visa = la bonne liste : " + vus(w).join(","));
+  ok([...w.document.querySelectorAll("#groupes details.groupe")].filter(g => !g.hidden).length === 1, "filtres : seuls les groupes qui ont des pays restent");
+  ok(/pays trouvé/.test(w.document.getElementById("filtres-resultat").textContent), "filtres : nombre de pays trouvés annoncé");
+  const f = w.document.getElementById("filtres");
+  f.elements.continent.value = ""; f.elements.type.value = "avant-vfs"; f.dispatchEvent(new w.Event("change", { bubbles: true }));
+  const vfs = tousPays.filter(p => p.regime === "avant" && (p.fiche === "legere" ? /vfs/i.test(p.centre || "") : p.prestataire === "vfs"));
+  ok(JSON.stringify(vus(w)) === JSON.stringify(vfs.map(p => "/" + p.chemin).sort()), "filtres : « Par dossier, chez VFS Global » = la bonne liste : " + vus(w).join(","));
+  ok(/type=avant-vfs/.test(w.location.search), "filtres : adresse partageable (?type=avant-vfs) : " + w.location.search);
+  f.elements.type.value = "evisa"; f.dispatchEvent(new w.Event("change", { bubbles: true }));
+  ok(JSON.stringify(vus(w)) === JSON.stringify(attendus(p => p.regime === "evisa")), "filtres : « Visa électronique » = la bonne liste");
+  f.elements.type.value = ""; f.elements.q.value = "cote d'ivoi"; f.dispatchEvent(new w.Event("input", { bubbles: true }));
+  ok(vus(w).length === 1 && vus(w)[0] === "/visa-cote-d-ivoire/", "recherche par nom (sans accents) : « cote d'ivoi » -> Côte d'Ivoire : " + vus(w));
+  w = await ouvrir("index.html", "?ordre=az", ["assets/filtres.js"]);
+  const az = [...w.document.querySelectorAll("#liste-az .pays-btn")].map(b => b.dataset.nom);
+  ok(az.length === tousPays.length && w.document.getElementById("groupes").hidden && az.every((x, i) => !i || az[i - 1].localeCompare(x, "fr") <= 0), "affichage A à Z : tous les pays, triés par nom");
+  w = await ouvrir("carte/index.html", "", ["assets/carte.js"]);
+  w.document.querySelector('[data-zoom="1"]').click();
+  ok(w.VisaCarte.niveau > 1 && /%/.test(w.document.getElementById("carte-monde").style.width), "carte : bouton + agrandit la carte");
 }
 
 async function scripts() {
@@ -298,7 +404,9 @@ async function tout() {
   ok(liste.length >= 17, "pages attendues : " + liste.length);
   for (const c of liste) controlerPage(c, lire(c));
   controlerDonnees();
+  controlerMonde();
   await scripts();
+  await scriptsMonde();
   const rb = lire("robots.txt");
   ok(/User-agent: GPTBot[\s\S]*?Disallow: \//.test(rb) && /User-agent: Claude-User[\s\S]*?Allow: \//.test(rb) && rb.includes("Sitemap: https://visa.clicvia.com/sitemap.xml"), "robots.txt");
   ok(lire("CNAME").trim() === "visa.clicvia.com", "CNAME");

@@ -1,0 +1,32 @@
+{
+ "id": "bresil",
+ "nom": "Brésil",
+ "fiche": "legere",
+ "ordre": 153,
+ "chemin": "visa-bresil/",
+ "continent": "amerique-sud",
+ "iso2": "br",
+ "iso_num": "076",
+ "regime": "sans_visa",
+ "duree": "90 jours",
+ "regime_statut": "sur",
+ "regime_source": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/decreto/D5169.htm",
+ "demarche": "Aucun visa : accord Brésil-Tunisie de 2004 (90 jours, 180 jours par an au plus).",
+ "frais": [],
+ "documents": [],
+ "note": "",
+ "liens": [
+  {
+   "quoi": "Décret 5.169/2004 (accord Brésil-Tunisie)",
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/decreto/D5169.htm"
+  }
+ ],
+ "veille": [
+  {
+   "url": "https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2004/decreto/D5169.htm",
+   "robot": true
+  }
+ ],
+ "verifie_le": "2026-12-15",
+ "etat": "a_jour"
+}

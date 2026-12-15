@@ -1,0 +1,38 @@
+{
+ "id": "japon",
+ "nom": "Japon",
+ "fiche": "legere",
+ "ordre": 140,
+ "chemin": "visa-japon/",
+ "continent": "asie",
+ "iso2": "jp",
+ "iso_num": "392",
+ "regime": "sans_visa",
+ "duree": "90 jours",
+ "regime_statut": "confirmer",
+ "regime_source": "https://www.leconomistemaghrebin.com/2022/09/26/japon-suppression-visa-touristes-tunisiens-octobre/",
+ "demarche": "Aucun visa depuis octobre 2022 : billet retour, hébergement et argent à présenter à l'arrivée.",
+ "frais": [],
+ "documents": [
+  "Passeport valable",
+  "Billet retour",
+  "Justificatif d'hébergement",
+  "Moyens financiers suffisants"
+ ],
+ "note": "",
+ "liens": [
+  {
+   "quoi": "Ambassade du Japon en Tunisie",
+   "url": "https://www.tn.emb-japan.go.jp/"
+  }
+ ],
+ "veille": [
+  {
+   "url": "https://www.tn.emb-japan.go.jp/",
+   "robot": false,
+   "raison": "page qui refuse les robots : contrôlée par la Veille IA"
+  }
+ ],
+ "verifie_le": "2026-12-15",
+ "etat": "a_jour"
+}

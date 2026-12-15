@@ -1,0 +1,46 @@
+{
+ "id": "qatar",
+ "nom": "Qatar",
+ "fiche": "legere",
+ "ordre": 132,
+ "chemin": "visa-qatar/",
+ "continent": "moyen-orient",
+ "iso2": "qa",
+ "iso_num": "634",
+ "regime": "evisa",
+ "duree": "selon le visa",
+ "regime_statut": "confirmer",
+ "regime_source": "https://en.wikipedia.org/wiki/Visa_requirements_for_Tunisian_citizens",
+ "demarche": "Visa à demander en ligne avant le départ sur la plateforme Hayya.",
+ "frais": [
+  {
+   "quoi": "Visa visiteur (Hayya)",
+   "montant": 100,
+   "monnaie": "QAR",
+   "statut": "confirmer",
+   "source": "https://mofa.gov.qa/en/consular-services/visas/visas",
+   "note": "Tarif lu sur le site du ministère, sans mention de la Tunisie"
+  }
+ ],
+ "documents": [
+  "Passeport valable 6 mois",
+  "Billet retour",
+  "Assurance santé"
+ ],
+ "note": "Page officielle ambiguë pour la Tunisie : confirmez auprès de l'ambassade du Qatar à Tunis.",
+ "liens": [
+  {
+   "quoi": "Visit Qatar : visas",
+   "url": "https://visitqatar.com/intl-en/plan-your-trip/visas"
+  }
+ ],
+ "veille": [
+  {
+   "url": "https://visitqatar.com/intl-en/plan-your-trip/visas",
+   "robot": false,
+   "raison": "contrôlée par la Veille IA"
+  }
+ ],
+ "verifie_le": "2026-12-15",
+ "etat": "a_jour"
+}

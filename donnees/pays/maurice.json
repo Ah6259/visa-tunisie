@@ -1,0 +1,37 @@
+{
+ "id": "maurice",
+ "nom": "Maurice",
+ "fiche": "legere",
+ "ordre": 127,
+ "chemin": "visa-maurice/",
+ "continent": "afrique",
+ "iso2": "mu",
+ "iso_num": "480",
+ "regime": "sans_visa",
+ "duree": "90 jours",
+ "regime_statut": "confirmer",
+ "regime_source": "https://en.wikipedia.org/wiki/Visa_requirements_for_Tunisian_citizens",
+ "demarche": "Aucun visa ; un formulaire d'arrivée en ligne peut être demandé.",
+ "frais": [],
+ "documents": [
+  "Passeport valable",
+  "Billet retour",
+  "Réservation d'hébergement"
+ ],
+ "note": "",
+ "liens": [
+  {
+   "quoi": "Bureau des passeports et de l'immigration de Maurice",
+   "url": "https://passport.govmu.org/"
+  }
+ ],
+ "veille": [
+  {
+   "url": "https://passport.govmu.org/",
+   "robot": false,
+   "raison": "contrôlée par la Veille IA"
+  }
+ ],
+ "verifie_le": "2026-12-15",
+ "etat": "a_jour"
+}

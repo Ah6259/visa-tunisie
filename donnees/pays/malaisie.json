@@ -1,0 +1,33 @@
+{
+ "id": "malaisie",
+ "nom": "Malaisie",
+ "fiche": "legere",
+ "ordre": 143,
+ "chemin": "visa-malaisie/",
+ "continent": "asie",
+ "iso2": "my",
+ "iso_num": "458",
+ "regime": "sans_visa",
+ "duree": "90 jours",
+ "regime_statut": "confirmer",
+ "regime_source": "https://en.wikipedia.org/wiki/Visa_requirements_for_Tunisian_citizens",
+ "demarche": "Aucun visa : passeport, billet retour et argent à présenter à l'arrivée.",
+ "frais": [],
+ "documents": [],
+ "note": "Formulaire d'arrivée en ligne (MDAC) à remplir avant le voyage.",
+ "liens": [
+  {
+   "quoi": "Immigration Malaisie",
+   "url": "https://www.imi.gov.my/"
+  }
+ ],
+ "veille": [
+  {
+   "url": "https://www.imi.gov.my/",
+   "robot": false,
+   "raison": "contrôlée par la Veille IA"
+  }
+ ],
+ "verifie_le": "2026-12-15",
+ "etat": "a_jour"
+}

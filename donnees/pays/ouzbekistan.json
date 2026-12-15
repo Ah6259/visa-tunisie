@@ -1,0 +1,54 @@
+{
+ "id": "ouzbekistan",
+ "nom": "Ouzbékistan",
+ "fiche": "legere",
+ "ordre": 150,
+ "chemin": "visa-ouzbekistan/",
+ "continent": "asie",
+ "iso2": "uz",
+ "iso_num": "860",
+ "regime": "evisa",
+ "duree": "30 jours",
+ "regime_statut": "sur",
+ "regime_source": "https://gov.uz/en/mfa/pages/o-zbekiston-respublikasi-vizasi",
+ "demarche": "Visa électronique à demander sur e-visa.gov.uz avant le départ.",
+ "frais": [
+  {
+   "quoi": "e-Visa une entrée",
+   "montant": 20,
+   "monnaie": "USD",
+   "statut": "sur",
+   "source": "https://gov.uz/en/mfa/pages/o-zbekiston-respublikasi-vizasi",
+   "note": ""
+  },
+  {
+   "quoi": "e-Visa entrées multiples (30 jours)",
+   "montant": 50,
+   "monnaie": "USD",
+   "statut": "sur",
+   "source": "https://gov.uz/en/mfa/pages/o-zbekiston-respublikasi-vizasi",
+   "note": ""
+  }
+ ],
+ "documents": [],
+ "note": "",
+ "liens": [
+  {
+   "quoi": "Ministère ouzbek des Affaires étrangères : visas",
+   "url": "https://gov.uz/en/mfa/pages/o-zbekiston-respublikasi-vizasi"
+  },
+  {
+   "quoi": "Portail officiel e-Visa",
+   "url": "https://e-visa.gov.uz/"
+  }
+ ],
+ "veille": [
+  {
+   "url": "https://gov.uz/en/mfa/pages/o-zbekiston-respublikasi-vizasi",
+   "robot": false,
+   "raison": "page lue par JavaScript seulement : contrôlée par la Veille IA"
+  }
+ ],
+ "verifie_le": "2026-12-15",
+ "etat": "a_jour"
+}

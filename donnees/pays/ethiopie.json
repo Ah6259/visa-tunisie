@@ -1,0 +1,47 @@
+{
+ "id": "ethiopie",
+ "nom": "Éthiopie",
+ "fiche": "legere",
+ "ordre": 123,
+ "chemin": "visa-ethiopie/",
+ "continent": "afrique",
+ "iso2": "et",
+ "iso_num": "231",
+ "regime": "evisa",
+ "duree": "30 jours",
+ "regime_statut": "confirmer",
+ "regime_source": "https://en.wikipedia.org/wiki/Visa_requirements_for_Tunisian_citizens",
+ "demarche": "Visa électronique à demander sur evisa.gov.et avant le départ.",
+ "frais": [
+  {
+   "quoi": "e-Visa tourisme 30 jours",
+   "montant": 62,
+   "monnaie": "USD",
+   "statut": "confirmer",
+   "source": "https://www.evisa.gov.et/",
+   "note": "Montant donné par la presse ; sources en désaccord"
+  }
+ ],
+ "documents": [
+  "Passeport valable 6 mois",
+  "Photo",
+  "Billet retour",
+  "Réservation d'hébergement"
+ ],
+ "note": "Visa à l'arrivée possible à l'aéroport d'Addis-Abeba seulement.",
+ "liens": [
+  {
+   "quoi": "Portail officiel e-Visa d'Éthiopie",
+   "url": "https://www.evisa.gov.et/"
+  }
+ ],
+ "veille": [
+  {
+   "url": "https://www.evisa.gov.et/",
+   "robot": false,
+   "raison": "contrôlée par la Veille IA"
+  }
+ ],
+ "verifie_le": "2026-12-15",
+ "etat": "a_jour"
+}

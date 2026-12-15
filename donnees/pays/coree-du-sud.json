@@ -1,0 +1,41 @@
+{
+ "id": "coree-du-sud",
+ "nom": "Corée du Sud",
+ "fiche": "legere",
+ "ordre": 141,
+ "chemin": "visa-coree-du-sud/",
+ "continent": "asie",
+ "iso2": "kr",
+ "iso_num": "410",
+ "regime": "evisa",
+ "duree": "30 jours",
+ "regime_statut": "confirmer",
+ "regime_source": "https://en.wikipedia.org/wiki/Visa_requirements_for_Tunisian_citizens",
+ "demarche": "Autorisation électronique K-ETA à demander en ligne avant le départ.",
+ "frais": [
+  {
+   "quoi": "K-ETA (autorisation électronique)",
+   "montant": 10000,
+   "monnaie": "KRW",
+   "statut": "sur",
+   "source": "https://www.k-eta.go.kr/portal/guidanceeng/index.do",
+   "note": "Montant lu sur le portail officiel"
+  }
+ ],
+ "documents": [],
+ "note": "Certains sites disent « visa obligatoire » : confirmez avant de partir.",
+ "liens": [
+  {
+   "quoi": "Portail officiel K-ETA",
+   "url": "https://www.k-eta.go.kr/portal/guidanceeng/index.do"
+  }
+ ],
+ "veille": [
+  {
+   "url": "https://www.k-eta.go.kr/portal/guidanceeng/index.do",
+   "robot": true
+  }
+ ],
+ "verifie_le": "2026-12-15",
+ "etat": "a_jour"
+}

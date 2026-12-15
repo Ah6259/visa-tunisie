@@ -1,0 +1,41 @@
+{
+ "id": "sri-lanka",
+ "nom": "Sri Lanka",
+ "fiche": "legere",
+ "ordre": 148,
+ "chemin": "visa-sri-lanka/",
+ "continent": "asie",
+ "iso2": "lk",
+ "iso_num": "144",
+ "regime": "evisa",
+ "duree": "30 jours",
+ "regime_statut": "sur",
+ "regime_source": "https://eta.gov.lk/slvisa/",
+ "demarche": "Autorisation électronique (ETA) à demander en ligne avant le départ.",
+ "frais": [
+  {
+   "quoi": "ETA touristique 30 jours",
+   "montant": null,
+   "monnaie": "USD",
+   "statut": "verifier",
+   "source": "https://eta.gov.lk/slvisa/",
+   "note": ""
+  }
+ ],
+ "documents": [],
+ "note": "La Tunisie n'est pas dans la liste des 40 pays à ETA gratuite.",
+ "liens": [
+  {
+   "quoi": "Portail officiel ETA du Sri Lanka",
+   "url": "https://eta.gov.lk/slvisa/"
+  }
+ ],
+ "veille": [
+  {
+   "url": "https://eta.gov.lk/slvisa/",
+   "robot": true
+  }
+ ],
+ "verifie_le": "2026-12-15",
+ "etat": "a_jour"
+}

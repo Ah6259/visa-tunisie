@@ -1,0 +1,47 @@
+{
+ "id": "irlande",
+ "nom": "Irlande",
+ "fiche": "legere",
+ "ordre": 112,
+ "chemin": "visa-irlande/",
+ "continent": "europe-hors-schengen",
+ "iso2": "ie",
+ "iso_num": "372",
+ "regime": "avant",
+ "duree": "90 jours au plus",
+ "regime_statut": "sur",
+ "regime_source": "https://api.ireland.ie/en/uae/abudhabi/services/visas/visas-for-ireland/",
+ "centre": "le consulat honoraire d'Irlande à Tunis (dossier traité à Abu Dhabi)",
+ "centre_statut": "sur",
+ "demarche": "Formulaire AVATS en ligne, puis dossier remis au consulat honoraire d'Irlande, envoyé à l'ambassade d'Abu Dhabi.",
+ "frais": [
+  {
+   "quoi": "Visa court séjour",
+   "montant": null,
+   "monnaie": "EUR",
+   "statut": "verifier",
+   "source": "https://www.irishimmigration.ie/preclearance-and-entry-visas-fees/",
+   "note": ""
+  }
+ ],
+ "documents": [],
+ "note": "L'Irlande n'est pas dans Schengen : le visa Schengen ne suffit pas.",
+ "liens": [
+  {
+   "quoi": "Ambassade d'Irlande à Abu Dhabi : visas pour l'Irlande",
+   "url": "https://api.ireland.ie/en/uae/abudhabi/services/visas/visas-for-ireland/"
+  },
+  {
+   "quoi": "Formulaire en ligne AVATS",
+   "url": "https://www.visas.inis.gov.ie/avats/OnlineHome.aspx"
+  }
+ ],
+ "veille": [
+  {
+   "url": "https://api.ireland.ie/en/uae/abudhabi/services/visas/visas-for-ireland/",
+   "robot": true
+  }
+ ],
+ "verifie_le": "2026-12-15",
+ "etat": "a_jour"
+}

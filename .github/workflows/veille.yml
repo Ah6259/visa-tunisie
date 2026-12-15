@@ -1,6 +1,7 @@
 # VEILLE des pages officielles, chaque jour (décision d'Ahmed du 14/12/2026) : tools/veille.py relit SEULEMENT les pages officielles
 # ouvertes aux robots (robots.txt respecté ; jamais VFS, TLScontact, France-Visas ni un système de rendez-vous), met à jour la date
 # « vérifié le », et en cas de changement marque la fiche « en cours de vérification » (journal public + veille-etat.txt -> carnet § 22).
+# Puis tools/cours.py lit le cours moyen interbancaire de la BCT (croisé avec la BCE) -> donnees/cours.json -> « ≈ N DT » des frais (VISA.MONDE).
 # Le robot reste VERT : un défaut est noté au carnet, la Veille IA (tâche Claude programmée) le traite.
 name: Veille des pages officielles
 on:
@@ -26,6 +27,9 @@ jobs:
       - name: Relire les pages officielles et reconstruire
         run: |
           python tools/veille.py
+      - name: Lire le cours du dinar (BCT croisee avec la BCE) et recalculer les equivalents en DT
+        run: |
+          python tools/cours.py
       - name: Verifier les pages avant envoi
         run: |
           python tools/construire.py --verifier
@@ -33,7 +37,7 @@ jobs:
         run: |
           git config user.name "robot-veille"
           git config user.email "robot-veille@users.noreply.github.com"
-          git add -A donnees veille-etat.txt index.html sitemap.xml llms.txt assets/reponses.json visa-*/ tlscontact/ vfs-global/ bls/ pass/ questions/ journal/ arnaques/ a-propos/
+          git add -A donnees veille-etat.txt index.html sitemap.xml llms.txt assets/reponses.json visa-*/ carte/ tlscontact/ vfs-global/ bls/ pass/ questions/ journal/ arnaques/ a-propos/
           if git diff --cached --quiet; then echo "Rien de nouveau."; exit 0; fi
           git commit -q -m "Veille : pages officielles relues"
           git pull --rebase --autostash -X theirs -q

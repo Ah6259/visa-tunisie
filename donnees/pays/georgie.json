@@ -1,0 +1,47 @@
+{
+ "id": "georgie",
+ "nom": "Géorgie",
+ "fiche": "legere",
+ "ordre": 151,
+ "chemin": "visa-georgie/",
+ "continent": "asie",
+ "iso2": "ge",
+ "iso_num": "268",
+ "regime": "evisa",
+ "duree": "selon le visa",
+ "regime_statut": "confirmer",
+ "regime_source": "https://en.wikipedia.org/wiki/Visa_requirements_for_Tunisian_citizens",
+ "demarche": "Visa électronique à faire en ligne sur evisa.gov.ge.",
+ "frais": [
+  {
+   "quoi": "e-Visa",
+   "montant": 20,
+   "monnaie": "USD",
+   "statut": "confirmer",
+   "source": "https://evisa.gov.ge/GeoVisa/en/Home/FAQ",
+   "note": "+ 2 % de frais ; la page ne cite pas la Tunisie"
+  }
+ ],
+ "documents": [
+  "Passeport valable 3 mois après le visa, 2 pages libres",
+  "Hébergement",
+  "Assurance voyage",
+  "Moyens financiers"
+ ],
+ "note": "",
+ "liens": [
+  {
+   "quoi": "Portail officiel e-Visa de Géorgie",
+   "url": "https://www.evisa.gov.ge/GeoVisa/"
+  }
+ ],
+ "veille": [
+  {
+   "url": "https://evisa.gov.ge/GeoVisa/en/Home/FAQ",
+   "robot": false,
+   "raison": "contrôlée par la Veille IA"
+  }
+ ],
+ "verifie_le": "2026-12-15",
+ "etat": "a_jour"
+}

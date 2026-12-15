@@ -1,0 +1,47 @@
+{
+ "id": "tanzanie",
+ "nom": "Tanzanie",
+ "fiche": "legere",
+ "ordre": 126,
+ "chemin": "visa-tanzanie/",
+ "continent": "afrique",
+ "iso2": "tz",
+ "iso_num": "834",
+ "regime": "arrivee",
+ "duree": "90 jours",
+ "regime_statut": "confirmer",
+ "regime_source": "https://en.wikipedia.org/wiki/Visa_requirements_for_Tunisian_citizens",
+ "demarche": "Visa électronique en ligne ou visa à l'arrivée.",
+ "frais": [
+  {
+   "quoi": "Visa tourisme une entrée",
+   "montant": 50,
+   "monnaie": "USD",
+   "statut": "confirmer",
+   "source": "https://www.my.tzembassy.go.tz/services/visa-fee",
+   "note": "Tarif d'une ambassade de Tanzanie"
+  }
+ ],
+ "documents": [
+  "Passeport valable 6 mois",
+  "Billet retour",
+  "Réservation d'hébergement",
+  "Fièvre jaune si zone à risque"
+ ],
+ "note": "",
+ "liens": [
+  {
+   "quoi": "Portail officiel des visas de Tanzanie",
+   "url": "https://visa.immigration.go.tz/"
+  }
+ ],
+ "veille": [
+  {
+   "url": "https://visa.immigration.go.tz/",
+   "robot": false,
+   "raison": "contrôlée par la Veille IA"
+  }
+ ],
+ "verifie_le": "2026-12-15",
+ "etat": "a_jour"
+}

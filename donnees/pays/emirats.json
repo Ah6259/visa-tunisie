@@ -1,0 +1,52 @@
+{
+ "id": "emirats",
+ "nom": "Émirats arabes unis",
+ "fiche": "legere",
+ "ordre": 130,
+ "chemin": "visa-emirats/",
+ "continent": "moyen-orient",
+ "iso2": "ae",
+ "iso_num": "784",
+ "regime": "avant",
+ "duree": "30 ou 60 jours",
+ "regime_statut": "confirmer",
+ "regime_source": "https://gdrfad.gov.ae/en/node/13896",
+ "demarche": "Visa électronique demandé AVANT le départ par un parrain : agence de voyage, hôtel ou compagnie aérienne.",
+ "frais": [
+  {
+   "quoi": "Visa tourisme 30 jours, une entrée (Dubaï)",
+   "montant": 200,
+   "monnaie": "AED",
+   "statut": "sur",
+   "source": "https://gdrfad.gov.ae/en/node/13896",
+   "note": "+ 5 % de TVA ; 60 jours : 300 AED ; l'agence ajoute ses frais"
+  }
+ ],
+ "documents": [
+  "Photo",
+  "Copie du passeport valable 6 mois",
+  "Billet de retour",
+  "Assurance santé valable aux Émirats"
+ ],
+ "note": "Le voyageur ne peut pas demander seul ce visa : il passe par un parrain agréé.",
+ "liens": [
+  {
+   "quoi": "GDRFA Dubaï : visa tourisme une entrée",
+   "url": "https://gdrfad.gov.ae/en/node/13896"
+  },
+  {
+   "quoi": "ICP (autres émirats) : services en ligne",
+   "url": "https://icp.gov.ae/en/"
+  }
+ ],
+ "veille": [
+  {
+   "url": "https://gdrfad.gov.ae/en/node/13896",
+   "robot": true
+  }
+ ],
+ "centre": "une agence, un hôtel ou une compagnie aérienne (parrain)",
+ "centre_statut": "confirmer",
+ "verifie_le": "2026-12-15",
+ "etat": "a_jour"
+}

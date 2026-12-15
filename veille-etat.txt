@@ -5,3 +5,4 @@ ok veille-visa-etats-unis
 ok veille-visa-france (aucune page lisible par robot : Veille IA)
 ok veille-visa-italie
 ok veille-visa-royaume-uni
+ok cours-dt-bct (cours BCT du 2026-12-11)
