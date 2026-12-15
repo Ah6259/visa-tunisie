@@ -18,7 +18,7 @@
    (jamais la balise fermante écrite ici : certains tests recopient ce fichier DANS la page), où pass-reglages.js appelle  PassCommun.brancher({ … réglage du site … })  (forme du réglage : LISEZMOI.md). */
 (function () {
   "use strict";
-  var VERSION = "2026-12-14a";
+  var VERSION = "2026-12-15a";
   var FORMSPREE = "https://formspree.io/f/mwlpakqj";
   var EMAIL_API = "https://api-email.clicvia.com/inscription";
   var WHATSAPP = "21624321390";
@@ -55,7 +55,14 @@
                        en: "Waiting for your payment: once it is checked, your Pass will open here by itself." },
     attenteImpossible: { fr: "En attente de votre paiement (vérification impossible pour le moment : revenez plus tard).",
                          ar: "في انتظار دفعتك (التثبت غير ممكن الآن: عد لاحقًا).",
-                         en: "Waiting for your payment (cannot check for now: come back later)." }
+                         en: "Waiting for your payment (cannot check for now: come back later)." },
+    // compteur d'appareils (COMPTEUR.TOUS, 15/12/2026) : {n} = limite d'appareils de ce Pass
+    appareilRefuse: { fr: "Ce Pass est déjà utilisé sur {n} appareils (sa limite). Ouvrez-le sur l'un de ces appareils ; si vous avez changé d'appareil, écrivez-nous sur WhatsApp au 24 321 390.",
+                      ar: "هذه الباقة مستعملة على ⁦{n}⁩ أجهزة (حدّها الأقصى). افتحها على أحد هذه الأجهزة؛ وإن غيّرت جهازك راسلنا عبر واتساب على ⁦24321390⁩.",
+                      en: "This Pass is already used on {n} devices (its limit). Open it on one of them; if you changed device, write to us on WhatsApp at +216 24 321 390." },
+    appareilBloque: { fr: "Ce Pass est bloqué pour 7 jours : il a été ouvert depuis trop d'appareils différents en peu de temps. Si c'est une erreur, écrivez-nous sur WhatsApp au 24 321 390.",
+                      ar: "هذه الباقة موقوفة ⁦7⁩ أيام: فُتحت من أجهزة مختلفة كثيرة في وقت قصير. إن كان ذلك خطأ راسلنا عبر واتساب على ⁦24321390⁩.",
+                      en: "This Pass is blocked for 7 days: it was opened on too many different devices in a short time. If this is a mistake, write to us on WhatsApp at +216 24 321 390." }
   };
 
   // ===== TEXTES COMMUNS DU PARCOURS D'ACHAT (30/11/2026, Ahmed : « tous les sites ont la même chose ; on modifie à UN endroit ») =====
@@ -318,11 +325,55 @@
   function aujourdhui() { return new Date().toISOString().slice(0, 10); }
   function echapperRe(s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
 
+  // ===== COMPTEUR D'APPAREILS (VISA.COMPTEUR puis COMPTEUR.TOUS, 15/12/2026, § 77, oui d'Ahmed) : protections 4 et 6 des Pass à code tapé.
+  // Le compteur en ligne GRATUIT https://pass-compteur.clicvia.com (Worker Cloudflare : outils communs/pass-compteur/) dit si CET appareil a
+  // sa place : au plus N appareils par code (N par formule, dans SITES de worker.js), code bloqué 7 jours tout seul si trop d'appareils
+  // différents en 24 h. Envoyé : site, identifiant du code (32 hexadécimaux : début de son empreinte PBKDF2, déjà publique dans le fichier
+  // des codes du site), numéro d'appareil tiré au hasard (gardé ici, « pass-appareil ») et formule. JAMAIS le code, le nom, le téléphone,
+  // l'e-mail. -> Promise { etat: "ok" | "refuse" | "bloque" | "panne", limite, jusqua } ; « panne » (pas de réponse en 5 s, erreur,
+  // identifiant absent) = le site ouvre le Pass quand même : on ne punit jamais un vrai client pour une panne.
+  // La CSP des pages qui l'appellent : connect-src https://pass-compteur.clicvia.com.
+  var COMPTEUR = "https://pass-compteur.clicvia.com/compter", CLE_APPAREIL = "pass-appareil", HEX32 = /^[0-9a-f]{32}$/, ATTENTE_COMPTEUR = 5000;
+  function appareil() {
+    try {
+      var a = localStorage.getItem(CLE_APPAREIL);
+      if (HEX32.test(a || "")) return a;
+      var u = new Uint8Array(16); window.crypto.getRandomValues(u);
+      a = ""; for (var i = 0; i < u.length; i++) a += (u[i] < 16 ? "0" : "") + u[i].toString(16);
+      localStorage.setItem(CLE_APPAREIL, a);
+      return localStorage.getItem(CLE_APPAREIL) === a ? a : "";
+    } catch (e) { return ""; }
+  }
+  function compteur(site, id, formule) {
+    id = String(id || "").toLowerCase().slice(0, 32);
+    var a = HEX32.test(id) && site ? appareil() : "";
+    if (!a || typeof fetch !== "function") return Promise.resolve({ etat: "panne" });
+    return new Promise(function (fin) {
+      var fait = false, minuterie = null;
+      function finir(r) { if (fait) return; fait = true; if (minuterie) clearTimeout(minuterie); fin(r); }
+      minuterie = setTimeout(function () { finir({ etat: "panne" }); }, ATTENTE_COMPTEUR);
+      try {
+        fetch(COMPTEUR, { method: "POST", headers: { "Content-Type": "text/plain" }, credentials: "omit",
+          body: JSON.stringify({ site: String(site), id: id, appareil: a, formule: String(formule || "") }) })
+          .then(function (r) { return r && r.ok ? r.json() : null; })
+          .then(function (j) { finir(j && (j.etat === "ok" || j.etat === "refuse" || j.etat === "bloque") ? j : { etat: "panne" }); },
+                function () { finir({ etat: "panne" }); });
+      } catch (e) { finir({ etat: "panne" }); }
+    });
+  }
+  // texte du refus (langue : "fr" | "ar" | "en" ; sinon celle de la page) ; "" si le Pass n'est pas refusé
+  function messageCompteur(r, langue) {
+    if (!r || (r.etat !== "refuse" && r.etat !== "bloque")) return "";
+    var o = TEXTES[r.etat === "bloque" ? "appareilBloque" : "appareilRefuse"], l = langue || document.documentElement.lang;
+    return (o[l] != null ? o[l] : o.fr).replace("{n}", String(Number(r.limite) > 0 ? Number(r.limite) : 2));
+  }
+
   var PC = window.PassCommun = {
     version: VERSION, textes: TEXTES, parcours: PARCOURS, cle: CLE, jours: JOURS, formspree: FORMSPREE, emailApi: EMAIL_API, whatsapp: WHATSAPP,
     coches: coches, dinars: dinars, telephoneTn: telephoneTn, telephoneInternational: telephoneInternational, encoder: encoder, nouveauCode: nouveauCode,
     texteCommun: texteCommun, messageWa: messageWa, lienWaMessage: lienWaMessage, remplirTextes: remplirTextes, echapperHtml: echapperHtml,
-    brancher: brancher, paiement: PAIEMENT, brancherPaiement: brancherPaiement, prixLu: prixLu
+    brancher: brancher, paiement: PAIEMENT, brancherPaiement: brancherPaiement, prixLu: prixLu,
+    compteur: compteur, appareil: appareil, messageCompteur: messageCompteur, adresseCompteur: COMPTEUR
   };
   window.ESSAI_ALERTES = { encoder: encoder };   // nom gardé : les tests des sites l'utilisent
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { brancherPaiement(document); });
@@ -548,9 +599,24 @@
         if (!b) return;
         compter("clic-paye", "« J'ai payé » touché");
         if (!provOn || !courante) return;
-        var r = ouvrirProv(affiche(courante.code, courante.formule));
+        var cp = affiche(courante.code, courante.formule), r = ouvrirProv(cp);
         direProv(b, r === "ouvert" ? texte("provisoireOuvert").replace("{fin}", finLue(lireProv().fin)) : texte("provisoireDeja"));
+        if (r === "ouvert") appareilProv(cp, b);
       }, true);
+      // COMPTEUR.TOUS (15/12/2026) : le Pass de 24 h occupe aussi une place d'appareil (réglage `compteur: { id: code -> Promise(empreinte),
+      // formule }`) ; refusé ou bloqué = ouverture de 24 h fermée tout de suite et dite ; panne = reste ouvert
+      function appareilProv(code, b) {
+        if (!R.compteur || typeof R.compteur.id !== "function") return;
+        var p; try { p = R.compteur.id(code); } catch (e) { p = null; }
+        Promise.resolve(p).then(function (id) { return compteur(R.site, id, R.compteur.formule); }, function () { return { etat: "panne" }; })
+          .then(function (c) {
+            if (c.etat !== "refuse" && c.etat !== "bloque") return;
+            oublierProv(code);
+            try { R.ouvrirProvisoire({ code: code, fin: 0, refus: c.etat }); } catch (e) {}
+            compter("pass-appareil-" + c.etat, c.etat === "bloque" ? "Pass bloqué (trop d'appareils)" : "Pass refusé (appareil en trop)");
+            direProv(b, messageCompteur(c, langue()));
+          });
+      }
       // promesse sous chaque bouton « J'ai payé » d'une commande (texte commun, seulement si le site ouvre le Pass 24 h)
       if (provOn) {
         var bw = document.querySelectorAll(selWa);
@@ -587,6 +653,7 @@
               if (e === "ok") compter("pass-ouvert", "Pass ouvert (paiement confirmé)");
               oublierProv(cc); oublier(); fermerAttente(); if (R.passOuvert) R.passOuvert(r);
             }
+            else if (e === "refuse" || e === "bloque") etatCommande("", messageCompteur(r, langue()));   // COMPTEUR.TOUS : appareil en trop
             else if (provOn && provActif(cc)) etatCommande("", texte("provisoireOuvert").replace("{fin}", finLue(lireProv().fin)));   // § 87.2 : Pass ouvert 24 h
             else etatCommande(e === "inconnu" ? "attentePaiement" : "attenteImpossible");
           }, function () { etatCommande("attenteImpossible"); });
