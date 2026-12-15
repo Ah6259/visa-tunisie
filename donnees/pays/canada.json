@@ -101,6 +101,12 @@
   "Liste personnalisée donnée par le portail : c'est elle qui compte",
   "Conseillés : anciens voyages, itinéraire, relevés bancaires, lettre de l'employeur"
  ],
+ "modeles": [
+  {
+   "slug": "attestation-de-travail",
+   "doc": 4
+  }
+ ],
  "documents_note": "Le portail officiel produit votre liste exacte selon vos réponses.",
  "regles": [
   "Demande en ligne obligatoire, sauf exceptions (handicap, document de réfugié).",

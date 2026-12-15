@@ -97,6 +97,15 @@
   "Réservation de vol",
   "Anciens visas"
  ],
+ "modeles": [
+  {
+   "slug": "attestation-de-travail",
+   "doc": 7
+  },
+  {
+   "slug": "autorisation-de-voyage-mineur"
+  }
+ ],
  "documents_note": "Originaux et copies. Traduction en allemand si un document n'est pas en français.",
  "regles": [
   "Dépôt au plus tard 15 jours avant le départ, sinon irrecevable ; au plus tôt 6 mois avant.",

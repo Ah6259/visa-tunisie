@@ -97,6 +97,12 @@
   "Relevés bancaires des 3 derniers mois",
   "Preuve de situation (travail, commerce, études)"
  ],
+ "modeles": [
+  {
+   "slug": "attestation-de-travail",
+   "doc": 7
+  }
+ ],
  "regles": [
   "Pas de rendez-vous BLS pour les visas nationaux (long séjour).",
   "Déposez au plus tôt 6 mois et au plus tard 15 jours avant le départ (règle Schengen)."

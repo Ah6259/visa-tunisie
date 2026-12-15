@@ -83,6 +83,16 @@
   "Preuves de vos attaches en Tunisie : travail, famille, biens",
   "Preuves du but du voyage et de la prise en charge des frais"
  ],
+ "modeles": [
+  {
+   "slug": "attestation-de-prise-en-charge",
+   "doc": 5
+  },
+  {
+   "slug": "attestation-de-travail",
+   "doc": 4
+  }
+ ],
  "documents_note": "L'ambassade n'a pas de liste fixe : « mieux vaut trop de documents que pas assez ». Lettre d'invitation et « Affidavit of Support » non nécessaires.",
  "regles": [
   "L'ambassade avertit : des arnaques aux frais de visa existent en Tunisie ; aucun site ne peut payer vos frais en ligne.",

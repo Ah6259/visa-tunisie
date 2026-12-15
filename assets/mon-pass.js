@@ -69,6 +69,12 @@
     p.documents.forEach(function (d) {
       var l = el("label", "case-doc"), c = el("input"); c.type = "checkbox"; c.name = "doc"; c.value = d.id; c.checked = (garde.docs || []).indexOf(d.id) >= 0;
       l.appendChild(c); l.appendChild(el("span", "", " " + d.texte)); docs.appendChild(l);
+      // 15/12/2026 (LIENS.SITES) : modèle gratuit de documents.clicvia.com sous le document concerné ; clic compté par page.js (data-clic)
+      (d.modeles || []).forEach(function (m) {
+        var pm = el("p", "petit modele-doc", "Modèle gratuit : "), a = el("a", "", m.nom);
+        a.href = m.url; a.rel = "noopener"; a.target = "_blank"; a.setAttribute("data-clic", "lien-site-documents-" + m.slug);
+        pm.appendChild(a); docs.appendChild(pm);
+      });
     });
     $("mp-docs-note").textContent = p.documents_note || "";
     var f = $("mp-controle");

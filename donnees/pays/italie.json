@@ -97,6 +97,18 @@
   "Relevés bancaires des 3 derniers mois",
   "Assurance voyage d'au moins 30 000 €"
  ],
+ "modeles": [
+  {
+   "slug": "attestation-de-prise-en-charge",
+   "doc": 4
+  },
+  {
+   "slug": "autorisation-de-voyage-mineur"
+  },
+  {
+   "slug": "attestation-de-travail"
+  }
+ ],
  "documents_note": "Liste complète dans la fiche officielle de votre motif (tourisme, famille, affaires).",
  "regles": [
   "Frais payés en espèces, en dinars."

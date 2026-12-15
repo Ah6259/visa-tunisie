@@ -89,6 +89,16 @@
   "Selon le cas : voyages des 10 dernières années, employeur, qui paie le voyage",
   "Traduction certifiée de tout document qui n'est pas en anglais"
  ],
+ "modeles": [
+  {
+   "slug": "attestation-de-prise-en-charge",
+   "doc": 5
+  },
+  {
+   "slug": "attestation-de-travail",
+   "doc": 5
+  }
+ ],
  "documents_note": "gov.uk liste les informations demandées dans le formulaire en ligne.",
  "regles": [
   "Demande au plus tôt 3 mois avant le voyage.",

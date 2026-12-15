@@ -136,11 +136,30 @@
     },
     {
      "id": "d7",
-     "texte": "Relevés bancaires des 3 derniers mois"
+     "texte": "Relevés bancaires des 3 derniers mois",
+     "modeles": [
+      {
+       "url": "https://documents.clicvia.com/fr/attestation-de-prise-en-charge/",
+       "nom": "Attestation de prise en charge",
+       "slug": "attestation-de-prise-en-charge"
+      }
+     ]
     },
     {
      "id": "d8",
-     "texte": "Preuve de situation : attestation de travail et de congé, registre de commerce ou carte d'étudiant"
+     "texte": "Preuve de situation : attestation de travail et de congé, registre de commerce ou carte d'étudiant",
+     "modeles": [
+      {
+       "url": "https://documents.clicvia.com/fr/attestation-de-travail/",
+       "nom": "Attestation de travail",
+       "slug": "attestation-de-travail"
+      },
+      {
+       "url": "https://documents.clicvia.com/fr/demande-de-conge/",
+       "nom": "Demande de congé",
+       "slug": "demande-de-conge"
+      }
+     ]
     },
     {
      "id": "d9",
@@ -238,7 +257,14 @@
     },
     {
      "id": "d4",
-     "texte": "Relevés bancaires des 3 derniers mois"
+     "texte": "Relevés bancaires des 3 derniers mois",
+     "modeles": [
+      {
+       "url": "https://documents.clicvia.com/fr/attestation-de-prise-en-charge/",
+       "nom": "Attestation de prise en charge",
+       "slug": "attestation-de-prise-en-charge"
+      }
+     ]
     },
     {
      "id": "d5",
@@ -363,7 +389,14 @@
     },
     {
      "id": "d7",
-     "texte": "Attestation de travail ou de scolarité"
+     "texte": "Attestation de travail ou de scolarité",
+     "modeles": [
+      {
+       "url": "https://documents.clicvia.com/fr/attestation-de-travail/",
+       "nom": "Attestation de travail",
+       "slug": "attestation-de-travail"
+      }
+     ]
     },
     {
      "id": "d8",
@@ -492,7 +525,14 @@
     },
     {
      "id": "d7",
-     "texte": "Preuve de situation (travail, commerce, études)"
+     "texte": "Preuve de situation (travail, commerce, études)",
+     "modeles": [
+      {
+       "url": "https://documents.clicvia.com/fr/attestation-de-travail/",
+       "nom": "Attestation de travail",
+       "slug": "attestation-de-travail"
+      }
+     ]
     }
    ],
    "documents_note": "",
@@ -597,7 +637,14 @@
     },
     {
      "id": "d4",
-     "texte": "Conseillés : anciens voyages, itinéraire, relevés bancaires, lettre de l'employeur"
+     "texte": "Conseillés : anciens voyages, itinéraire, relevés bancaires, lettre de l'employeur",
+     "modeles": [
+      {
+       "url": "https://documents.clicvia.com/fr/attestation-de-travail/",
+       "nom": "Attestation de travail",
+       "slug": "attestation-de-travail"
+      }
+     ]
     }
    ],
    "documents_note": "Le portail officiel produit votre liste exacte selon vos réponses.",
@@ -704,11 +751,25 @@
     },
     {
      "id": "d4",
-     "texte": "Preuves de vos attaches en Tunisie : travail, famille, biens"
+     "texte": "Preuves de vos attaches en Tunisie : travail, famille, biens",
+     "modeles": [
+      {
+       "url": "https://documents.clicvia.com/fr/attestation-de-travail/",
+       "nom": "Attestation de travail",
+       "slug": "attestation-de-travail"
+      }
+     ]
     },
     {
      "id": "d5",
-     "texte": "Preuves du but du voyage et de la prise en charge des frais"
+     "texte": "Preuves du but du voyage et de la prise en charge des frais",
+     "modeles": [
+      {
+       "url": "https://documents.clicvia.com/fr/attestation-de-prise-en-charge/",
+       "nom": "Attestation de prise en charge",
+       "slug": "attestation-de-prise-en-charge"
+      }
+     ]
     }
    ],
    "documents_note": "L'ambassade n'a pas de liste fixe : « mieux vaut trop de documents que pas assez ». Lettre d'invitation et « Affidavit of Support » non nécessaires.",
@@ -813,7 +874,19 @@
     },
     {
      "id": "d5",
-     "texte": "Selon le cas : voyages des 10 dernières années, employeur, qui paie le voyage"
+     "texte": "Selon le cas : voyages des 10 dernières années, employeur, qui paie le voyage",
+     "modeles": [
+      {
+       "url": "https://documents.clicvia.com/fr/attestation-de-prise-en-charge/",
+       "nom": "Attestation de prise en charge",
+       "slug": "attestation-de-prise-en-charge"
+      },
+      {
+       "url": "https://documents.clicvia.com/fr/attestation-de-travail/",
+       "nom": "Attestation de travail",
+       "slug": "attestation-de-travail"
+      }
+     ]
     },
     {
      "id": "d6",

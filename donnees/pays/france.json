@@ -98,6 +98,20 @@
   "Preuve de situation : attestation de travail et de congé, registre de commerce ou carte d'étudiant",
   "Anciens visas Schengen (copies)"
  ],
+ "modeles": [
+  {
+   "slug": "attestation-de-prise-en-charge",
+   "doc": 7
+  },
+  {
+   "slug": "attestation-de-travail",
+   "doc": 8
+  },
+  {
+   "slug": "demande-de-conge",
+   "doc": 8
+  }
+ ],
  "documents_note": "France-Visas donne votre liste exacte à la fin du formulaire : c'est elle qui compte.",
  "regles": [
   "Déposez au plus tôt 6 mois et au plus tard 15 jours avant le départ (règle Schengen).",

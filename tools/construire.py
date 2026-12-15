@@ -313,6 +313,28 @@ def court(u):
     return re.sub(r"^https?://(www\.)?", "", u)[:60]
 
 
+# Modèles gratuits de documents.clicvia.com (15/12/2026, LIENS.SITES : relier les sites). Pages françaises (fr/) ; une fois par page (§ 42) ;
+# clic compté « clic/lien-site-documents-<slug> » (page.js). Fiche pays : "modeles": [{"slug", "doc": n° du document (1 = premier) dans la liste du Pass}].
+DOCUMENTS_SITE = "https://documents.clicvia.com/fr/"
+MODELES = {"attestation-de-prise-en-charge": "Attestation de prise en charge", "attestation-de-travail": "Attestation de travail",
+           "demande-de-conge": "Demande de congé", "autorisation-de-voyage-mineur": "Autorisation de voyage d'un mineur",
+           "declaration-sur-l-honneur": "Déclaration sur l'honneur"}
+
+
+def lien_modele(slug, texte=None):
+    return (f'<a href="{DOCUMENTS_SITE}{slug}/" rel="noopener" target="_blank" data-clic="lien-site-documents-{slug}">'
+            f'{e(texte or MODELES[slug])}</a>')
+
+
+def ligne_modeles(p):
+    """Petite ligne sous « Documents à préparer » : les noms des modèles seulement (jamais la liste du Pass)."""
+    m = p.get("modeles") or []
+    if not m:
+        return ""
+    return (f'<p class="petit modeles">{ico("file-text", "ic-mini")} Modèles gratuits à remplir (documents.clicvia.com) : '
+            + " · ".join(lien_modele(x["slug"]) for x in m) + "</p>")
+
+
 def page_pays(p):
     k = p.get("prestataire")
     prest_lien = f'<a href="/{PREST[k]["chemin"]}">{e(PREST[k]["nom"])}</a>' if k and PREST[k].get("chemin") else e(prest_nom(p))
@@ -323,7 +345,7 @@ def page_pays(p):
     # Gratuit = les 3 premiers documents ; le reste et la liste propre à la situation sont dans le Pass ; source officielle en petit.
     vus, reste = p["documents"][:3], len(p["documents"]) - 3
     source = p.get("documents_source") or p["liens"][0]["url"]
-    docs = ("<ul class='cases'>" + "".join(f"<li>{e(x)}</li>" for x in vus) + "</ul>" +
+    docs = ("<ul class='cases'>" + "".join(f"<li>{e(x)}</li>" for x in vus) + "</ul>" + ligne_modeles(p) +
             ("<ul class='cases cases-floues' aria-hidden='true'>" + "<li>Document réservé au Pass</li>" * min(reste, 3) + "</ul>" if reste > 0 else "") +
             f'<p class="note">{ico("file-check", "ic-mini")} {"+ " + str(reste) + " autres documents et " if reste > 0 else ""}la liste propre à votre situation '
             f'(salarié, étudiant, retraité…), cochée une par une, dans le Pass {e(p["nom"])}.</p>' +
@@ -518,7 +540,9 @@ def contenu_pass():
             "ecrans": [{"texte": x["texte"], "detail": x.get("detail", ""), "lien": x.get("lien", ""), "bouton": x.get("bouton", "")} for x in ecr],
             "rendez_vous": {"texte": p["rendez_vous"].get("texte", ""), "doute": p["rendez_vous"]["statut"] != "sur", "source": p["rendez_vous"].get("source", "")},
             "depots": [{"ville": d.get("ville", ""), "adresse": d.get("adresse", ""), "doute": d["statut"] != "sur"} for d in p["depots"]],
-            "frais": frais, "documents": [{"id": f"d{i}", "texte": t} for i, t in enumerate(p["documents"], 1)],
+            "frais": frais, "documents": [{"id": f"d{i}", "texte": t, **({"modeles": [{"url": f"{DOCUMENTS_SITE}{m['slug']}/", "nom": MODELES[m["slug"]], "slug": m["slug"]}
+                                              for m in p.get("modeles", []) if m.get("doc") == i]} if any(m.get("doc") == i for m in p.get("modeles", [])) else {})}
+                          for i, t in enumerate(p["documents"], 1)],
             "documents_note": p.get("documents_note", ""), "liens": p.get("liens", []), "verifie_le": p["verifie_le"],
             "en_verification": p.get("etat") == "en_verification", "page": "/" + p["chemin"]})
     return json.dumps(out, ensure_ascii=False, indent=1) + "\n"
@@ -608,7 +632,8 @@ def page_mon_pass():
 def page_exemple():
     x = SITE["exemple"]
     p = PAR_ID[x["pays"]]
-    docs = "".join(f'<label class="case-doc"><input type="checkbox" name="doc" value="{e(d["id"])}"{" checked" if d["id"] in x["rempli"]["coches"] else ""}> <span>{e(d["texte"])}</span></label>' for d in x["documents"])
+    docs = "".join(f'<label class="case-doc"><input type="checkbox" name="doc" value="{e(d["id"])}"{" checked" if d["id"] in x["rempli"]["coches"] else ""}> <span>{e(d["texte"])}</span></label>'
+                   + (f'<p class="petit modele-doc">Modèle gratuit : {lien_modele(d["modele"])}</p>' if d.get("modele") else "") for d in x["documents"])
     cout_lignes, total = [], 0
     for c in x["cout"]:
         if c.get("frais"):
@@ -757,6 +782,7 @@ def page_a_propos():
   {replie("Qui sommes-nous ?", "<p>Visa Tunisie fait partie de Clicvia, qui réunit des services pratiques pour la Tunisie. Nous n'avons aucun lien avec les ambassades ni avec les prestataires (TLScontact, VFS Global, BLS, Almaviva).</p><p>Nous ne vendons ni rendez-vous ni visa. Nous n'encaissons aucun frais de visa. Seul le consulat décide.</p>", ouvert=True)}
   {replie("D'où viennent les informations ?", "<p>Uniquement des pages officielles : ambassades, ministères, prestataires officiels. Chaque information a son lien.</p><p>Une information lue sur la page officielle porte le badge « vérifié ». Sinon : « à confirmer » ou « à vérifier sur le site officiel ».</p>")}
   {replie("Comment c'est tenu à jour", "<p>Un robot relit chaque jour les pages officielles qui l'autorisent (" + e(", ".join(robots)) + "), en respectant leurs règles (robots.txt).</p><p>Une page qui change : la fiche passe « en cours de vérification » et le changement est noté au <a href='/journal/'>journal</a>.</p><p>Jamais lus par un robot : " + e(jamais) + ". Ceux-là sont contrôlés par notre Veille IA, par recherche web.</p>")}
+  {replie("Modèles de documents à remplir", "<p>Sous « Documents à préparer » et dans le Pass, des liens mènent aux modèles gratuits de notre site Documents Tunisie (documents.clicvia.com) : attestation de prise en charge, attestation de travail, demande de congé, autorisation de voyage d'un mineur. Le modèle se remplit sur votre téléphone ; rien n'est envoyé. Les clics sur ces liens sont comptés de façon anonyme.</p>")}
   {replie("Vos données", "<p>Aucun compte. Le contrôle du dossier se fait sur votre téléphone : rien n'est envoyé. Nous ne demandons jamais de numéro de passeport ni d'identifiant.</p><p>Pass : pour limiter le partage (2 appareils au plus), la page Mon Pass envoie seulement une empreinte de votre code et un numéro d'appareil tiré au hasard ; ni nom, ni téléphone, ni e-mail, ni adresse IP gardée.</p><p>Visites comptées sans cookie (GoatCounter).</p>")}
   {replie("Ce que nous ne ferons jamais", "<ul class='puces'><li>Réserver un rendez-vous à votre place, ou surveiller les créneaux par robot.</li><li>Vendre un rendez-vous ou promettre un visa.</li><li>Imiter un site officiel (ni drapeau, ni emblème).</li></ul>", 3)}
 </main>

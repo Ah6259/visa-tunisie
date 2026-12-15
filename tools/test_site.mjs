@@ -26,6 +26,16 @@ function pagesHtml(dossier = "") {
   }
   return out;
 }
+// 15/12/2026 (LIENS.SITES) : modèles gratuits de documents.clicvia.com, une fois par page, en français (fr/), clic compté lien-site-documents-<slug>
+for (const f of readdirSync(join(RACINE, "donnees/pays"))) {
+  const p = JSON.parse(lire("donnees/pays/" + f)), h = lire(p.chemin + "index.html");
+  for (const m of p.modeles || []) {
+    const lien = `href="https://documents.clicvia.com/fr/${m.slug}/" rel="noopener" target="_blank" data-clic="lien-site-documents-${m.slug}"`;
+    ok(h.split(lien).length === 2, `${p.chemin} : lien vers le modèle ${m.slug} (documents.clicvia.com/fr/), une seule fois, clic compté`);
+    ok(!m.doc || (m.doc >= 1 && m.doc <= p.documents.length), `${f} : modèle ${m.slug} relié à un document qui existe`);
+  }
+  ok(!/documents\.clicvia\.com\/(?!fr\/)/.test(h), `${p.chemin} : liens vers documents.clicvia.com toujours en français (fr/)`);
+}
 const CONCURRENTS = /axa[- ]schengen|izivisas|europevisacheck|atlys|visahq|visaguide|schengenvisainfo|traveltodo|fikrat ?safar|visa-algerie|lesafriques/i;
 
 function controlerPage(chemin, h) {

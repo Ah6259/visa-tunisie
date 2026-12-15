@@ -168,15 +168,18 @@
    },
    {
     "id": "releves",
-    "texte": "Relevés bancaires des 3 derniers mois"
+    "texte": "Relevés bancaires des 3 derniers mois",
+    "modele": "attestation-de-prise-en-charge"
    },
    {
     "id": "travail",
-    "texte": "Attestation de travail"
+    "texte": "Attestation de travail",
+    "modele": "attestation-de-travail"
    },
    {
     "id": "conge",
-    "texte": "Attestation de congé pour les dates du voyage"
+    "texte": "Attestation de congé pour les dates du voyage",
+    "modele": "demande-de-conge"
    },
    {
     "id": "visas",

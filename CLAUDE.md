@@ -38,3 +38,10 @@
 - `python tools/construire.py` (puis `--verifier`), `node tools/test_site.mjs` (après `npm install --no-save --no-package-lock jsdom@30` ; il compare aussi le module avec projets-ahmed et l'e-mail avec le vrai `verifier()` s'il est à côté),
   `python tools/test_veille.py`, `node telegram/test_worker.mjs`.
 - Avant « en ligne » : `python "outils visibilite/controle_complet.py" visa` (dans projets-ahmed) -> ANOMALIES 0.
+
+## Liens vers documents.clicvia.com (15/12/2026, LIENS.SITES)
+- Fiche pays : `"modeles": [{"slug", "doc": n° du document (1 = premier)}]` ; noms dans `MODELES` de construire.py ; pages FR seulement (`/fr/<slug>/`).
+- Page pays : une petite ligne « Modèles gratuits à remplir » sous les 3 documents gratuits (jamais la liste du Pass) ; Pass (mon-pass.js) et Pass d'exemple
+  (`modele` dans site.json) : « Modèle gratuit : … » sous le document concerné. Clics comptés `clic/lien-site-documents-<slug>`. Test dans test_site.mjs.
+- Choix (fiches officielles lues le 15/12) : prise en charge = France, Italie (mineurs/étudiants : ressources des parents), États-Unis, Royaume-Uni ;
+  autorisation de voyage d'un mineur = Italie, Allemagne (signée par les deux parents, légalisée) ; attestation de travail = tous ; demande de congé = France.
