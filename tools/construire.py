@@ -543,7 +543,7 @@ def accueil():
             {"@type": "ListItem", "position": i, "name": "Visa " + p["nom"], "url": f'{URL}/{p["chemin"]}'} for i, p in enumerate(TOUS, 1)]}]}
     corps = f"""<section class="hero"><div class="wrap">
   <h1>{e(SITE['titre'])}</h1>
-  <p class="intro">Pour chaque pays : sans visa, e-visa, visa à l'arrivée ou dossier ; le lien officiel, les frais en dinars et les documents.</p>
+  <p class="intro">Pour chaque pays : type de visa, lien officiel, frais en dinars et documents.</p>
   <span class="maj">Fiches vérifiées le {date_fr(MAJ)}</span>
 </div></section>
 <main class="wrap chevauche">
