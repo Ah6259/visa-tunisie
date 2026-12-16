@@ -87,7 +87,7 @@
                "ar": "نسيت الرمز في سبب الدفع؟ لا بأس: أرسل الوصل على واتساب وسنجد طلبك.",
                "en": "Forgot the code in the payment reference? No problem: send the proof on WhatsApp anyway, we will find your order." },
     "nouvelleCommande": { "fr": "Nouvelle commande", "ar": "طلب جديد", "en": "New order" },
-    "paieAppli": { "fr": "Ouvrez l'application :", "ar": "افتح التطبيق:", "en": "Open the app:" },
+    "paieAppli": { "fr": "Ouvrez l'application pour le paiement :", "ar": "افتح التطبيق للدفع:", "en": "Open the app to pay:" },
     "paieOuvrir": { "fr": "Ouvrir ›", "ar": "افتح ›", "en": "Open ›" },
     "paieTransfert": { "fr": "Faites un transfert :", "ar": "قم بتحويل:", "en": "Make a transfer:" },
     "paieNumero": { "fr": "Numéro :", "ar": "الرقم:", "en": "Number:" },
@@ -739,7 +739,7 @@
         // e-mail automatique au client (code, prix, paiement, WhatsApp… ; langue de la page ; Ahmed en copie) : une fois par commande
         if (!enCours.email) {
           enCours.email = true;
-          var j = { site: R.site, langue: c.langue, nom: c.nom, email: c.email, code: c.code, formule: c.formule };
+          var j = { site: R.site, langue: c.langue, nom: c.nom, email: c.email, telephone: c.tel, code: c.code, formule: c.formule };   // telephone : carnet des commandes (16/12/2026)
           if (R.telegram) j.lien_telegram = c.tg;
           var plus = R.email ? R.email(c) : null;
           if (plus) for (var k in plus) if (Object.prototype.hasOwnProperty.call(plus, k)) j[k] = plus[k];
