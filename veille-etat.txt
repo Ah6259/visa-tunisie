@@ -1,8 +1,64 @@
+ok veille-visa-afrique-du-sud (aucune page lisible par robot : Veille IA)
+ok veille-visa-algerie (aucune page lisible par robot : Veille IA)
 ok veille-visa-allemagne
+ok veille-visa-arabie-saoudite (aucune page lisible par robot : Veille IA)
+ok veille-visa-argentine (aucune page lisible par robot : Veille IA)
+ok veille-visa-autriche (aucune page lisible par robot : Veille IA)
+ok veille-visa-bahrein (aucune page lisible par robot : Veille IA)
+ok veille-visa-belgique
+ok veille-visa-bresil
+ok veille-visa-cameroun (aucune page lisible par robot : Veille IA)
 ok veille-visa-canada
+ok veille-visa-chine (aucune page lisible par robot : Veille IA)
+ok veille-visa-coree-du-sud
+ok veille-visa-cote-d-ivoire (aucune page lisible par robot : Veille IA)
+ok veille-visa-danemark
+ok veille-visa-egypte (aucune page lisible par robot : Veille IA)
+ok veille-visa-emirats
+ok veille-visa-equateur (aucune page lisible par robot : Veille IA)
 ok veille-visa-espagne
 ok veille-visa-etats-unis
+ok veille-visa-ethiopie (aucune page lisible par robot : Veille IA)
+ok veille-visa-finlande (aucune page lisible par robot : Veille IA)
 ok veille-visa-france (aucune page lisible par robot : Veille IA)
+ok veille-visa-georgie (aucune page lisible par robot : Veille IA)
+ok veille-visa-ghana
+ok veille-visa-grece (aucune page lisible par robot : Veille IA)
+ok veille-visa-inde (aucune page lisible par robot : Veille IA)
+ok veille-visa-indonesie (aucune page lisible par robot : Veille IA)
+ok veille-visa-iran (aucune page lisible par robot : Veille IA)
+ok veille-visa-irlande
+ok veille-visa-islande (aucune page lisible par robot : Veille IA)
 ok veille-visa-italie
+ok veille-visa-japon (aucune page lisible par robot : Veille IA)
+ok veille-visa-jordanie (aucune page lisible par robot : Veille IA)
+ok veille-visa-kenya
+ok veille-visa-koweit (aucune page lisible par robot : Veille IA)
+ok veille-visa-liban
+ok veille-visa-madagascar (aucune page lisible par robot : Veille IA)
+ok veille-visa-malaisie (aucune page lisible par robot : Veille IA)
+ok veille-visa-maldives
+ok veille-visa-maroc (aucune page lisible par robot : Veille IA)
+ok veille-visa-maurice (aucune page lisible par robot : Veille IA)
+ok veille-visa-mexique (aucune page lisible par robot : Veille IA)
+ok veille-visa-nigeria (aucune page lisible par robot : Veille IA)
+ok veille-visa-norvege
+ok veille-visa-oman
+ok veille-visa-ouzbekistan (aucune page lisible par robot : Veille IA)
+ok veille-visa-pays-bas
+ok veille-visa-pologne
+ok veille-visa-portugal (aucune page lisible par robot : Veille IA)
+ok veille-visa-qatar (aucune page lisible par robot : Veille IA)
 ok veille-visa-royaume-uni
-ok cours-dt-bct (cours BCT du 2026-12-11)
+ok veille-visa-russie (aucune page lisible par robot : Veille IA)
+ok veille-visa-rwanda
+ok veille-visa-senegal (aucune page lisible par robot : Veille IA)
+ok veille-visa-singapour
+ok veille-visa-sri-lanka
+ok veille-visa-suede (aucune page lisible par robot : Veille IA)
+ok veille-visa-suisse (aucune page lisible par robot : Veille IA)
+ok veille-visa-tanzanie (aucune page lisible par robot : Veille IA)
+ok veille-visa-thailande (aucune page lisible par robot : Veille IA)
+ok veille-visa-turquie
+ok veille-visa-vietnam
+ok cours-dt-bct (cours BCT du 2026-12-14)

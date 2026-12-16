@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-15",
+ "maj": "2026-12-16",
  "pays": [
   {
    "id": "france",
@@ -61,7 +61,7 @@
    "id": "italie",
    "nom": "Italie",
    "fiche": "https://visa.clicvia.com/visa-italie/",
-   "verifie_le": "2026-12-14",
+   "verifie_le": "2026-12-16",
    "etat": "a_jour",
    "officiel": "https://ambtunisi.esteri.it/fr/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/dove-chiedere-un-visto/",
    "sujets": [
@@ -114,7 +114,7 @@
    "id": "allemagne",
    "nom": "Allemagne",
    "fiche": "https://visa.clicvia.com/visa-allemagne/",
-   "verifie_le": "2026-12-14",
+   "verifie_le": "2026-12-16",
    "etat": "a_jour",
    "officiel": "https://tunis.diplo.de/tn-fr/service/05-visaeinreise/1672722-1672722",
    "sujets": [
@@ -168,7 +168,7 @@
    "id": "espagne",
    "nom": "Espagne",
    "fiche": "https://visa.clicvia.com/visa-espagne/",
-   "verifie_le": "2026-12-14",
+   "verifie_le": "2026-12-16",
    "etat": "a_jour",
    "officiel": "https://tunisia.blsspainvisa.com/",
    "sujets": [
@@ -222,7 +222,7 @@
    "id": "canada",
    "nom": "Canada",
    "fiche": "https://visa.clicvia.com/visa-canada/",
-   "verifie_le": "2026-12-14",
+   "verifie_le": "2026-12-16",
    "etat": "a_jour",
    "officiel": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/apply-visitor-visa.html",
    "sujets": [
@@ -276,7 +276,7 @@
    "id": "etats-unis",
    "nom": "États-Unis",
    "fiche": "https://visa.clicvia.com/visa-etats-unis/",
-   "verifie_le": "2026-12-14",
+   "verifie_le": "2026-12-16",
    "etat": "a_jour",
    "officiel": "https://tn.usembassy.gov/fr/visas-fr/visas-pour-non-immigrants/",
    "sujets": [
@@ -330,7 +330,7 @@
    "id": "royaume-uni",
    "nom": "Royaume-Uni",
    "fiche": "https://visa.clicvia.com/visa-royaume-uni/",
-   "verifie_le": "2026-12-14",
+   "verifie_le": "2026-12-16",
    "etat": "a_jour",
    "officiel": "https://www.gov.uk/standard-visitor",
    "sujets": [
