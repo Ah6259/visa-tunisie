@@ -42,7 +42,7 @@
     },
     // ligne prête à coller dans le bouton GitHub « pass » du dépôt privé visa-pass (case « ligne »)
     pourActiver: function (c) {
-      return "action: paye ; code: " + c.code + " ; nom: " + c.nom.replace(/;/g, ",") + " ; telephone: " + c.tel + " ; email: " + c.email +
+      return "action: paye ; site: visa ; code: " + c.code + " ; nom: " + c.nom.replace(/;/g, ",") + " ; telephone: " + c.tel + " ; email: " + c.email +
         " ; formule: " + c.formule + " ; pays: " + c.extra.pays + " ; situation: " + c.extra.situation;
     },
     email: function (c) { return { pays: c.extra.pays, situation: c.extra.situation }; },

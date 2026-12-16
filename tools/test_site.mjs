@@ -317,7 +317,7 @@ async function scripts() {
   await new Promise(r => setTimeout(r, 50));
   const code = t(D.getElementById("code-commande")), env = w.envois[0] || {};
   ok(/^VISA-[A-HJ-NP-Z2-9]{6}$/.test(code) && F.hidden && !D.getElementById("apres-pass").hidden, "envoi : « Dernière étape » avec le code VISA-XXXXXX : " + code);
-  ok(env.pour_activer === `action: paye ; code: ${code} ; nom: Sami Ben Ali ; telephone: 98765432 ; email: sami@exemple.tn ; formule: Pass Visa ; pays: italie ; situation: salarie`,
+  ok(env.pour_activer === `action: paye ; site: visa ; code: ${code} ; nom: Sami Ben Ali ; telephone: 98765432 ; email: sami@exemple.tn ; formule: Pass Visa ; pays: italie ; situation: salarie`,
     "ligne pour_activer du bouton « paye » : " + env.pour_activer);
   ok(env.code === code && env.pays === "italie" && env.situation === "salarie" && !/passeport/i.test(JSON.stringify(env)), "Formspree : code, pays, situation ; jamais de passeport");
   const em = w.emails[0] || {};
