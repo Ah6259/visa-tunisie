@@ -70,3 +70,8 @@
   § 88 : jamais la nuit (22 h - 8 h Tunis) ; ce qui est validé la nuit part à 8 h 00 (cron 7 h UTC de alerte-pass.yml).
   Une fois par changement et par client ; jamais d'adresse e-mail dans ce dépôt (test `aucune_adresse_client()` de test_veille.py).
 - Essai sans vrai client : `curl -X POST https://api-email.clicvia.com/visa-essai -d '{"ahmed":true}'` (faux clients vers delivered@resend.dev).
+- **Design system commun clicvia-ds (§ 91, lot 3, 17/12/2026)** : `assets/clicvia-ds/` = copie du module de projets-ahmed (JAMAIS modifiée ici :
+  `python "outils communs/design-system/synchroniser.py" --site visa`). tete() de construire.py : `<html class="ds">`, police Figtree hébergée
+  (avant : police du système), module chargé juste avant style.css avec le même `?v=` (empreinte des deux fichiers), CSP `font-src 'self'`.
+  Couleur du site = `--p` (bleu canard, clair en sombre) ; arrondis / ombres / polices = jetons `--ds-*` ; pied `.ds-pied` signé Clicvia (le filet
+  marine du pied est gardé). Pas de sélecteur de langue : site en français seulement (décision du 14/12). Test « clicvia-ds (§ 91) » dans test_site.mjs.

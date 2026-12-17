@@ -433,6 +433,30 @@ async function tout() {
   const sm = lire("sitemap.xml");
   for (const c of liste.filter(c => !/content="noindex/.test(lire(c)))) ok(sm.includes("<loc>https://visa.clicvia.com/" + c.replace(/index\.html$/, "") + "</loc>"), "sitemap : manque " + c);
   // aucun secret
+  const check = (t, c) => ok(c, t);
+// clicvia-ds (§ 91, lot 3 du 17/12/2026) : design system commun chargé AVANT style.css (même ?v=), <html class="ds">, police hébergée dans
+// le site (aucun Google Fonts : pages + CSP font-src 'self'), police de la langue préchargée, couleur d'identité --p, langue et pied communs
+{ const ds = [], pagesDs = [];
+  const tour = d => { for (const n of readdirSync(join(RACINE, d))) { const r = d ? d + "/" + n : n;
+    if (/^(node_modules|tools|assets|donnees|captures|donnees|telegram|\.git)$/.test(n)) continue;
+    if (statSync(join(RACINE, r)).isDirectory()) tour(r); else if (n === "index.html") pagesDs.push(r); } };
+  tour("");
+  for (const p of pagesDs) { const h = readFileSync(join(RACINE, p), "utf8");
+    if (/fonts\.(googleapis|gstatic)\.com/.test(h)) ds.push(p + " : Google Fonts");
+    if (!/<link rel="stylesheet" href="[^"]*assets\/style\.css/.test(h)) continue;
+    const m = h.match(/<link rel="stylesheet" href="[^"]*assets\/clicvia-ds\/clicvia-ds\.css(\?v=\w+)?">\n<link rel="stylesheet" href="[^"]*assets\/style\.css(\?v=\w+)?">/);
+    if (!m || m[1] !== m[2]) ds.push(p + " : module pas juste avant style.css (même ?v=)");
+    if (/Content-Security-Policy/.test(h) && !/font-src 'self'/.test(h)) ds.push(p + " : CSP sans font-src 'self'");
+    if (p.startsWith("video/")) continue;
+    if (!/<html [^>]*class="ds"/.test(h)) ds.push(p + " : <html class=\"ds\"> absent");
+    if (!new RegExp(`clicvia-ds/fonts/${/<html [^>]*lang="ar"/.test(h) ? "noto-kufi-arabic" : "figtree-latin"}\\.woff2" as="font"`).test(h)) ds.push(p + " : police de la langue non préchargée"); }
+  check(`clicvia-ds (§ 91) : ${pagesDs.length} pages branchées (module avant style.css, class="ds", police hébergée, CSP font-src 'self') ${ds.slice(0, 4).join(" | ")}`, pagesDs.length > 0 && !ds.length);
+  const cssDs = readFileSync(join(RACINE, "assets/style.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, ""), jsDs = readFileSync(join(RACINE, "tools/construire.py"), "utf8");
+  check("clicvia-ds (§ 91) : fichiers du module présents, couleur --p du site, polices du module (plus de pile Figtree / Noto Kufi dans style.css)",
+    ["clicvia-ds.css", "fonts/figtree-latin.woff2", "fonts/noto-kufi-arabic.woff2"].every(f => existsSync(join(RACINE, "assets/clicvia-ds", f)))
+    && /--p:/.test(cssDs) && !/Figtree,|"Noto Kufi Arabic",/.test(cssDs));
+  check("clicvia-ds (§ 91) : pied signé Clicvia (.ds-signature)" + (false ? " et sélecteur de langue commun (.ds-langues « Fr | ع »)" : ""),
+    /class="ds-signature"/.test(jsDs) && (!false || /class="ds-langues"/.test(jsDs))); }
   const tous = [];
   const parcourir = d => { for (const n of readdirSync(join(RACINE, d))) { if (/^(node_modules|\.git)$/.test(n)) continue; const c = join(d, n); statSync(join(RACINE, c)).isDirectory() ? parcourir(c) : /\.(js|mjs|py|json|html|yml|txt|md|toml)$/.test(n) && tous.push(c); } };
   parcourir("");

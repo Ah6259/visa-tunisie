@@ -44,7 +44,7 @@ PREST = json.loads((D / "prestataires.json").read_text(encoding="utf-8"))
 JOURNAL = json.loads((D / "journal.json").read_text(encoding="utf-8")) if (D / "journal.json").exists() else []
 URL = SITE["url"].rstrip("/")
 GC = "https://prix-eaux-tunisie.goatcounter.com"
-CSP = ("default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self'; img-src 'self' data: " + GC +
+CSP = ("default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self'; font-src 'self'; img-src 'self' data: " + GC +
        "; connect-src 'self' " + GC + " https://formspree.io https://api-email.clicvia.com https://pass-compteur.clicvia.com; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io")
 NOMS_COURTS = {"etats-unis": "USA", "royaume-uni": "UK"}
 # Module commun du Pass (§ 70.8, § 87) : textes communs (bloc PARCOURS) et étape de paiement (bloc PAIEMENT), lus dans la copie du site
@@ -93,9 +93,11 @@ def insecables(page):
 # ------------------------------------------------------------------ morceaux communs ---------------------------------------
 def tete(chemin, titre, description, jsonld=None, noindex=False, og_type="website"):
     url = URL + "/" + chemin
-    v_css, v_js = version("assets/style.css"), version("assets/page.js")
+    # clicvia-ds (§ 91, lot 3, 17/12/2026) : le module commun et style.css partagent le même ?v= (empreinte des deux)
+    v_css = hashlib.sha1((RACINE / "assets/clicvia-ds/clicvia-ds.css").read_bytes() + (RACINE / "assets/style.css").read_bytes()).hexdigest()[:10]
+    v_js = version("assets/page.js")
     return f"""<!doctype html>
-<html lang="fr" dir="ltr" translate="no">
+<html lang="fr" dir="ltr" translate="no" class="ds">
 <head>
 <meta charset="utf-8">
 <meta name="google" content="notranslate">
@@ -125,6 +127,9 @@ def tete(chemin, titre, description, jsonld=None, noindex=False, og_type="websit
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Visa TN">
 <meta name="theme-color" content="{SITE['couleur']}">
+<!-- clicvia-ds (§ 91) : design system commun de tous les sites Clicvia, police Figtree hébergée dans le site -->
+<link rel="preload" href="/assets/clicvia-ds/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/clicvia-ds/clicvia-ds.css?v={v_css}">
 <link rel="stylesheet" href="/assets/style.css?v={v_css}">
 <script src="/assets/page.js?v={v_js}"></script>
 </head>
@@ -152,8 +157,9 @@ def pied():
     v_avis = version("assets/avis.js")
     pays = "".join(f'<a href="/{p["chemin"]}">Visa {e(p["nom"])}</a>' for p in PAYS)
     prest = "".join(f'<a href="/{PREST[k]["chemin"]}">{e(PREST[k]["nom"])} Tunisie</a>' for k in ("tlscontact", "vfs", "bls"))
-    return f"""<footer id="pied">
+    return f"""<footer id="pied" class="ds-pied">
   <div class="wrap">
+    <a class="ds-signature" href="https://clicvia.com/" rel="noopener">Clicvia</a>
     <div class="pied-logo"><img src="/assets/logo.svg" alt="" width="24" height="24"> Visa Tunisie</div>
     <nav aria-label="Pages du site">{pays}{prest}
       <a href="/#pays">Tous les pays ({len(TOUS)})</a><a href="/carte/">Carte des visas</a>
