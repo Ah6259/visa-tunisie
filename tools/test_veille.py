@@ -41,6 +41,12 @@ def preparer():
     t = pathlib.Path(tempfile.mkdtemp())
     shutil.copytree(ICI.parent / "donnees", t / "donnees")
     (t / "donnees" / "veille.json").unlink(missing_ok=True)
+    # 17/12/2026 : les vraies fiches servent de décor ; une fiche réellement « en cours de vérification » (page officielle changée,
+    # ex. Canada, États-Unis, Oman) faussait le scénario (« 1er passage : tout ok ») : dans la COPIE, toutes repartent « à jour »
+    for f in (t / "donnees" / "pays").glob("*.json"):
+        p = json.loads(f.read_text(encoding="utf-8"))
+        if p.get("etat") == "en_verification":
+            p["etat"] = "a_jour"; f.write_text(json.dumps(p, ensure_ascii=False, indent=1), encoding="utf-8")
     veille.D, veille.ETAT, veille.SORTIE = t / "donnees", t / "donnees" / "veille.json", t / "veille-etat.txt"
     veille._robots.clear()
     return t
