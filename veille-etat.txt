@@ -8,7 +8,7 @@ ok veille-visa-bahrein (aucune page lisible par robot : Veille IA)
 ok veille-visa-belgique
 ok veille-visa-bresil
 ok veille-visa-cameroun (aucune page lisible par robot : Veille IA)
-ok veille-visa-canada
+DÉFAUT veille-visa-canada page officielle changée, fiche en cours de vérification : https://ircc.canada.ca/english/information/fees/fees.asp
 ok veille-visa-chine (aucune page lisible par robot : Veille IA)
 ok veille-visa-coree-du-sud
 ok veille-visa-cote-d-ivoire (aucune page lisible par robot : Veille IA)
@@ -17,7 +17,7 @@ ok veille-visa-egypte (aucune page lisible par robot : Veille IA)
 ok veille-visa-emirats
 ok veille-visa-equateur (aucune page lisible par robot : Veille IA)
 ok veille-visa-espagne
-ok veille-visa-etats-unis
+DÉFAUT veille-visa-etats-unis page officielle changée, fiche en cours de vérification : https://tn.usembassy.gov/visas/nonimmigrant-visas/
 ok veille-visa-ethiopie (aucune page lisible par robot : Veille IA)
 ok veille-visa-finlande (aucune page lisible par robot : Veille IA)
 ok veille-visa-france (aucune page lisible par robot : Veille IA)
@@ -43,7 +43,7 @@ ok veille-visa-maurice (aucune page lisible par robot : Veille IA)
 ok veille-visa-mexique (aucune page lisible par robot : Veille IA)
 ok veille-visa-nigeria (aucune page lisible par robot : Veille IA)
 ok veille-visa-norvege
-ok veille-visa-oman
+DÉFAUT veille-visa-oman page officielle changée, fiche en cours de vérification : https://www.fm.gov.om/en/entry-visa/
 ok veille-visa-ouzbekistan (aucune page lisible par robot : Veille IA)
 ok veille-visa-pays-bas
 ok veille-visa-pologne
