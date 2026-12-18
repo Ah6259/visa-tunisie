@@ -10,7 +10,7 @@ ok veille-visa-bresil
 ok veille-visa-cameroun (aucune page lisible par robot : Veille IA)
 DÉFAUT veille-visa-canada page officielle changée, fiche en cours de vérification : https://ircc.canada.ca/english/information/fees/fees.asp
 ok veille-visa-chine (aucune page lisible par robot : Veille IA)
-ok veille-visa-coree-du-sud
+DÉFAUT veille-visa-coree-du-sud page officielle changée, fiche en cours de vérification : https://www.k-eta.go.kr/portal/guidanceeng/index.do
 ok veille-visa-cote-d-ivoire (aucune page lisible par robot : Veille IA)
 ok veille-visa-danemark
 ok veille-visa-egypte (aucune page lisible par robot : Veille IA)
