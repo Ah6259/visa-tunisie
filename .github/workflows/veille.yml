@@ -38,11 +38,17 @@ jobs:
         run: |
           git config user.name "robot-veille"
           git config user.email "robot-veille@users.noreply.github.com"
-          git add -A donnees veille-etat.txt index.html sitemap.xml llms.txt assets/reponses.json visa-*/ carte/ tlscontact/ vfs-global/ bls/ pass/ questions/ journal/ arnaques/ a-propos/
+          # 19/12/2026 : assets/pass-contenu.json et video/ (refaits par construire.py) n'étaient pas enregistrés -> robot Tests rouge
+          git add -A donnees veille-etat.txt index.html sitemap.xml llms.txt assets/reponses.json assets/pass-contenu.json video/ visa-*/ carte/ tlscontact/ vfs-global/ bls/ pass/ questions/ journal/ arnaques/ a-propos/
           if git diff --cached --quiet; then echo "Rien de nouveau."; exit 0; fi
           git commit -q -m "Veille : pages officielles relues"
           git pull --rebase --autostash -X theirs -q
           git push -q
+      - name: Aucun fichier refait oublie (sinon robot Tests rouge au prochain envoi)
+        run: |
+          reste=$(git status --porcelain --untracked-files=no)
+          if [ -n "$reste" ]; then echo "::error::fichiers refaits mais NON enregistres (ajouter a git add) :"; echo "$reste"; exit 1; fi
+          echo "oui"
       - name: Filet de l'alerte des Pass (service e-mail, jamais deux fois le meme e-mail)
         run: |
           r=$(curl -sS -m 60 -X POST -H "Content-Type: application/json" -d '{}' -w ' HTTP%{http_code}' https://api-email.clicvia.com/visa-nouveautes || true)
