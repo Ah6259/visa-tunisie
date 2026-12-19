@@ -61,4 +61,4 @@ ok veille-visa-tanzanie (aucune page lisible par robot : Veille IA)
 ok veille-visa-thailande (aucune page lisible par robot : Veille IA)
 ok veille-visa-turquie
 ok veille-visa-vietnam
-ok cours-dt-bct (cours BCT du 2026-12-15)
+ok cours-dt-bct (cours BCT du 2026-12-16)
