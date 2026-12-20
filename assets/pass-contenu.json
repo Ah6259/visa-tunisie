@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-19",
+ "maj": "2026-12-20",
  "impressions": {
   "Pass Visa": 5,
   "Pass Agence": 60
@@ -298,7 +298,7 @@
      "url": "https://ambtunisi.esteri.it/fr/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/quanto-costa-un-visto-e-come-pagare/"
     }
    ],
-   "verifie_le": "2026-12-19",
+   "verifie_le": "2026-12-20",
    "en_verification": false,
    "page": "/visa-italie/"
   },
@@ -558,7 +558,7 @@
      "url": "https://www.exteriores.gob.es/Embajadas/tunez/fr/ServiciosConsulares/Paginas/Consular/Visados-Schengen.aspx"
     }
    ],
-   "verifie_le": "2026-12-19",
+   "verifie_le": "2026-12-20",
    "en_verification": false,
    "page": "/visa-espagne/"
   },
@@ -912,7 +912,7 @@
      "url": "https://www.gov.uk/check-uk-visa"
     }
    ],
-   "verifie_le": "2026-12-19",
+   "verifie_le": "2026-12-20",
    "en_verification": false,
    "page": "/visa-royaume-uni/"
   }
