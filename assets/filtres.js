@@ -56,5 +56,6 @@
   form.addEventListener("submit", function (e) { e.preventDefault(); appliquer(true); });
   window.VisaFiltres = { appliquer: appliquer };
   appliquer(false);
-  if (dep.toString() && location.hash !== "#pays") { var s = document.getElementById("pays"); if (s && s.scrollIntoView) s.scrollIntoView(); }
+  // § 97 (20/12/2026) : défiler seulement pour un VRAI filtre (?fbclid=, ?utm_… venus de Facebook gardaient le visiteur sous le titre)
+  if (["q", "continent", "type", "ordre"].some(function (k) { return dep.get(k); }) && location.hash !== "#pays") { var s = document.getElementById("pays"); if (s && s.scrollIntoView) s.scrollIntoView(); }
 })();
