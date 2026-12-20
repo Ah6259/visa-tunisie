@@ -294,6 +294,10 @@ async function scripts() {
     const PROJ = [process.env.PROJETS_AHMED, join(RACINE, "../projets-ahmed"), join(RACINE, "../..")].filter(Boolean).find(x => existsSync(join(x, "outils communs/pass-commun/pass-commun.js")));
     if (PROJ) ok(readFileSync(join(PROJ, "outils communs/pass-commun/pass-commun.js")).equals(readFileSync(join(RACINE, "assets/pass-commun.js"))), "copie du module différente de projets-ahmed (synchroniser.py)");
     ok(/connect-src[^;]*https:\/\/api-email\.clicvia\.com/.test(lire("pass/index.html")), "CSP pass/ : api-email.clicvia.com manque dans connect-src");
+    { // 20/12/2026 (Ahmed) : inscription simplifiée — rien sous le bouton, pas de « renouvellement automatique », 4 avantages courts avec icône
+      const h = lire("pass/index.html"), lis = (h.match(/<ul class="cases compacts">([\s\S]*?)<\/ul>/) || [])[1] || "";
+      ok(!/data-pc="donneesForm"/.test(h) && !/renouvellement automatique/.test(h) && /data-pc="boutonCommande"/.test(h)
+        && (lis.match(/<li>/g) || []).length === 4 && /<li>📋/.test(lis), "pass/ : inscription simplifiée du 20/12 (phrase sous le bouton, renouvellement, avantages compacts)"); }
     const ordre = (lire("pass/index.html").match(/assets\/[a-z-]+\.js/g) || []).filter(x => SCRIPTS_PASS.includes(x));
     ok(ordre.join() === SCRIPTS_PASS.join(), "pass/ : scripts dans l'ordre pass-acces, pass, pass-commun, pass-reglages : " + ordre.join());
     const ac = JSON.parse(lire("pass/acces.json"));

@@ -135,6 +135,7 @@ h1{font-size:clamp(23px,6.2vw,32px);line-height:1.18;margin:0 0 8px}
 .cases li{position:relative;padding:7px 0 7px 30px;border-bottom:1px solid var(--ligne)}
 .cases li:last-child{border-bottom:0}
 .cases li::before{content:"";position:absolute;left:0;top:9px;width:18px;height:18px;border:2px solid var(--p);border-radius:5px}
+.cases.compacts li{padding:5px 0;border-bottom:0}.cases.compacts li::before{content:none}
 .journal li{padding:8px 0;border-bottom:1px solid var(--ligne)}
 .quoi{font-weight:600}
 ol.etapes-courtes{margin:0;padding-inline-start:22px}
@@ -299,6 +300,11 @@ html[dir="rtl"] .aide-une{right:auto;left:-7px}
 .motif-ligne small{font-size:11px;font-weight:600;opacity:.85;letter-spacing:-.1px}
 .motif-avec-code .a-taper{padding:1px 6px;white-space:nowrap}
 .paie-vendeur{margin:6px 0 0;font-size:13px;font-weight:700}
+.pass-3-etapes{border:1px solid rgba(127,127,127,.35);border-radius:12px;padding:10px 12px;margin:6px 0 14px;font-size:.95em;line-height:1.45;text-align:start}
+.pass-3-etapes ol{margin:6px 0 0;padding-inline-start:1.3em}
+.pass-3-etapes li{margin:3px 0}
+.pass-3-logos{display:flex;gap:6px;margin-top:4px}
+.pass-3-logos img{width:30px;height:30px;border-radius:6px;display:inline-block;background:#fff}
 /*PAIEMENT-COMMUN-FIN*/
 /* VISA.MONDE (15/12/2026) : badges de régime, filtres de l'accueil, groupes par continent, fiches légères, carte du monde ; sombre ET clair (§ 65) */
 [hidden]{display:none!important}

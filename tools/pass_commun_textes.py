@@ -263,7 +263,7 @@ def verifier_formulaire(html, nom="page"):
             pb.append(f"{nom} : formulaire d'achat : les 3 premières cases doivent être nom, telephone, email (§ 87), trouvé « {', '.join(noms[:3])} »")
         bt = re.search(r'<button\b[^>]*type="submit"[^>]*>[\s\S]*?</button>', f, flags=re.I)
         if not bt or 'data-pc="boutonCommande"' not in bt.group(0):
-            pb.append(f"{nom} : formulaire d'achat : bouton d'envoi sans le texte commun data-pc=\"boutonCommande\" (« Recevoir mon code — rien à payer maintenant », § 87)")
+            pb.append(f"{nom} : formulaire d'achat : bouton d'envoi sans le texte commun data-pc=\"boutonCommande\" (« Je m'inscris, puis je paie », § 87)")
     return pb
 
 

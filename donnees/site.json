@@ -13,12 +13,10 @@
    "duree": "6 mois",
    "pour": "1 personne, 1 pays, 1 situation",
    "contenu": [
-    "Liste des documents à votre nom, pour votre pays et votre situation",
-    "Rendez-vous expliqué écran par écran",
-    "Contrôle de votre dossier avant le dépôt",
-    "Coût total en dinars",
-    "Feuille à imprimer, à votre nom",
-    "Alerte par e-mail si la page officielle de votre pays change"
+    "📋 Documents à votre nom, pour votre pays et votre situation",
+    "🗓️ Rendez-vous expliqué écran par écran",
+    "✅ Dossier contrôlé avant le dépôt, coût total en dinars",
+    "🖨️ Feuille à imprimer + alerte si la page officielle change"
    ],
    "formule": "Pass Visa",
    "jours": 183,
@@ -30,9 +28,9 @@
    "duree": "1 mois",
    "pour": "plusieurs clients, tous les pays du site",
    "contenu": [
-    "Tous les pays du site",
-    "Une feuille par client, au nom du client",
-    "Les mêmes contrôles que le Pass Visa"
+    "🌍 Tous les pays du site",
+    "👥 Une feuille par client, à son nom",
+    "✅ Les mêmes contrôles que le Pass Visa"
    ],
    "formule": "Pass Agence",
    "jours": 30,

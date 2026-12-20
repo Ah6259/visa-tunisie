@@ -18,7 +18,9 @@
    (jamais la balise fermante écrite ici : certains tests recopient ce fichier DANS la page), où pass-reglages.js appelle  PassCommun.brancher({ … réglage du site … })  (forme du réglage : LISEZMOI.md). */
 (function () {
   "use strict";
-  var VERSION = "2026-12-15a";
+  var VERSION = "2026-12-20a";
+  // dossier des images du paiement (« …/assets/paiement/ »), lu sur la balise de ce module (bandeau « Comment ça se passe ? », 20/12/2026)
+  var DOSSIER_PAIE = (function () { var s = document.currentScript && document.currentScript.src; return s ? s.replace(/pass-commun\.js.*$/, "paiement/") : ""; })();
   var FORMSPREE = "https://formspree.io/f/mwlpakqj";
   var EMAIL_API = "https://api-email.clicvia.com/inscription";
   var WHATSAPP = "21624321390";
@@ -106,7 +108,12 @@
                 "en": "I paid {prix} DT, here is the payment screenshot for {site}" },
     "waSansPrix": { "fr": "Je joins la capture du paiement pour {site}", "ar": "أرفق صورة الوصل لـ{site}", "en": "Here is the payment screenshot for {site}" },
     "waCode": { "fr": "code", "ar": "الرمز", "en": "code" },
-    "boutonCommande": { "fr": "Recevoir mon code — rien à payer maintenant", "ar": "استلم رمزي — لا شيء تدفعه الآن", "en": "Get my code — nothing to pay now" },
+    "boutonCommande": { "fr": "Je m'inscris, puis je paie", "ar": "أسجّل، ثم أدفع", "en": "Sign up, then pay" },
+    "etapesTitre": { "fr": "Comment ça se passe ?", "ar": "كيف يتمّ ذلك؟", "en": "How does it work?" },
+    "etape1": { "fr": "Inscription ici (30 secondes)", "ar": "التسجيل هنا (30 ثانية)", "en": "Sign up here (30 seconds)" },
+    "etape2": { "fr": "Vous payez {prix} depuis votre téléphone, en 1 minute :", "ar": "تدفع {prix} من هاتفك في دقيقة واحدة:", "en": "You pay {prix} from your phone, in 1 minute:" },
+    "etape3Alertes": { "fr": "Vos alertes commencent dès réception du paiement", "ar": "تبدأ تنبيهاتك فور وصول الدفع", "en": "Your alerts start as soon as the payment is received" },
+    "etape3Pass": { "fr": "Votre Pass s'ouvre dès réception du paiement", "ar": "تُفتح باقتك فور وصول الدفع", "en": "Your Pass opens as soon as the payment is received" },
     "donneesForm": { "fr": "Votre nom, votre téléphone et votre e-mail servent seulement à vous envoyer votre code : ils ne sont jamais publiés ni vendus.",
                      "ar": "اسمك وهاتفك وبريدك الإلكتروني تُستعمل فقط لإرسال رمزك: لا تُنشر ولا تُباع أبدًا.",
                      "en": "Your name, phone and e-mail are only used to send you your code: they are never published or sold." },
@@ -200,6 +207,11 @@
   ".motif-ligne small{font-size:11px;font-weight:600;opacity:.85;letter-spacing:-.1px}",
   ".motif-avec-code .a-taper{padding:1px 6px;white-space:nowrap}",
   ".paie-vendeur{margin:6px 0 0;font-size:13px;font-weight:700}",
+  ".pass-3-etapes{border:1px solid rgba(127,127,127,.35);border-radius:12px;padding:10px 12px;margin:6px 0 14px;font-size:.95em;line-height:1.45;text-align:start}",
+  ".pass-3-etapes ol{margin:6px 0 0;padding-inline-start:1.3em}",
+  ".pass-3-etapes li{margin:3px 0}",
+  ".pass-3-logos{display:flex;gap:6px;margin-top:4px}",
+  ".pass-3-logos img{width:30px;height:30px;border-radius:6px;display:inline-block;background:#fff}",
   "/*PAIEMENT-COMMUN-FIN*/"
  ],
  "fichiers": {
@@ -519,6 +531,39 @@
     // tout <button data-choisir-formule="<valeur exacte du formulaire>"> coche cette formule dans le formulaire (montant, pour_activer
     // et e-mail restent justes : c'est la même case), se marque choisi (aria-pressed), puis amène au formulaire (la case cochée reçoit
     // le curseur, sans ouvrir le clavier). Une formule changée dans le formulaire met aussi les cartes à jour.
+    // bandeau « Comment ça se passe ? » (décision d'Ahmed, 20/12/2026) : juste au-dessus du formulaire d'un site PAYANT, les 3 étapes
+    // (inscription · paiement depuis le téléphone, logos D17 / izi / Flouci / Wafacash · alertes ou Pass) ; montant = formule cochée
+    function bandeauEtapes(form) {
+      if (gratuit || R.bandeau === false || !form.parentNode) return;
+      var b = document.querySelector(".pass-3-etapes");
+      if (!b) {
+        b = document.createElement("div"); b.className = "pass-3-etapes";
+        var t = document.createElement("b"); t.setAttribute("data-pc", "etapesTitre"); t.textContent = texteCommun("etapesTitre", langue()); b.appendChild(t);
+        var ol = document.createElement("ol"), li = document.createElement("li");
+        li.setAttribute("data-pc", "etape1"); li.textContent = texteCommun("etape1", langue()); ol.appendChild(li);
+        li = document.createElement("li"); var s = document.createElement("span"); s.className = "pass-3-paie"; li.appendChild(s);
+        var lg = document.createElement("span"); lg.className = "pass-3-logos";
+        for (var i = 0; i < PAIEMENT.applis.length; i++) {
+          var im = document.createElement("img"); im.src = DOSSIER_PAIE + PAIEMENT.applis[i].id + ".webp"; im.alt = PAIEMENT.applis[i].nom;
+          im.width = 30; im.height = 30; im.loading = "lazy"; lg.appendChild(im);
+        }
+        li.appendChild(lg); ol.appendChild(li);
+        li = document.createElement("li"); var k3 = R.type === "pass-code" || R.type === "pass" ? "etape3Pass" : "etape3Alertes";
+        li.setAttribute("data-pc", k3); li.textContent = texteCommun(k3, langue()); ol.appendChild(li);
+        b.appendChild(ol);
+        form.parentNode.insertBefore(b, form);
+      }
+      function prixBandeau() {
+        var c = form.querySelector('[name="formule"]:checked'), l = form.querySelector('select[name="formule"]');
+        var f = (c && c.value) || (l && l.value) || R.formuleDefaut || "", fx = R.formules && R.formules[f];
+        if (!fx && R.formules) for (var k in R.formules) { fx = R.formules[k]; break; }
+        var t = texteCommun("etape2", langue());
+        t = fx && fx.prix ? t.replace("{prix}", prixLu(fx.prix, langue())) : t.replace("{prix} ", "").replace(" {prix}", "");
+        var x = b.querySelector(".pass-3-paie"); if (x) x.textContent = t;
+      }
+      prixBandeau();
+      form.addEventListener("change", prixBandeau);
+    }
     function cartesFormules(form) {
       var cartes = document.querySelectorAll("[data-choisir-formule]");
       if (!cartes.length) return;
@@ -579,6 +624,7 @@
       function fermerAttente() { courante = null; if (attente) attente.hidden = true; if (apres) apres.hidden = true; form.hidden = false; etatCommande(""); liensSansCommande(); }
       if (R.brancher) R.brancher({ form: form, champ: champ, val: val });
       cartesFormules(form);
+      bandeauEtapes(form);
       // § 87.1 : formulaire commencé (une fois par page)
       var commence = false;
       function debut() { if (commence) return; commence = true; compter("formulaire-" + SORTE + "-commence", "Formulaire commencé (" + SORTE + ")"); }

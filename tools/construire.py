@@ -708,7 +708,8 @@ def page_prestataire(k):
 
 
 def page_pass():
-    """Page du Pass : offres + formulaire court (§ 87 : nom, téléphone, e-mail d'abord, « Recevoir mon code — rien à payer maintenant »),
+    """Page du Pass : offres + formulaire court (§ 87 : nom, téléphone, e-mail d'abord, « Je m'inscris, puis je paie » ; 20/12/2026 (Ahmed) : plus de phrase sous le bouton,
+    avantages en 4 lignes courtes avec une icône),
     « Dernière étape » (paiement commun § 74), bandeau du retour, « J'ai déjà un code ». Parcours : MODULE COMMUN assets/pass-commun.js
     (copie exacte) + réglage assets/pass-reglages.js ; codes vérifiés par assets/pass-acces.js (fichier d'accès chiffré pass/acces.json,
     écrit par le robot du dépôt PRIVÉ visa-pass quand Ahmed appuie sur « paye »)."""
@@ -718,7 +719,7 @@ def page_pass():
 
     def offre(o, classe):
         return (f'<article class="carte offre {classe}"><h2>{e(o["nom"])}</h2><p class="prix">{o["prix"]} DT <span>/ {e(o["duree"])}</span></p>'
-                f'<p class="pour">{e(o["pour"])}</p><ul class="cases">' + "".join(f"<li>{e(c)}</li>" for c in o["contenu"]) + "</ul>"
+                f'<p class="pour">{e(o["pour"])}</p><ul class="cases compacts">' + "".join(f"<li>{e(c)}</li>" for c in o["contenu"]) + "</ul>"
                 f'<button type="button" class="btn or large" data-choisir-formule="{e(o["formule"])}">{ico("shopping-cart", "ic-mini")} Choisir le {e(o["nom"])}</button></article>')
     c = SITE["comparatif"]
     tableau = ("<div class='tableau-defile'><table class='comparatif'><thead><tr><th></th>" + "".join(f"<th>{e(x)}</th>" for x in c["colonnes"]) +
@@ -742,7 +743,7 @@ def page_pass():
   </section>
   <div class="offres">{offre(v, "principale")}{offre(a, "")}</div>
   <section class="carte achat" id="achat" aria-labelledby="achat-titre">
-    <h2 id="achat-titre">{ico("shopping-cart", "ic-mini")} Recevoir mon code</h2>
+    <h2 id="achat-titre">{ico("shopping-cart", "ic-mini")} Inscription</h2>
     <form id="pass-form" action="https://formspree.io/f/mwlpakqj" method="POST" novalidate>
       <div class="champ"><label for="f-nom">Nom et prénom du demandeur <small>(fixés à l'achat, imprimés sur chaque feuille)</small></label><input id="f-nom" name="nom" autocomplete="name" maxlength="80" required></div>
       <div class="champ"><label for="f-tel">Téléphone (WhatsApp)</label><input id="f-tel" name="telephone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required></div>
@@ -761,7 +762,6 @@ def page_pass():
       <input type="text" name="_gotcha" class="avis-piege" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button type="submit" class="btn or large">{PC("boutonCommande")}</button>
       <p id="pass-status" class="achat-statut" role="status" aria-live="polite"></p>
-      <p class="petit">{PC("donneesForm")} Jamais de numéro de passeport.</p>
     </form>
     <div class="derniere-etape" id="apres-pass" hidden tabindex="-1">
       <h3 id="apres-titre">Dernière étape : le paiement</h3>
