@@ -62,14 +62,23 @@
       // place : [data-theme-place] si le site la donne, sinon la barre du haut (en-tête), sinon en bas de l'écran
       var en = document.querySelector("[data-theme-place]") || document.querySelector("header nav") ||
                document.querySelector("header .ds-entete-in, header > div") || document.querySelector("header, [role=banner], .barre");
+      // l'en-tête ne doit pas souffrir du bouton : nom du site coupé (« Mes co… ») ou en-tête plus haut = bouton en bas de l'écran
+      var tete = en && (en.closest("header, [role=banner]") || en);
+      function serre() {
+        var n = 0, els = tete.querySelectorAll("*");
+        for (var i = 0; i < els.length; i++) if (els[i] !== b && !b.contains(els[i]) && els[i].clientWidth && els[i].scrollWidth > els[i].clientWidth + 1 && getComputedStyle(els[i]).overflowX !== "auto" && getComputedStyle(els[i]).overflowX !== "scroll") n++;
+        return [n, tete.getBoundingClientRect().height];
+      }
+      var avant = en && serre();
       if (en) {   // juste après le bouton « Partager » s'il y en a un dans cette place, sinon à la fin
         var pt = en.querySelector(".partager, [class*=partag], [data-partager-video]");
         if (pt) pt.insertAdjacentElement("afterend", b); else en.appendChild(b);
-        b.style.marginInline = "8px"; b.style.verticalAlign = "middle";
+        b.style.marginInline = "8px"; b.style.verticalAlign = "middle"; habiller(b, "");   // sa vraie taille AVANT de mesurer
       }
       // jamais plus large que l'écran, jamais caché (menu replié du téléphone) : sinon il passe en bas de l'écran
       var r = en && b.getBoundingClientRect(), cache = en && (!r.width || !r.height || getComputedStyle(b).visibility === "hidden");
-      if (!en || cache || r.right > innerWidth + 1 || r.left < -1 || document.documentElement.scrollWidth > innerWidth + 1) {
+      var apres = en && serre(), gene = en && (apres[0] > avant[0] || (avant[1] > 20 && apres[1] > avant[1] + 4));   // en-tête de hauteur nulle (barre fixe dedans) : seul le texte coupé compte
+      if (!en || cache || gene ||r.right > innerWidth + 1 || r.left < -1 || document.documentElement.scrollWidth > innerWidth + 1) {
         b.className += " flottant"; b.style.marginInline = "0"; document.body.appendChild(b); crees.push([b, "68px"]);
       } else crees.push([b, ""]);
     }
