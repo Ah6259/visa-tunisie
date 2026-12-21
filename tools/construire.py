@@ -94,7 +94,7 @@ def insecables(page):
 def tete(chemin, titre, description, jsonld=None, noindex=False, og_type="website"):
     url = URL + "/" + chemin
     # clicvia-ds (§ 91, lot 3, 17/12/2026) : le module commun et style.css partagent le même ?v= (empreinte des deux)
-    v_css = hashlib.sha1((RACINE / "assets/clicvia-ds/clicvia-ds.css").read_bytes() + (RACINE / "assets/style.css").read_bytes()).hexdigest()[:10]
+    v_css = hashlib.sha1((RACINE / "assets/clicvia-ds/clicvia-ds.css").read_bytes() + (RACINE / "assets/clicvia-ds/theme.js").read_bytes() + (RACINE / "assets/style.css").read_bytes()).hexdigest()[:10]
     v_js = version("assets/page.js")
     return f"""<!doctype html>
 <html lang="fr" dir="ltr" translate="no" class="ds">
