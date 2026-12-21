@@ -130,7 +130,7 @@ def tete(chemin, titre, description, jsonld=None, noindex=False, og_type="websit
 <!-- clicvia-ds (§ 91) : design system commun de tous les sites Clicvia, police Figtree hébergée dans le site -->
 <link rel="preload" href="/assets/clicvia-ds/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/clicvia-ds/clicvia-ds.css?v={v_css}">
-<link rel="stylesheet" href="/assets/style.css?v={v_css}">
+<link rel="stylesheet" href="/assets/style.css?v={v_css}"><script defer src="/assets/clicvia-ds/theme.js?v={v_css}"></script>
 <script src="/assets/page.js?v={v_js}"></script>
 </head>
 <body>
