@@ -21,7 +21,9 @@
     var vus = ORIG.map(function (x) { return x[0]; });
     for (var i = 0; i < document.styleSheets.length; i++) { try { collecter(document.styleSheets[i].cssRules, vus); } catch (e) {} }
   }
-  function lire() { try { return localStorage.getItem(K); } catch (e) { return null; } }
+  // 21/12/2026 (Ahmed) : un site peut choisir son mode quand le visiteur n'a rien choisi : <html data-theme-defaut="dark"> (prophete)
+  var DEFAUT = document.documentElement.getAttribute("data-theme-defaut");
+  function lire() { try { return localStorage.getItem(K) || DEFAUT; } catch (e) { return DEFAUT; } }
   function appliquer(m) {
     lister();
     ORIG.forEach(function (x) { x[0].media.mediaText = m ? x[1].replace(RE, function (_, s) { return s === m ? OUI : NON; }) : x[1]; });
