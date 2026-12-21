@@ -1,6 +1,6 @@
 ok veille-visa-afrique-du-sud (aucune page lisible par robot : Veille IA)
 ok veille-visa-algerie (aucune page lisible par robot : Veille IA)
-ok veille-visa-allemagne
+DÉFAUT veille-visa-allemagne https://tunis.diplo.de/tn-fr/service/05-visaeinreise/1672722-1672722 illisible depuis 3 jours (code 400) ; https://tunis.diplo.de/tn-fr/service/05-visaeinreise/2585064-2585064 illisible depuis 3 jours (code 400) ; https://tunis.diplo.de/tn-fr/service/05-visaeinreise/2585054-2585054 illisible depuis 3 jours (code 400) ; https://tunis.diplo.de/tn-fr/service/05-visaeinreise/2585056-2585056 illisible depuis 3 jours (code 400)
 ok veille-visa-arabie-saoudite (aucune page lisible par robot : Veille IA)
 ok veille-visa-argentine (aucune page lisible par robot : Veille IA)
 ok veille-visa-autriche (aucune page lisible par robot : Veille IA)
