@@ -18,7 +18,7 @@
    (jamais la balise fermante écrite ici : certains tests recopient ce fichier DANS la page), où pass-reglages.js appelle  PassCommun.brancher({ … réglage du site … })  (forme du réglage : LISEZMOI.md). */
 (function () {
   "use strict";
-  var VERSION = "2026-12-20b";
+  var VERSION = "2026-12-21a";
   // dossier des images du paiement (« …/assets/paiement/ »), lu sur la balise de ce module (bandeau « Comment ça se passe ? », 20/12/2026)
   var DOSSIER_PAIE = (function () { var s = document.currentScript && document.currentScript.src; return s ? s.replace(/pass-commun\.js.*$/, "paiement/") : ""; })();
   var FORMSPREE = "https://formspree.io/f/mwlpakqj";
@@ -559,7 +559,9 @@
         var f = (c && c.value) || (l && l.value) || R.formuleDefaut || "", fx = R.formules && R.formules[f];
         if (!fx && R.formules) for (var k in R.formules) { fx = R.formules[k]; break; }
         var t = texteCommun("etape2", langue());
-        t = fx && fx.prix ? t.replace("{prix}", prixLu(fx.prix, langue())) : t.replace("{prix} ", "").replace(" {prix}", "");
+        // prix du réglage, sinon celui écrit dans la valeur de la formule (Immobilier : « Pass Propriétaire (vente) - 29 DT - 30 jours », 21/12/2026)
+        var px = fx && fx.prix ? fx.prix : ((/(\d[\d\u00A0 ]*)\s*DT\b/.exec(f) || [])[1] || "").replace(/[\u00A0 ]/g, "");
+        t = px ? t.replace("{prix}", prixLu(px, langue())) : t.replace("{prix} ", "").replace(" {prix}", "");
         var x = b.querySelector(".pass-3-paie"); if (x) x.textContent = t;
       }
       prixBandeau();
