@@ -18,7 +18,7 @@
    (jamais la balise fermante écrite ici : certains tests recopient ce fichier DANS la page), où pass-reglages.js appelle  PassCommun.brancher({ … réglage du site … })  (forme du réglage : LISEZMOI.md). */
 (function () {
   "use strict";
-  var VERSION = "2026-12-20a";
+  var VERSION = "2026-12-20b";
   // dossier des images du paiement (« …/assets/paiement/ »), lu sur la balise de ce module (bandeau « Comment ça se passe ? », 20/12/2026)
   var DOSSIER_PAIE = (function () { var s = document.currentScript && document.currentScript.src; return s ? s.replace(/pass-commun\.js.*$/, "paiement/") : ""; })();
   var FORMSPREE = "https://formspree.io/f/mwlpakqj";
@@ -109,6 +109,7 @@
     "waSansPrix": { "fr": "Je joins la capture du paiement pour {site}", "ar": "أرفق صورة الوصل لـ{site}", "en": "Here is the payment screenshot for {site}" },
     "waCode": { "fr": "code", "ar": "الرمز", "en": "code" },
     "boutonCommande": { "fr": "Je m'inscris, puis je paie", "ar": "أسجّل، ثم أدفع", "en": "Sign up, then pay" },
+    "boutonGratuit": { "fr": "Je m'inscris gratuitement", "ar": "أسجّل مجانًا", "en": "Sign up for free" },
     "etapesTitre": { "fr": "Comment ça se passe ?", "ar": "كيف يتمّ ذلك؟", "en": "How does it work?" },
     "etape1": { "fr": "Inscription ici (30 secondes)", "ar": "التسجيل هنا (30 ثانية)", "en": "Sign up here (30 seconds)" },
     "etape2": { "fr": "Vous payez {prix} depuis votre téléphone, en 1 minute :", "ar": "تدفع {prix} من هاتفك في دقيقة واحدة:", "en": "You pay {prix} from your phone, in 1 minute:" },

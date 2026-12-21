@@ -160,7 +160,8 @@ export function verifierFormulaire(html, nom = "page") {
       .map(x => (/\bname="([^"]*)"/.exec(x) || [])[1] || "");
     if (cases.slice(0, 3).join() !== "nom,telephone,email") pb.push(`${nom} : formulaire d'achat : les 3 premières cases doivent être nom, telephone, email (§ 87), trouvé « ${cases.slice(0, 3).join(", ")} »`);
     const bt = /<button\b[^>]*type="submit"[^>]*>[\s\S]*?<\/button>/i.exec(f);
-    if (!bt || !/data-pc="boutonCommande"/.test(bt[0])) pb.push(`${nom} : formulaire d'achat : bouton d'envoi sans le texte commun data-pc="boutonCommande" (« Je m'inscris, puis je paie », § 87)`);
+    // site GRATUIT (Conférences) : data-pc="boutonGratuit" (« Je m'inscris gratuitement », sans « puis je paie », 21/12/2026)
+    if (!bt || !/data-pc="bouton(Commande|Gratuit)"/.test(bt[0])) pb.push(`${nom} : formulaire d'achat : bouton d'envoi sans le texte commun data-pc="boutonCommande" (« Je m'inscris, puis je paie », § 87 ; site gratuit : boutonGratuit)`);
   }
   return pb;
 }
