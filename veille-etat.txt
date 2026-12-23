@@ -1,6 +1,6 @@
 ok veille-visa-afrique-du-sud (aucune page lisible par robot : Veille IA)
 ok veille-visa-algerie (aucune page lisible par robot : Veille IA)
-DÉFAUT veille-visa-allemagne https://tunis.diplo.de/tn-fr/service/05-visaeinreise/1672722-1672722 illisible depuis 4 jours (code 400) ; https://tunis.diplo.de/tn-fr/service/05-visaeinreise/2585064-2585064 illisible depuis 4 jours (code 400) ; https://tunis.diplo.de/tn-fr/service/05-visaeinreise/2585054-2585054 illisible depuis 4 jours (code 400) ; https://tunis.diplo.de/tn-fr/service/05-visaeinreise/2585056-2585056 illisible depuis 4 jours (code 400)
+DÉFAUT veille-visa-allemagne https://tunis.diplo.de/tn-fr/service/05-visaeinreise/1672722-1672722 illisible depuis 5 jours (code 400) ; https://tunis.diplo.de/tn-fr/service/05-visaeinreise/2585064-2585064 illisible depuis 5 jours (code 400) ; https://tunis.diplo.de/tn-fr/service/05-visaeinreise/2585054-2585054 illisible depuis 5 jours (code 400) ; https://tunis.diplo.de/tn-fr/service/05-visaeinreise/2585056-2585056 illisible depuis 5 jours (code 400)
 ok veille-visa-arabie-saoudite (aucune page lisible par robot : Veille IA)
 ok veille-visa-argentine (aucune page lisible par robot : Veille IA)
 ok veille-visa-autriche (aucune page lisible par robot : Veille IA)
@@ -10,11 +10,11 @@ ok veille-visa-bresil
 ok veille-visa-cameroun (aucune page lisible par robot : Veille IA)
 DÉFAUT veille-visa-canada page officielle changée, fiche en cours de vérification : https://ircc.canada.ca/english/information/fees/fees.asp
 ok veille-visa-chine (aucune page lisible par robot : Veille IA)
-DÉFAUT veille-visa-coree-du-sud page officielle changée, fiche en cours de vérification : https://www.k-eta.go.kr/portal/guidanceeng/index.do
+DÉFAUT veille-visa-coree-du-sud page officielle changée, fiche en cours de vérification : voir journal
 ok veille-visa-cote-d-ivoire (aucune page lisible par robot : Veille IA)
 ok veille-visa-danemark
 ok veille-visa-egypte (aucune page lisible par robot : Veille IA)
-ok veille-visa-emirats
+DÉFAUT veille-visa-emirats page officielle changée, fiche en cours de vérification : https://gdrfad.gov.ae/en/node/13896
 ok veille-visa-equateur (aucune page lisible par robot : Veille IA)
 ok veille-visa-espagne
 DÉFAUT veille-visa-etats-unis page officielle changée, fiche en cours de vérification : https://tn.usembassy.gov/visas/nonimmigrant-visas/
@@ -61,4 +61,4 @@ ok veille-visa-tanzanie (aucune page lisible par robot : Veille IA)
 ok veille-visa-thailande (aucune page lisible par robot : Veille IA)
 ok veille-visa-turquie
 ok veille-visa-vietnam
-ok cours-dt-bct (cours BCT du 2026-12-18)
+ok cours-dt-bct (cours BCT du 2026-12-21)
