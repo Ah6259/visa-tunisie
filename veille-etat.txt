@@ -1,6 +1,6 @@
 ok veille-visa-afrique-du-sud (aucune page lisible par robot : Veille IA)
 ok veille-visa-algerie (aucune page lisible par robot : Veille IA)
-DÉFAUT veille-visa-allemagne https://tunis.diplo.de/tn-fr/service/05-visaeinreise/1672722-1672722 illisible depuis 7 jours (code 400) ; https://tunis.diplo.de/tn-fr/service/05-visaeinreise/2585064-2585064 illisible depuis 7 jours (code 400) ; https://tunis.diplo.de/tn-fr/service/05-visaeinreise/2585054-2585054 illisible depuis 7 jours (code 400) ; https://tunis.diplo.de/tn-fr/service/05-visaeinreise/2585056-2585056 illisible depuis 7 jours (code 400)
+DÉFAUT veille-visa-allemagne https://tunis.diplo.de/tn-fr/service/05-visaeinreise/1672722-1672722 illisible depuis 8 jours (code 400) ; https://tunis.diplo.de/tn-fr/service/05-visaeinreise/2585064-2585064 illisible depuis 8 jours (code 400) ; https://tunis.diplo.de/tn-fr/service/05-visaeinreise/2585054-2585054 illisible depuis 8 jours (code 400) ; https://tunis.diplo.de/tn-fr/service/05-visaeinreise/2585056-2585056 illisible depuis 8 jours (code 400)
 ok veille-visa-arabie-saoudite (aucune page lisible par robot : Veille IA)
 ok veille-visa-argentine (aucune page lisible par robot : Veille IA)
 ok veille-visa-autriche (aucune page lisible par robot : Veille IA)
@@ -46,7 +46,7 @@ ok veille-visa-norvege
 DÉFAUT veille-visa-oman page officielle changée, fiche en cours de vérification : https://www.fm.gov.om/en/entry-visa/
 ok veille-visa-ouzbekistan (aucune page lisible par robot : Veille IA)
 DÉFAUT veille-visa-pays-bas page officielle changée, fiche en cours de vérification : https://www.netherlandsworldwide.nl/visa-the-netherlands/schengen-visa/apply-tunisia.fr
-ok veille-visa-pologne
+DÉFAUT veille-visa-pologne https://www.gov.pl/web/tunisie/un-visa-schengen-type-c illisible depuis 3 jours (code 0)
 ok veille-visa-portugal (aucune page lisible par robot : Veille IA)
 ok veille-visa-qatar (aucune page lisible par robot : Veille IA)
 ok veille-visa-royaume-uni
@@ -61,4 +61,4 @@ ok veille-visa-tanzanie (aucune page lisible par robot : Veille IA)
 ok veille-visa-thailande (aucune page lisible par robot : Veille IA)
 ok veille-visa-turquie
 ok veille-visa-vietnam
-ok cours-dt-bct (cours BCT du 2026-12-23)
+ok cours-dt-bct (cours BCT du 2026-12-24)
