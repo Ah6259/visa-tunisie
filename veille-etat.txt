@@ -22,7 +22,7 @@ ok veille-visa-ethiopie (aucune page lisible par robot : Veille IA)
 ok veille-visa-finlande (aucune page lisible par robot : Veille IA)
 ok veille-visa-france (aucune page lisible par robot : Veille IA)
 ok veille-visa-georgie (aucune page lisible par robot : Veille IA)
-ok veille-visa-ghana
+DÉFAUT veille-visa-ghana page officielle changée, fiche en cours de vérification : https://evisa.immigration.gov.gh/
 ok veille-visa-grece (aucune page lisible par robot : Veille IA)
 ok veille-visa-inde (aucune page lisible par robot : Veille IA)
 ok veille-visa-indonesie (aucune page lisible par robot : Veille IA)
@@ -61,4 +61,4 @@ ok veille-visa-tanzanie (aucune page lisible par robot : Veille IA)
 ok veille-visa-thailande (aucune page lisible par robot : Veille IA)
 ok veille-visa-turquie
 ok veille-visa-vietnam
-ok cours-dt-bct (cours BCT du 2026-12-29)
+ok cours-dt-bct (cours du 2026-12-29 gardé ; lecture du jour ratée : BCT illisible (code 500))
